@@ -140,7 +140,7 @@ BOOKS = {
     'the-sun-and-her-flowers': B(title='The Sun and Her Flowers', author='Rupi Kaur', shelf='Poetry', status='read'),
     'seasons-of-becoming-my-own-sun': B(title='Seasons of Becoming My Own Sun', author=None, shelf='Poetry',
                                         status='read', lookup=False),
-    'lesson-of-the-day': B(title='Lesson of the Day', author='@LidsVerse', shelf='Fiction', status='reading',
+    'lesson-of-the-day': B(title='Lesson of the Day', author='@LidiyaBokona', shelf='Fiction', status='reading',
                            print=True, lookup=False),
 
     # ------------------------------------------------------------ written by Dagmawi

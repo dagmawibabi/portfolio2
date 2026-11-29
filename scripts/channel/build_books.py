@@ -106,8 +106,21 @@ def plain(m):
     return t if isinstance(t, str) else ''.join(p if isinstance(p, str) else p.get('text', '') for p in t)
 
 
+# Telegram handles that changed after the post went up: old -> new (as written, with the @)
+RENAMED = {'@LidsVerse': '@LidiyaBokona'}
+
+
+def rename_handles(segs):
+    for seg in segs:
+        for old, new in RENAMED.items():
+            seg[1] = seg[1].replace(old, new)
+            if len(seg) > 2 and seg[2]:
+                seg[2] = seg[2].replace('t.me/' + old[1:], 't.me/' + new[1:])
+    return segs
+
+
 def post(m):
-    segs = segments(m)
+    segs = rename_handles(segments(m))
     p = {'id': m['id'], 'date': m['date'], 's': segs, 'r': reactions(m)}
     if file_ext(m):
         p['f'] = file_ext(m)
