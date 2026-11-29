@@ -29,7 +29,7 @@
 				'Building a community of supportive, driven, caring and brilliant people around me is something I love to do',
 			icon: Users,
 			image: dagmawibabi,
-			link: 'https://t.me/dagmawi_babi'
+			link: '/community'
 		}
 	];
 </script>

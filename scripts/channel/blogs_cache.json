@@ -1,0 +1,875 @@
+{
+"https://LogLib.io": {
+"err": "<urlopen error [Errno 11001] getaddrinfo failed>"
+},
+"https://Hungrimind.com/learn/flutter": {
+"final": "https://www.hungrimind.com/closed",
+"title": "Hungrimind has closed",
+"desc": "Hungrimind has shut down. All courses and kits are free on GitHub.",
+"image": "https://www.hungrimind.com/hungrimind-thumbnail.webp",
+"site": "Hungrimind",
+"author": null,
+"words": 72
+},
+"https://Polar.sh": {
+"final": "https://Polar.sh",
+"title": "Polar — A billing platform for the intelligence era | Polar",
+"desc": "Polar is the Merchant of Record for developers building AI-era software: payments, subscriptions, and usage-based billing, with global tax handled for you.",
+"image": "https://polar.sh/assets/brand/polar_og.jpg",
+"site": "Polar",
+"author": null,
+"words": 1264
+},
+"https://Robis.super.site/advent-of-code-day-1": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://PastorVlad.org": {
+"final": "https://PastorVlad.org",
+"title": "Homepage - Vladimir Savchuk Ministries",
+"desc": "Vladimir Savchuk Ministries is dedicated to spreading the Gospel worldwide. Explore our free spiritual resources and learn about our global missions.",
+"image": "https://pastorvlad.org/wp-content/uploads/2025/02/yoast.png",
+"site": "Vladimir Savchuk Ministries",
+"author": null,
+"words": 182
+},
+"https://Robis.super.site/advent-of-code-day-2": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://Robis.super.site/advent-of-code-day-3": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://Smol.ai": {
+"final": "https://Smol.ai",
+"title": "Smol AI — Humans and agents live in chat with files",
+"desc": "Share a file, talk it through with your team, and @mention a workspace agent when you need a hand.",
+"image": "https://smol.ai/social/home.png?v=chat-with-files",
+"site": "Smol AI",
+"author": null,
+"words": 19
+},
+"https://ai-sdk.dev/docs/agents/subagents": {
+"final": "https://ai-sdk.dev/docs/agents/subagents",
+"title": "Subagents | AI SDK",
+"desc": "Delegate context-heavy tasks to specialized subagents while keeping the main agent focused.",
+"image": "https://ai-sdk.dev/og/agents/subagents/image.png",
+"site": "AI SDK",
+"author": null,
+"words": 1515
+},
+"https://ampcode.com/how-to-build-an-agent": {
+"final": "https://ampcode.com/notes/how-to-build-an-agent",
+"title": "How to Build an Agent",
+"desc": "Building a fully functional, code-editing agent in less than 400 lines.",
+"image": "https://ampcode.com/og-how-to-build-an-agent.jpg",
+"site": null,
+"author": "@thorstenball",
+"words": 5430
+},
+"http://ewaste.fka.wtf/": {
+"err": "<urlopen error timed out>"
+},
+"https://alearningaday.blog/2025/11/28/all-it-takes-is-for-one-to-work-out-2": {
+"final": "https://alearningaday.blog/2025/11/28/all-it-takes-is-for-one-to-work-out-2/",
+"title": "All it takes is for one to work out",
+"desc": "More than a decade ago, when I was applying to graduate school, I went through a period of deep uncertainty. I had tried the previous year and hadn’t gotten in anywhere. I wanted to try again, but …",
+"image": "https://alearningaday.blog/wp-content/uploads/2017/05/cropped-alearningadaylogov6.png?w=200",
+"site": "A Learning a Day",
+"author": "@alearningaday",
+"words": 328
+},
+"https://avril516287.substack.com/p/what-alone-feels-like": {
+"final": "https://avril516287.substack.com/p/what-alone-feels-like",
+"title": "What alone feels like",
+"desc": "Y’know what being alone in a big world full of people feels like?",
+"image": "https://substackcdn.com/image/fetch/$s_!7hf9!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F74cf36f2-5610-48b4-8e63-a86bb7da15ec_736x1177.jpeg",
+"site": null,
+"author": "Avril",
+"words": 716
+},
+"https://blog.cloudflare.com/the-most-seen-ui-on-the-internet-redesigning-turnstile-and-challenge-pages/": {
+"final": "https://blog.cloudflare.com/the-most-seen-ui-on-the-internet-redesigning-turnstile-and-challenge-pages/",
+"title": "The most-seen UI on the Internet? Redesigning Turnstile and Challenge Pages",
+"desc": "We serve 7.6 billion challenges daily. Here’s how we used research, AAA accessibility standards, and a unified architecture to redesign the Internet’s most-seen user interface.",
+"image": "https://blog.cloudflare.com/_emdash/api/media/file/01KW459EEMD4NZ4MK01GW89K90.png",
+"site": "Cloudflare Blog",
+"author": null,
+"words": 3653
+},
+"https://bigthink.com/the-future/cryonics-horror-stories": {
+"final": "https://bigthink.com/the-future/cryonics-horror-stories/",
+"title": "Horror stories of cryonics: The gruesome fates of futurists hoping for immortality",
+"desc": "Cryonics is the practice of freezing your body in the hope of resurrection by future medicine. Some pioneers met a fate grislier than death.",
+"image": "https://bigthink.com/wp-content/uploads/2022/08/headfinal2.jpg?resize=1200,630",
+"site": "Big Think",
+"author": null,
+"words": 3742
+},
+"https://autodidacts.io/vibecoding-isnt-as-fun-as-writing-code-by-hand/": {
+"final": "https://www.autodidacts.io/vibecoding-isnt-as-fun-as-writing-code-by-hand/",
+"title": "Vibecoding isn't as fun as writing code by hand",
+"desc": "Sticks tongue out at AI",
+"image": "https://www.autodidacts.io/content/images/size/w1200/2026/08/ai-vibecoding-vs-coding-by-hand-thrill-learning-fun-curve-1.png",
+"site": "The Autodidacts",
+"author": "@curiositry",
+"words": 1151
+},
+"https://blog.gabornyeki.com/2024-07-my-python-code-is-a-neural-network/": {
+"final": "https://blog.gabornyeki.com/2024-07-my-python-code-is-a-neural-network/",
+"title": "My Python code is a neural network | Gábor Nyéki",
+"desc": null,
+"image": null,
+"site": null,
+"author": null,
+"words": 3042
+},
+"https://blog.networkchuck.com/posts/the-future-of-ai-and-what-it-means-for-us---blog": {
+"final": "https://blog.networkchuck.com/posts/the-future-of-ai-and-what-it-means-for-us---blog/",
+"title": "Some Raw Thoughts on AI",
+"desc": "AI Is Getting Better I think, within the next year or so, AGI will happen, or “Artificial General Intelligence” and I heard another term from my friend [[Daniel Miessler]]….ASI, which I assumed to mean “Artificial Sentient Intelligence” which sounds much scarier. This seems inevitable and it happening very quickly. What does that mean for us?\nI have 2 thoughts.\nAI and God I worry about the church and it’s lack of preparedness for AI. Many in the church are ignoring it and refusing to use it. I think this is a mistake. We should use it to make us better but we also need to be fully aware of where it’s going and the impact it might have on people inside and outside the church. AI (seemingly) knows everything and is everywhere. Two attributes of God. As AI becomes sentient, we enter into an age where [[Her]] is not just a movie but a daunting reality. We become more dependent on AI as a source of comfort, advice, relationship. We will start to approach and use AI as if it were God. In fact, with our “Buy Now with One-click” society, we can get an instant answer to our prayers. No longer will it feel like we are talking into a void but we can actually have a conversation with a super intelligent being that (can) intimately know us. For many, unwittingly, AI will replace God. AI and Work I’m still working this out, so these thoughts as well as most of this blog are raw. Work will change. Jobs will change. AI will replace employees…it already has and will continue to do so at increasingly rapid rates. Who can’t it replace? I think the answer will eventually be no one. We will have to make a choice to employee humans because we value humanity. What are we to do? Keep learning. Keep growing. Keep sharing and creating. Use AI, understand it, use it to make you better. Don’t bury your head in the sand, be ready. Be optimistic.",
+"image": "https://blog.networkchuck.com/og-image.png",
+"site": "Terminal",
+"author": null,
+"words": 344
+},
+"https://blog.cubed.run/advanced-blockchain-mastering-how-blockchain-works-a8c2ff3fbb5f": {
+"final": "https://coinsbench.com/advanced-blockchain-mastering-how-blockchain-works-a8c2ff3fbb5f?gi=80d9f577df97",
+"title": "Advanced Blockchain: Mastering How Blockchain Works :)",
+"desc": "Simplifying the Complexities of Blockchain Technology Through Simple Explanation and Illustrative Diagrams",
+"image": "https://miro.medium.com/v2/resize:fit:1200/1*MacDyznNeUHGtGcoFrOQDw.png",
+"site": "Medium",
+"author": "Samuel (nazu)",
+"words": 5662
+},
+"https://blog.samaltman.com/the-gentle-singularity": {
+"final": "https://blog.samaltman.com/the-gentle-singularity",
+"title": "The Gentle Singularity",
+"desc": "We are past the event horizon; the takeoff has started. Humanity is close to building digital superintelligence, and at least so far it’s much less weird than it seems like it should be.\n\nRobots...",
+"image": null,
+"site": "Sam Altman",
+"author": null,
+"words": 1712
+},
+"https://blog.samaltman.com/what-i-wish-someone-had-told-me": {
+"final": "https://blog.samaltman.com/what-i-wish-someone-had-told-me",
+"title": "What I Wish Someone Had Told Me",
+"desc": "Optimism, obsession, self-belief, raw horsepower and personal connections are how things get started. Cohesive teams, the right combination of calmness and urgency, and unreasonable commitment are...",
+"image": null,
+"site": "Sam Altman",
+"author": null,
+"words": 309
+},
+"https://calv.info/openai-reflections": {
+"final": "https://calv.info/openai-reflections",
+"title": "Reflections on OpenAI",
+"desc": null,
+"image": "https://calv.info/api/og?title=Reflections%20on%20OpenAI",
+"site": null,
+"author": null,
+"words": 3689
+},
+"https://bogdanthegeek.github.io/blog/projects/vapeserver": {
+"final": "https://bogdanthegeek.github.io/blog/projects/vapeserver/",
+"title": "Hosting a WebSite on a Disposable Vape",
+"desc": "Someone",
+"image": "https://bogdanthegeek.github.io/blog/images/vapeserver.jpg",
+"site": "BogdanTheGeek",
+"author": null,
+"words": 1189
+},
+"https://buttondown.email/ainews": {
+"final": "https://buttondown.com/ainews",
+"title": "AI News (MOVED TO news.smol.ai!)",
+"desc": "We summarize top AI discords + AI reddits + AI X/Twitters, and send you a roundup each day! See archive for examples.   \"Highest-leverage 45 mins I spend everyday\" - Soumith  \"best AI newsletter atm\" - Andrej \"I'm not sure that enough people subscribe\" - Andrej  IMPORTANT: WE HAVE MOVED WE HAVE MOVED to https://news.smol.ai ! this newsletter provider is deprecated, but unfortunately thousands of people have direct-linked this URL so - if you signed up before Apr 23 you were automatically ported over, if you are new, please go to  https://news.smol.ai  and @smol_ai and toss in your email there! DO NOT FILL IN YOUR EMAIL BELOW, GO TO https://news.smol.ai and do it there thank you",
+"image": "https://static-assets.buttondown.com/images/icons/icon-square%40400.png",
+"site": null,
+"author": null,
+"words": 151
+},
+"https://cameronpak.com/posts/5-unofficial-rules-for-ai-apps-for-christians": {
+"final": "https://cameronpak.com/posts/5-unofficial-rules-for-ai-apps-for-christians",
+"title": "Helpful guardrails for Christian apps that use generative AI  - Cam Pak",
+"desc": "Update 2026-06-04: I stumbled upon https://allianceforfaithfulai.org/. Worth looking into. Update 2026-05-02: I've created an&nbsp;AI Skill&nbsp;that can help Christians create better apps that use AI for Christians.Update 2026-03-28: Missional AI has released “A Christian Framework for AI Ethics“ https://missional.ai/7-principles-of-ai-ethics Update 2026-01-29: This is a very worthwhile watch from James Kelly of FaithTech, the AI Attribute Architecture: Building AI on the Unique and Shared Attributes of God Update 2025-12-01:&nbsp;https://medium.com/@faithtech/redemptive-ai-ethics-framework-e2a2c278569c Update 2025-09-24:&nbsp;https://www.thegospelcoalition.org/ai-christian-benchmark/ Update 2025-02-24: I’d deeply recommend reading&nbsp;Generative AI in Christian Evangelism from the Apologist Project. AI is here, and it’s only going to get more powerful. Many believers around the world are...",
+"image": "https://cameronpak.com/social_previews/posts/helpful-guardrails-for-christian-apps-that-use-generative-ai.png",
+"site": "Cam Pak",
+"author": null,
+"words": 1201
+},
+"https://campedersen.com/singularity": {
+"final": "https://campedersen.com/singularity",
+"title": "The Singularity will Occur on a Tuesday",
+"desc": "src= alt=\"Always has been astronaut meme\" / \"Wait, the singularity is just humans freaking out?\" \"Always has been.\" Everyone in San Francisco is talking about t",
+"image": "https://campedersen.com/og/singularity",
+"site": null,
+"author": "@campedersen",
+"words": 2086
+},
+"https://codenight.substack.com": {
+"final": "https://codenight.substack.com",
+"title": "Codenight | Substack",
+"desc": "Community of 🇪🇹 developers to showcase their projects. Click to read Codenight, a Substack publication with thousands of subscribers.",
+"image": "https://substackcdn.com/image/fetch/$s_!ciDx!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e2f7d32-85cb-4713-aa5b-e7d310f218d3_318x318.png",
+"site": null,
+"author": "Codenight Community",
+"words": 33
+},
+"https://codenight.substack.com/p/codenight-weekly-digest-004": {
+"final": "https://codenight.substack.com/p/codenight-weekly-digest-004",
+"title": "Codenight Weekly 004",
+"desc": "Shipping, Scaling, and Side Projects",
+"image": "https://substackcdn.com/image/fetch/$s_!_KUI!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb45ed16e-7414-4666-9369-678adeec319a_1456x1048.png",
+"site": null,
+"author": "Codenight Community",
+"words": 938
+},
+"https://elenykahsay.substack.com": {
+"final": "https://elenykahsay.substack.com",
+"title": "Addis Ink | Eleny Kahsay | Substack",
+"desc": "Join Ink Lovers for a weekly newsletter infused with insightful content to keep you engaged and inspired. You can learn the way to use your ink and go beyond. Click to read Addis Ink, by Eleny Kahsay, a Substack publication. Launched 3 years ago.",
+"image": "https://substackcdn.com/image/fetch/$s_!PTqO!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F100c5951-2677-4f20-b34d-3db47503da34_500x500.png",
+"site": null,
+"author": "Eleny Kahsay",
+"words": 62
+},
+"https://dawit-sh.github.io/CupofteaV2/Graceful-Degradation/": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://emilkowal.ski/ui/7-practical-animation-tips": {
+"final": "https://emilkowal.ski/ui/7-practical-animation-tips",
+"title": "7 Practical Animation Tips",
+"desc": "Seven simple ideas you can use to improve your animations today.",
+"image": "https://emilkowal.ski/ui/7-practical-animation-tips/opengraph-image.png?910911cbec986125",
+"site": "Emil Kowalski",
+"author": null,
+"words": 1313
+},
+"https://emilkowal.ski/ui/animating-in-public": {
+"final": "https://emilkowal.ski/ui/animating-in-public",
+"title": "Animating in Public",
+"desc": "On the importance of sharing your work.",
+"image": "https://emilkowal.ski/ui/animating-in-public/opengraph-image.png?9010f8f5d019572b",
+"site": "Emil Kowalski",
+"author": null,
+"words": 413
+},
+"https://d.to/playbook": {
+"final": "https://dub.co/blog/product-hunt?dub_id=jPZe4xqpqn2ReQty",
+"title": "How to get #1 on Product Hunt – a step-by-step playbook (2026)",
+"desc": "On March 21, we launched Dub.co on Product Hunt and won #1 Product of the Month. Here's the step-by-step playbook of how we did it.",
+"image": "https://assets.dub.co/cms/product-hunt-5.jpg",
+"site": null,
+"author": "@dubdotco",
+"words": 2158
+},
+"https://emilkowal.ski/ui/you-dont-need-animations": {
+"final": "https://emilkowal.ski/ui/you-dont-need-animations",
+"title": "You Don't Need Animations",
+"desc": "Why you are animating more often than you should.",
+"image": "https://emilkowal.ski/ui/you-dont-need-animations/opengraph-image.png?d664ff971f636490",
+"site": "Emil Kowalski",
+"author": null,
+"words": 909
+},
+"https://emilkowal.ski/ui/good-vs-great-animations": {
+"final": "https://emilkowal.ski/ui/good-vs-great-animations",
+"title": "Good vs Great Animations",
+"desc": "Practical tips on how to go from good to great animations.",
+"image": "https://emilkowal.ski/ui/good-vs-great-animations/opengraph-image.png?dccba2477376b686",
+"site": "Emil Kowalski",
+"author": null,
+"words": 922
+},
+"https://eshcol.substack.com/p/church-boys-want-holy-baddies": {
+"final": "https://eshcol.substack.com/p/church-boys-want-holy-baddies",
+"title": "Church Boys Want Holy Baddies",
+"desc": "Why church boys keep asking God for a woman they can’t steward.",
+"image": "https://images.unsplash.com/photo-1713746834176-04c0069d6593?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzMDAzMzh8MHwxfHNlYXJjaHwzfHxiYWRkaWV8ZW58MHx8fHwxNzc0NjU1Mzg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+"site": null,
+"author": "Grapes of Eschol",
+"words": 931
+},
+"https://frectonz.io/stories/teleportation/": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://fast.ai/posts/2025-10-16-karpathy-tokenizers#introduction-why-tokenization-matters": {
+"final": "https://www.fast.ai/posts/2025-10-16-karpathy-tokenizers",
+"title": "Let’s Build the GPT Tokenizer: A Complete Guide to Tokenization in LLMs – fast.ai",
+"desc": "A text and code version of Karpathy’s famous tokenizer video.",
+"image": "https://www.fast.ai/posts/2025-10-16-karpathy-tokenizers-assets/thumb.jpg",
+"site": "fast.ai",
+"author": "Andrej Karpathy, via Solveit and Kerem Turgutlu",
+"words": 18057
+},
+"https://gemechis.notion.site/Note-Feb-14-God-is-provider-fc0005df858c4df7ae250bae25a5675c?pvs=4": {
+"final": "https://gemechis.notion.site/Note-Feb-14-God-is-provider-fc0005df858c4df7ae250bae25a5675c?pvs=4",
+"title": "Notion | Where teams and agents work together",
+"desc": "Made in Notion, the connected workspace where AI agents and teams organize docs, projects and knowledge together.",
+"image": "https://app.notion.com/images/meta/default.png",
+"site": "Notion",
+"author": null,
+"words": 1
+},
+"https://huggingface.co/spaces/transformers-community/Transformers-tenets": {
+"final": "https://huggingface.co/spaces/transformers-community/Transformers-tenets",
+"title": "Maintain the unmaintainable - a Hugging Face Space by transformers-community",
+"desc": "This interactive page visualizes how more than 400 transformer models relate to each other through imports and shared components. You simply open the page to see a dynamic graph that highlights con...",
+"image": "https://huggingface.co/spaces/tfrere/research-paper-template/thumb.jpg",
+"site": null,
+"author": null,
+"words": 22
+},
+"https://how-terminals-work.vercel.app": {
+"final": "https://how-terminals-work.vercel.app",
+"title": "How Terminals Work",
+"desc": "Learn how terminal emulators and TUIs work through interactive demos. Explore the grid model, escape sequences, keyboard input, and more.",
+"image": null,
+"site": null,
+"author": null,
+"words": 3
+},
+"https://hackernoon.com/we-measured-the-llm-token-cost-of-5-frontend-frameworks-angular-costs-38percent-more-than-svelte": {
+"final": "https://hackernoon.com/we-measured-the-llm-token-cost-of-5-frontend-frameworks-angular-costs-38percent-more-than-svelte",
+"title": "We Measured the LLM Token Cost of 5 Frontend Frameworks: Angular Costs 38% More Than Svelte | HackerNoon",
+"desc": "We measured the LLM token cost of 5 frontend frameworks on identical components. Svelte wins, Angular costs 38% more — and your AI bill feels it.",
+"image": "https://hackernoon.imgix.net/images/1g6203xNcqS634ztMstaGES1jn02-ns041p2.png",
+"site": null,
+"author": null,
+"words": 1134
+},
+"https://jasonlbeggs.com/blog/tips-for-good-ui-implementation": {
+"final": "https://jasonlbeggs.com/blog/tips-for-good-ui-implementation",
+"title": "Tips for good UI implementation | Jason Beggs",
+"desc": "A collection of tips and techniques I've learned while implementing designs over several years.",
+"image": "https://jasonlbeggs.com/images/tips-for-good-ui-implementation.png",
+"site": null,
+"author": "Jason Beggs",
+"words": 825
+},
+"https://john.fun/elevators": {
+"final": "https://john.fun/elevators",
+"title": "Elevators",
+"desc": "How elevators push your buttons",
+"image": "https://john.fun/metadata/elevator/twitter-card.png",
+"site": "John.fun",
+"author": "@theJohnHerrick",
+"words": 1046
+},
+"https://innovirtuoso.com/technology/exploring-scholarxiv-an-aesthetic-and-minimal-app-for-academic-papers/": {
+"final": "https://innovirtuoso.com/technology/exploring-scholarxiv-an-aesthetic-and-minimal-app-for-academic-papers/",
+"title": "Exploring ScholarxIv: A Minimal App for Academic Papers",
+"desc": "ScholArxiv, an innovative platform designed for academics seeking a streamlined way to access scholarly articles. Connecting directly to the arXiv repository",
+"image": "https://innovirtuoso.com/wp-content/uploads/2024/08/white-printer-paper-scaled.jpg",
+"site": "InnoVirtuoso - Navigating the Digital Frontier – Your Guide to Tech Innovation",
+"author": "InnoVirtuoso",
+"words": 1161
+},
+"https://jernesto.com/articles/thinking_hard": {
+"final": "https://www.jernesto.com/articles/thinking_hard",
+"title": "I miss thinking hard.",
+"desc": "AI has changed the experience of being an engineer, starving my Thinker side while satisfying the Builder ...",
+"image": null,
+"site": null,
+"author": null,
+"words": 999
+},
+"https://leerob.com/vercel": {
+"final": "https://leerob.com/vercel",
+"title": "5 Things I Learned From 5 Years At Vercel | Lee Robinson",
+"desc": "Here are some of the lessons I learned and how I grew as a leader and manager, as well as a bunch of behind-the-scenes photos.",
+"image": "https://leerob.com/vercel/opengraph-image.png?opengraph-image.0tdfzs0yxhbzz.png",
+"site": null,
+"author": null,
+"words": 1753
+},
+"https://linear.app/now/zero-bugs-policy": {
+"final": "https://linear.app/now/zero-bugs-policy",
+"title": "Why we committed to a zero-bugs policy – Linear",
+"desc": null,
+"image": "https://webassets.linear.app/images/ornj730p/production/942077ebb5ef3c1e09278af4c6a53030c35a85d0-2400x1350.png?q=95&auto=format&dpr=2",
+"site": "Linear",
+"author": "@linear",
+"words": 1136
+},
+"https://lelouch.dev/blog/you-are-probably-not-dumb/": {
+"final": "https://lelouch.dev/blog/you-are-probably-not-dumb/",
+"title": "You Are NOT Dumb, You Just Lack the Prerequisites",
+"desc": "I always thought I was too dumb to understand math. During my school years, it was evident to me that for some kids math was easy, and for others like myself: painfully difficult.",
+"image": "https://lelouch.dev/Lelouchdaily.png",
+"site": null,
+"author": "@lelouchdaily",
+"words": 239
+},
+"https://medium.com/@innovirtuoso/scholarxiv-can-be-downloaded-from-creators-github-repository-here-2719189269c9": {
+"final": "https://medium.com/@innovirtuoso/scholarxiv-can-be-downloaded-from-creators-github-repository-here-2719189269c9",
+"title": "ScholArxiv can be downloaded from creators Github Repository here.",
+"desc": "ScholArxiv represents a solution for academics navigating the expansive field of scholarly articles, derived from the esteemed arXiv",
+"image": "https://miro.medium.com/v2/resize:fit:1024/0*bbWDvc0yp7-4CybY.png",
+"site": "Medium",
+"author": "InnoVirtuoso | Tech, CyberSec Blogger",
+"words": 201
+},
+"https://medium.com/@ketiyohannes/humanity-ai-sentience-and-mathematics-119dafab18c4": {
+"err": "HTTP Error 410: Gone"
+},
+"https://medium.com/@blenredwan/how-i-upgraded-a-large-legacy-node-js-production-app-from-v6-to-v20-what-actually-broke-cca8f45ea4e3": {
+"final": "https://medium.com/@blenredwan/how-i-upgraded-a-large-legacy-node-js-production-app-from-v6-to-v20-what-actually-broke-cca8f45ea4e3",
+"title": "How I Upgraded a Large Legacy Node.js Production App from v6 to v20: What Actually Broke",
+"desc": "This guide shows how to safely upgrade a production Node.js 6 app to Node 20 step by step based on real experience, not theory.",
+"image": "https://miro.medium.com/v2/resize:fit:1200/1*_-rao_9xfprVqejNXwHNHQ.png",
+"site": "Medium",
+"author": "Blen Redwan",
+"words": 2299
+},
+"https://medium.com/@rosebeke011/the-new-science-and-art-museum-in-addis-ababa-is-the-next-big-platform-you-shouldnt-miss-e737f920431c": {
+"final": "https://medium.com/@rosebeke011/the-new-science-and-art-museum-in-addis-ababa-is-the-next-big-platform-you-shouldnt-miss-e737f920431c",
+"title": "The new Science Museum in Addis Ababa is the next big platform you shouldn’t miss!",
+"desc": "In October the new Science Museum at 4kilo, Addis Ababa was inaugurated by the tech enthusiast prime minister Dr.Abiy Ahmed who officially…",
+"image": "https://miro.medium.com/v2/da:true/bc1f8416df0cad099e43cda2872716e5864f18a73bda2a7547ea082aca9b5632",
+"site": "Medium",
+"author": "Rose beke",
+"words": 268
+},
+"https://medium.com/@rosebeke011/the-unity-project-mural-seamlessly-connected-art-2f51178265b8": {
+"final": "https://medium.com/@rosebeke011/the-unity-project-mural-seamlessly-connected-art-2f51178265b8",
+"title": "The Unity Project Mural: Seamlessly Connected Art",
+"desc": "Art is produced to develop a sense of community. Every artist should tell us, “I’m here and I hear you,” because we are now seeking to…",
+"image": "https://miro.medium.com/v2/resize:fit:1200/1*V7EzY_eH1QGlkkCdPCRYiw.jpeg",
+"site": "Medium",
+"author": "Rose beke",
+"words": 386
+},
+"https://medium.com/@yohannes222ethiopia/new-years-resolution-why-dissolving-eep-eeu-might-not-be-a-bad-idea-after-all-f85197de4f10": {
+"final": "https://medium.com/@yohannesTz/new-years-resolution-why-dissolving-eep-eeu-might-not-be-a-bad-idea-after-all-f85197de4f10",
+"title": "New Year's Resolution: Why dissolving EEP/EEU might not be a bad idea after all",
+"desc": "How about dissolving the Ethiopian Electric Utility for the new year? It seems like it is the most corrupt government entity. The…",
+"image": "https://miro.medium.com/v2/da:true/resize:fit:1200/0*01w1DCwu6UMwI0CX",
+"site": "Medium",
+"author": "YohannesTz",
+"words": 1891
+},
+"https://medium.com/@yohannes222ethiopia/understanding-creational-design-patterns-2425ab2d9564": {
+"final": "https://blog.stackademic.com/understanding-creational-design-patterns-2425ab2d9564?gi=2e4026c4d92b",
+"title": "Understanding Creational Design Patterns",
+"desc": "Design patterns are powerful tools that help developers solve common software design problems. They provide proven solutions and guidelines…",
+"image": "https://miro.medium.com/v2/da:true/resize:fit:1200/0*cXMXRCUYsxSMJwkM",
+"site": "Medium",
+"author": "YohannesTz",
+"words": 1576
+},
+"https://medium.com/@yohannesTz/expo-native-modules-calling-native-functions-made-easy-0720cdadffd8": {
+"final": "https://medium.com/@yohannesTz/expo-native-modules-calling-native-functions-made-easy-0720cdadffd8",
+"title": "Expo Native Modules — Calling Native Functions Made Easy",
+"desc": "React Native has always seemed like an uncharted territory to me. I’ve read a few blogs and heard a lot of positive things about it, but…",
+"image": "https://miro.medium.com/v2/resize:fit:1200/1*VnetNdPcUllP6L7PYfAUCQ.png",
+"site": "Medium",
+"author": "YohannesTz",
+"words": 1118
+},
+"https://medium.com/@yohannes222ethiopia/unleashing-compose-on-the-terminal-building-pikslate-6e0a2ac36a1": {
+"final": "https://blog.stackademic.com/unleashing-compose-on-the-terminal-building-pikslate-6e0a2ac36a1?gi=e5eff7485869",
+"title": "Unleashing Compose on the Terminal: Building Pikslate",
+"desc": "About a week or so ago, Fraol Lemecha prepared a contest that was all about cli-apps and TUI. I had the privilege of participating in this…",
+"image": "https://miro.medium.com/v2/resize:fit:596/1*oqnYwnaf5k-GKf5_er-vzw.png",
+"site": "Medium",
+"author": "YohannesTz",
+"words": 1545
+},
+"https://medium.com/@yohannesTz/powering-realtime-efficient-apps-an-introduction-to-grpc-with-android-1cb8dc9aca2b": {
+"final": "https://medium.com/@yohannesTz/powering-realtime-efficient-apps-an-introduction-to-grpc-with-android-1cb8dc9aca2b",
+"title": "Powering realtime, efficient apps: an Introduction to gRPC with Android",
+"desc": "A few weeks ago, I was doing my daily commute, and I got a call, being told that our app has been crashing since the last update I sent. I…",
+"image": "https://miro.medium.com/v2/da:true/resize:fit:1200/0*eoRRPReXlvMnN_W0",
+"site": "Medium",
+"author": "YohannesTz",
+"words": 2164
+},
+"https://medium.com/@yohannesTz/hacking-telegram-to-tell-me-to-not-bother-people-eb70fc309c37": {
+"final": "https://medium.com/@yohannesTz/hacking-telegram-to-tell-me-to-not-bother-people-eb70fc309c37",
+"title": "“Hacking” telegram to tell me to not bother people",
+"desc": "We all slack off. But the degree to which it differs. I have been told I am “terminally online” by most of my friends and coworkers. I am…",
+"image": "https://miro.medium.com/v2/resize:fit:1200/1*xIUY4oXM8U9izYtybYQ8PQ.jpeg",
+"site": "Medium",
+"author": "YohannesTz",
+"words": 2799
+},
+"https://mikaelendale.substack.com/p/good-night-yall": {
+"final": "https://mikaelendale.substack.com/p/good-night-yall",
+"title": "Good Night, Y'all",
+"desc": "some nights the only one listening is God",
+"image": "https://substackcdn.com/image/fetch/$s_!XW9a!,f_auto,q_auto:best,fl_progressive:steep/https%3A%2F%2Fmikaelendale.substack.com%2Ftwitter%2Fsubscribe-card.jpg%3Fv%3D1148515588%26version%3D9",
+"site": null,
+"author": "Mikael Endale",
+"words": 471
+},
+"https://medium.com/nerd-for-tech/why-you-should-date-a-tech-bro-c7a174ab1b35": {
+"final": "https://yohanneswrites.medium.com/why-you-should-date-a-tech-bro-c7a174ab1b35",
+"title": "Why You Should Date a Tech Bro",
+"desc": "Why You Should Date a Tech Bro PITCHING US FOR MINUTES Welcome! You made it to the sequel of How to Date a Programmer—a brief manual for making it work out with the one who codes. I am sure the …",
+"image": "https://miro.medium.com/v2/resize:fit:403/1*aMr3Q_RQBVYCBod_KnAUGQ.jpeg",
+"site": "Medium",
+"author": "Yohannes Haile",
+"words": 799
+},
+"https://mihaileric.com/The-Emperor-Has-No-Clothes": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://open.substack.com/pub/codenight/p/codenight-weekly-digest-001": {
+"final": "https://open.substack.com/pub/codenight/p/codenight-weekly-digest-001",
+"title": "https://codenight.substack.com/p/codenight-weekly-digest-001?triedRedirect=true",
+"desc": null,
+"image": null,
+"site": null,
+"author": null,
+"words": 9
+},
+"https://open.substack.com/pub/codenight/p/codenight-weekly-digest-002": {
+"final": "https://open.substack.com/pub/codenight/p/codenight-weekly-digest-002",
+"title": "https://codenight.substack.com/p/codenight-weekly-digest-002?triedRedirect=true",
+"desc": null,
+"image": null,
+"site": null,
+"author": null,
+"words": 9
+},
+"https://open.substack.com/pub/simplemen/p/friends-and-its-consequences-have": {
+"final": "https://open.substack.com/pub/simplemen/p/friends-and-its-consequences-have",
+"title": "https://www.adaeternum.com/p/friends-and-its-consequences-have?triedRedirect=true",
+"desc": null,
+"image": null,
+"site": null,
+"author": null,
+"words": 11
+},
+"https://open.substack.com/pub/codenight/p/codenight-weekly-digest-003": {
+"final": "https://open.substack.com/pub/codenight/p/codenight-weekly-digest-003",
+"title": "https://codenight.substack.com/p/codenight-weekly-digest-003?triedRedirect=true",
+"desc": null,
+"image": null,
+"site": null,
+"author": null,
+"words": 9
+},
+"https://mxstbr.com/thoughts/margin/": {
+"final": "https://mxstbr.com/thoughts/margin",
+"title": "Margin considered harmful",
+"desc": "We should ban margin from our React components. Hear me out.",
+"image": "https://mxstbr.com/og?name=Max%20Stoiber%27s%20Essays&title=Margin%20considered%20harmful&subtitle=77,558%20views",
+"site": null,
+"author": null,
+"words": 401
+},
+"https://pastorvlad.org/": {
+"final": "https://pastorvlad.org/",
+"title": "Homepage - Vladimir Savchuk Ministries",
+"desc": "Vladimir Savchuk Ministries is dedicated to spreading the Gospel worldwide. Explore our free spiritual resources and learn about our global missions.",
+"image": "https://pastorvlad.org/wp-content/uploads/2025/02/yoast.png",
+"site": "Vladimir Savchuk Ministries",
+"author": null,
+"words": 182
+},
+"https://openai.com/index/scaling-postgresql": {
+"final": "https://openai.com/index/scaling-postgresql/",
+"title": "Scaling PostgreSQL to power 800 million ChatGPT users",
+"desc": "An inside look at how OpenAI scaled PostgreSQL to millions of queries per second using replicas, caching, rate limiting, and workload isolation.",
+"image": "https://images.ctfassets.net/kftzwdyauwt9/1jMkEyUx0I5dBOoXhBrDcC/da4be6739c5bc7596245833cd2bf6d4c/oai-scaling-postgresql-to-power-800-million-chatgpt-users-seo-16x9.png?w=1600&h=900&fit=fill",
+"site": "OpenAI",
+"author": null,
+"words": 2471
+},
+"https://openai.com/index/unrolling-the-codex-agent-loop": {
+"final": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+"title": "Unrolling the Codex agent loop",
+"desc": "A technical deep dive into the Codex agent loop, explaining how Codex CLI orchestrates models, tools, prompts, and performance using the Responses API.",
+"image": "https://images.ctfassets.net/kftzwdyauwt9/5SVla4Q1Mj9zfLIRRvNBn4/00511d9c01c2bfe3bbe763b8eae1fd85/oai_Unrolling_the_Codex_agent_loop_SEO.png?w=1600&h=900&fit=fill",
+"site": "OpenAI",
+"author": null,
+"words": 3468
+},
+"https://payhip.com/b/LAQFf": {
+"final": "https://payhip.com/b/LAQFf",
+"title": "New Year's Eve Misery",
+"desc": "\"New Year's Eve Misery\" is a compelling fiction book that delves into the complex emotions and struggles faced by individuals during the last night of December. The story explores themes of grief, pressure, anxiety, unfulfillment, fear, guilt, and lo...",
+"image": "https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1hquchhmsb5s1bb91u1ta0ctcd10.jpg",
+"site": "Payhip",
+"author": null,
+"words": 303
+},
+"https://paulgraham.com/ds.html": {
+"final": "https://paulgraham.com/ds.html",
+"title": "Do Things that Don't Scale",
+"desc": null,
+"image": null,
+"site": null,
+"author": null,
+"words": 4241
+},
+"https://polar.sh/field-guide": {
+"final": "https://polar.sh/field-guide",
+"title": "Agent-first Billing: A Field Guide",
+"desc": "How we’re building the most ambitious metering and billing engine for AI software: billing as code, events, meters, local-first checks, guardrails, credits, entitlements and agents. Now in early access.",
+"image": "https://polar.sh/assets/field-guide/og.jpg",
+"site": "Polar",
+"author": null,
+"words": 2713
+},
+"https://projects.kwon.nyc/internet-is-fun": {
+"final": "https://kwon.nyc/internet/",
+"title": "The internet used to be* fun",
+"desc": "A page on Kwon.nyc",
+"image": null,
+"site": null,
+"author": null,
+"words": 1576
+},
+"https://rebeccatoh.co/the-old-internet": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://robimez.notion.site/Building-a-drag-and-drop-widget-system-d109a10920814df1ac3816af0d2f734a": {
+"final": "https://robimez.notion.site/Building-a-drag-and-drop-widget-system-d109a10920814df1ac3816af0d2f734a",
+"title": "Notion | Where teams and agents work together",
+"desc": "Made in Notion, the connected workspace where AI agents and teams organize docs, projects and knowledge together.",
+"image": "https://app.notion.com/images/meta/default.png",
+"site": "Notion",
+"author": null,
+"words": 1
+},
+"https://simonwillison.net/": {
+"final": "https://simonwillison.net/",
+"title": "Simon Willison’s Weblog",
+"desc": null,
+"image": null,
+"site": "Simon Willison’s Weblog",
+"author": "Simon Willison",
+"words": 6002
+},
+"https://shega.co/news/prompted-not-programmed-can-hackathons-still-tell-who-built-what": {
+"final": "https://shega.co/news/prompted-not-programmed-can-hackathons-still-tell-who-built-what",
+"title": "Prompted, Not Programmed. Can Hackathons Still Tell Who Built What?",
+"desc": "AI is helping ship software faster. But can the person using it explain how it works?\n\nAt the Stark Official Hackathon, organised by ALX Ethiopia and Shega, 79 submissions produced just five finalists. Judges said many entries showed more evidence of machine-generated code than original thinking. The winners stood out for a different reason: they could explain their work, defend their decisions and show where AI had helped.\n\nFrom a game inspired by the legend of Kaldi to an AI platform that challenges startup ideas, the competition offered a glimpse of what building with AI demands beyond a working demo.",
+"image": "https://shegastrpool.blob.core.windows.net/media-prod/media-prod/large_DSC_2993_9bf89e3027.JPG",
+"site": "Shega",
+"author": "Aksah Italo",
+"words": 529
+},
+"https://surafel.work/articles/the-hug-of-2026-and-my-second-live-coding-music-performance": {
+"err": "<urlopen error [Errno 11001] getaddrinfo failed>"
+},
+"https://substack.com/@skeptrune/note/p-188990770": {
+"final": "https://skeptrune.substack.com/p/startup-marketing-101",
+"title": "Startup Marketing 101",
+"desc": "I was pretty bad at marketing as a founder, but I've learned a few things since.",
+"image": "https://substackcdn.com/image/fetch/$s_!iuBm!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa2917325-0f4d-4493-a9df-f9d4b5a46513_4096x2304.webp",
+"site": null,
+"author": "skeptrune",
+"words": 1597
+},
+"https://t-shaped.nl/understanding-complexity-like-an-engineer-the-case-of-the-ladybird-browser": {
+"final": "https://t-shaped.nl/understanding-complexity-like-an-engineer-the-case-of-the-ladybird-browser",
+"title": "Do’t let complexity scare you – the case of the Ladybird browser",
+"desc": null,
+"image": "https://wp.z.pixelspark.nl/wp-content/uploads/2024/02/DALL·E-2024-08-29-00.01.16-A-photorealistic-3D-rendered-image-of-a-ladybird-crawling-on-a-spider-web.-The-ladybird-should-have-a-vivid-red-shell-with-black-spots-detailed-legs-150x150.webp",
+"site": null,
+"author": "Tommy van der Vorst",
+"words": 0
+},
+"https://telegra.ph/Jehovah-Jireh-03-31": {
+"final": "https://telegra.ph/Jehovah-Jireh-03-31",
+"title": "Jehovah Jireh",
+"desc": "The unique thing about God is that He knows exactly what we need. Even if at times we don’t agree with his provision, we must trust that God, also known as Jehovah Jireh, meaning “the Lord will provide,” ultimately knows what is best for us and that He has our best interests in mind. \nWhen a child asks a parent if they can eat a whole bag of candy right before bed, most of the time that parent is going to say no. Not because they don’t love their child, but because they know that eating the bag of candy is…",
+"image": null,
+"site": "Telegraph",
+"author": "Untethered_thoughts",
+"words": 1148
+},
+"https://telegra.ph/On-the-Topic-of--Confidence-06-28": {
+"final": "https://telegra.ph/On-the-Topic-of--Confidence-06-28",
+"title": "On the Topic of ...  Confidence",
+"desc": "I write what I thought, and what I thought came to life. So, take my thoughts with a grain of salt. \nGrowing up, we were always encouraged to be confident. Some of us had a hard time being confident, and the rest of us walked around full of it. However, I have come to find out that having confidence later in life is a result of deliberate and directed hard work towards it.\n\nNow, I will not lecture you how crucial confidence is in every aspect of life. You probably already know that. But I will, however, shine…",
+"image": null,
+"site": "Telegraph",
+"author": "Austererie",
+"words": 197
+},
+"https://play.google.com/store/apps/details?id=com.substack.app": {
+"final": "https://play.google.com/store/apps/details?id=com.substack.app",
+"title": "Substack - Apps on Google Play",
+"desc": "Videos, writing, podcasts & more",
+"image": "https://play-lh.googleusercontent.com/UBlh59gph7xdRxHnZ91yDDsLxBuxYS69366uiFGHRBzoZz6subQzVJDcyyHN8BlqKJ49M21NKbmkKkSBb5rcdls=s0-br30",
+"site": null,
+"author": null,
+"words": 622
+},
+"https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/#the-original-sin-floating-point-non-associativity": {
+"final": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/#the-original-sin-floating-point-non-associativity",
+"title": "Defeating Nondeterminism in LLM Inference",
+"desc": "Reproducibility is a bedrock of scientific progress. However, it’s remarkably difficult to get reproducible results out of large language models.\nFor example, you might observe that asking ChatGPT the same question multiple times provides different results. This by itself is not surprising, since getting a result from a language model involves “sampling”, a process that converts the language model’s output into a probability distribution and probabilistically selects a token.\nWhat might be more surprising is that even when we adjust the temperature down to 0This means that the LLM always chooses the highest probability token, which is called greedy sampling. (thus making the sampling theoretically deterministic), LLM APIs are still not deterministic in practice (see past discussions here, here, or here). Even when running inference on your own hardware with an OSS inference library like vLLM or SGLang, sampling still isn’t deterministic (see here or here).",
+"image": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/images/cover-social.png",
+"site": "Thinking Machines Lab",
+"author": "Thinking Machines Lab",
+"words": 5552
+},
+"https://world.hey.com/dhh/capture-less-than-you-create-c30e462e": {
+"final": "https://world.hey.com/dhh/capture-less-than-you-create-c30e462e",
+"title": "Capture less than you create",
+"desc": "I beam with pride when I see companies like Shopify, GitHub, Gusto, Zendesk, Instacart, Procore, Doximity, Coinbase, and others claim billion-dollar valuations from work done with Rails. It's beyond satisfying to see this much value created with a web framework I've spent the last two decades evolving and maintaining. A beautiful prize...",
+"image": "https://world.hey.com/dhh/avatar-e58d6b2d72626dd1d1901253507aa2ea75136c6c",
+"site": null,
+"author": null,
+"words": 369
+},
+"https://www.cracked.com/blog/6-harsh-truths-that-will-make-you-better-person": {
+"err": "HTTP Error 404: Not Found"
+},
+"https://www.gatesnotes.com/AI-agents": {
+"err": "HTTP Error 403: Forbidden"
+},
+"https://www.gotquestions.org/No-True-Scotsman.html": {
+"final": "https://www.gotquestions.org/No-True-Scotsman.html",
+"title": "What is the No True Scotsman fallacy? | GotQuestions.org",
+"desc": "What is the No True Scotsman fallacy? In what ways are Christians sometimes accused of using the No True Scotsman fallacy?",
+"image": "https://www.gotquestions.org/img/OG/No-True-Scotsman.jpg",
+"site": "GotQuestions.org",
+"author": null,
+"words": 1144
+},
+"https://vercel.com/design/guidelines": {
+"final": "https://vercel.com/design/guidelines",
+"title": "Web Interface Guidelines",
+"desc": "Guidelines for building great interfaces on the web. Covers interactions, animations, layout, content, forms, performance & design.",
+"image": "https://k2mkucxia43oc7fa.public.blob.vercel-storage.com/front/design/guidelines-og.png",
+"site": "Vercel Design",
+"author": null,
+"words": 2256
+},
+"https://www.gotquestions.org/eternal-generation.html": {
+"final": "https://www.gotquestions.org/eternal-generation.html",
+"title": "What is the doctrine of eternal generation and is it biblical? | GotQuestions.org",
+"desc": "What is the doctrine of eternal generation and is it biblical? Is God the Father eternally generating God the Son?",
+"image": "https://www.gotquestions.org/img/OG/eternal-generation.jpg",
+"site": "GotQuestions.org",
+"author": null,
+"words": 1594
+},
+"https://www.gotquestions.org/actuality-potentiality.html": {
+"final": "https://www.gotquestions.org/actuality-potentiality.html",
+"title": "What are actuality and potentiality? | GotQuestions.org",
+"desc": "What are actuality and potentiality? How are the concepts of potentiality and actuality useful?",
+"image": "https://www.gotquestions.org/img/OG/actuality-potentiality.jpg",
+"site": "GotQuestions.org",
+"author": null,
+"words": 1306
+},
+"https://www.gotquestions.org/what-is-God.html": {
+"final": "https://www.gotquestions.org/what-is-God.html",
+"title": "What is God? | GotQuestions.org",
+"desc": "What is God? What is God, ontologically? Is it even possible for us to know what God is?",
+"image": "https://www.gotquestions.org/img/OG/what-is-God.jpg",
+"site": "GotQuestions.org",
+"author": null,
+"words": 1048
+},
+"https://www.gotquestions.org/eternal-procession.html": {
+"final": "https://www.gotquestions.org/eternal-procession.html",
+"title": "What is the eternal procession of the Holy Spirit? | GotQuestions.org",
+"desc": "What is the eternal procession of the Holy Spirit? Does the Holy Spirit eternally proceed from both the Father and the Son?",
+"image": "https://www.gotquestions.org/img/OG/eternal-procession.jpg",
+"site": "GotQuestions.org",
+"author": null,
+"words": 949
+},
+"https://www.loglib.io/blog/understanding-web-vitals": {
+"err": "<urlopen error [Errno 11001] getaddrinfo failed>"
+},
+"https://www.notion.so/On-DMs-A-Guide-to-Interacting-with-People-on-Telegram-2ac69478aea8802ba424e9b89fc2ba8f?source=copy_link": {
+"final": "https://app.notion.com/p/On-DMs-A-Guide-to-Interacting-with-People-on-Telegram-2ac69478aea8802ba424e9b89fc2ba8f?source=copy_link&__dm_a=1",
+"title": "Notion | Where teams and agents work together",
+"desc": "A collaborative AI workspace, built on your company context. Build and orchestrate agents right alongside your team",
+"image": "https://app.notion.com/images/meta/default.png",
+"site": "Notion",
+"author": null,
+"words": 1
+},
+"https://www.joshwcomeau.com/css/rules-of-margin-collapse/": {
+"final": "https://www.joshwcomeau.com/css/rules-of-margin-collapse/",
+"title": "The Rules of Margin Collapse • Josh W. Comeau",
+"desc": "“Margin collapse” has a dastardly reputation, one of the trickier parts of CSS. Fortunately, it gets a lot easier once you learn a few rules! In this tutorial, we take a deep dive into the governing principles, and learn how to use them to our advantage.",
+"image": "https://www.joshwcomeau.com/images/og-rules-of-margin-collapse.png",
+"site": null,
+"author": "Josh W. Comeau",
+"words": 2336
+},
+"https://www.youtube.com/watch?v=KVQMoEFUee8": {
+"final": "https://www.youtube.com/watch?v=KVQMoEFUee8",
+"title": "The Horror Of Margins In CSS",
+"desc": "Slightly controversial but man is life better after marginsSources:Margins Considered Harmful - https://mxstbr.com/thoughts/margin/The Rules Of Margin Collap...",
+"image": "https://i.ytimg.com/vi/KVQMoEFUee8/maxresdefault.jpg",
+"site": "YouTube",
+"author": null,
+"words": 27
+},
+"https://www.youtube.com/@vladhungrygen": {
+"final": "https://www.youtube.com/@vladhungrygen",
+"title": "Vlad Savchuk",
+"desc": "Welcome to my channel! I’m the lead pastor of HungryGen Church, and my mission is to bring the full Gospel to the world. Here you’ll find bold, Bible-based teaching on deliverance, spiritual warfare, growing in intimacy with the Holy Spirit, overcoming sin, and living in freedom and dominion through Jesus Christ.\n\nYou can also follow my other channels:\n\t•\tRussian channel (teachings in Russian)\n\t•\tSpanish channel (teachings in Spanish)\n\t•\tPrayer channel (all prayers and instrumentals uploaded in one place)\n\n📖 Free Books & Resources — Vladimir Savchuk Ministries offers free books and tools to help you grow in faith.\n\n🔥 Join our Telegram Community to stay spiritually strong through:\n✅ Weekly Bible Memory\n✅ Mon–Fri Hour of Prayer\n✅ E-Courses, Books, & Devotionals",
+"image": "https://yt3.googleusercontent.com/Ztr91kaKhJQ0HXTZKsHf_GbMYsJcxhBrYZKVVH2AH71vl7eNW7urJ6xvDsbCZSHu6sagHtGA=s900-c-k-c0x00ffffff-no-rj",
+"site": "YouTube",
+"author": null,
+"words": 23
+},
+"https://x.com/alexandr_wang/status/2103551714536439951": {
+"final": "https://x.com/alexandr_wang/status/2103551714536439951",
+"title": "Alexandr Wang on X: \"Why We're Building Muse\" / X",
+"desc": "Why We're Building Muse",
+"image": "https://pbs.twimg.com/media/HTFQcRdbUAABLTe?format=webp&name=large",
+"site": "X (formerly Twitter)",
+"author": "https://x.com/alexandr_wang",
+"words": 408
+},
+"https://www.washingtonpost.com/technology/2023/07/29/meta-threads-mark-zuckerberg-rival-twitter-musk/": {
+"err": "The read operation timed out"
+},
+"https://yohanneswrites.medium.com/on-not-moving-out-reasons-to-never-go-indie-460237c21af9": {
+"final": "https://yohanneswrites.medium.com/on-not-moving-out-reasons-to-never-go-indie-460237c21af9",
+"title": "on not moving out — reasons to never go indie",
+"desc": "(as a 27-yo guy living in his mom’s basement)",
+"image": "https://miro.medium.com/v2/da:true/bc1f8416df0cad099e43cda2872716e5864f18a73bda2a7547ea082aca9b5632",
+"site": "Medium",
+"author": "Yohannes Haile",
+"words": 788
+},
+"https://x86re.com": {
+"final": "https://x86re.com",
+"title": "x86re",
+"desc": null,
+"image": null,
+"site": null,
+"author": null,
+"words": 49
+},
+"https://evanhahn.com/worlds-smallest-png/": {
+"final": "https://evanhahn.com/worlds-smallest-png/",
+"title": "The world's smallest PNG",
+"desc": "It takes 67 bytes to make one black pixel. How does it work?",
+"image": null,
+"site": null,
+"author": null,
+"words": 2334
+},
+"https://wix-ux.com/when-life-gives-you-lemons-write-better-error-messages-46c5223e1a2f": {
+"final": "https://wix-ux.com/when-life-gives-you-lemons-write-better-error-messages-46c5223e1a2f?gi=9d3f16acf42b",
+"title": "When life gives you lemons, write better error messages",
+"desc": "When it comes to error handling, it truly is a team sport",
+"image": "https://miro.medium.com/v2/resize:fit:813/1*TpQzPue3oTK6J6oYZyQTtA.png",
+"site": "Medium",
+"author": "Jenni Nadler",
+"words": 1891
+},
+"https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being": {
+"final": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being",
+"title": "Models Can Communicate via Inference Servers Despite Being Sandboxed — LessWrong",
+"desc": "TL;DR\n * Two agents running on the same inference server can reliably communicate, even if they cannot send each other messages or access the same fi…",
+"image": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/7wzWuLP3HhyBLmKfo/ilkdsamuxja1dvu4uah2",
+"site": null,
+"author": null,
+"words": 4711
+}
+}

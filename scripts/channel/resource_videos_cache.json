@@ -1,0 +1,495 @@
+{
+"https://www.youtube.com/playlist?list=PLW8bTPfXNGdC5Co0VnBK1yVzAwSSphzpJ": {
+"type": "playlist",
+"list": "PLW8bTPfXNGdC5Co0VnBK1yVzAwSSphzpJ",
+"title": "Wireshark Masterclass",
+"author": "Chris Greer",
+"thumb": "https://i.ytimg.com/vi/OU-A2EmVrKQ/hqdefault.jpg"
+},
+"https://youtube.com/@ligonier": {
+"type": "channel",
+"path": "@ligonier",
+"list": "UUb5DNVZ9JoceK_vEFCqVKrA",
+"title": "Ligonier Ministries",
+"avatar": "https://yt3.googleusercontent.com/e8sj7sIHfDfLCZTMPqCUcDGO2eE8ME9KpwUnw_VLgKs6C0Y__0E2anChnKyGSiJgC0VC86q5-6s=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@gracetoyou": {
+"type": "channel",
+"path": "@gracetoyou",
+"list": "UU4mfttEYqZ51vCJlZZMXbsQ",
+"title": "Grace to You",
+"avatar": "https://yt3.googleusercontent.com/5flS_zZWAlvnI4OHZ9mxfwmGM4L4qZfVX1vLHEz0_osrneIVduISSo6v6-3DUJZRPNT0jMGZmA=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@CalvaryABQ/playlists": {
+"type": "channel",
+"path": "@CalvaryABQ",
+"list": "UUUBo7rFf_FMtuE92lyGiZ8Q",
+"title": "Calvary Church with Skip Heitzig",
+"avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mnLgxU8wbAzkrx_Mf3TOfX1KRzf55nmjILqjdOQD1O4mI=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@Through-the-Bible/playlists": {
+"type": "channel",
+"path": "@Through-the-Bible",
+"list": "UUhnVoek_V6NgBi0wSjapYmA",
+"title": "Through the Bible with Pastor Paul",
+"avatar": "https://yt3.googleusercontent.com/A2RQyrSdbcLWQajLFvtZLfj6M_Xdy1K4DY6BE2ZvG8YB1XJ0hNQdrYE4nrx5EFtjxy73aDn3MVs=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@cornerstonechpl/playlists": {
+"type": "channel",
+"path": "@cornerstonechpl",
+"list": "UUY4iEwC_u4mYfGxSb5CYSTQ",
+"title": "Cornerstone Chapel - Leesburg, VA",
+"avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kZR8mFoRLMQFAp5WygF3WJb_HaJjaSm0lWwmNGpREtqwU=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@bibleproject/playlists": {
+"type": "channel",
+"path": "@bibleproject",
+"list": "UUJjTpZCiHTd9lqYWsWge1_g",
+"title": "BibleProject",
+"avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lIFcSUU-UASiecdxDnjGhA7SsLXv-wYu2LuLnJXsJxyJ8=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@BibleProjectAmharic/videos": {
+"type": "channel",
+"path": "@BibleProjectAmharic",
+"list": "UUVfwlh9XpX2Y_tQfjeln9QA",
+"title": "BibleProject - Amharic / አማርኛ",
+"avatar": "https://yt3.googleusercontent.com/NGlfugD8KNqrUUryHATVDppDUdW9NL9ffBAGu6gm2eEml1IAHRxKPiFVmOSmyPmhS1aY-NWAWJo=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@dawitfassilministries/playlists": {
+"type": "channel",
+"path": "@dawitfassilministries",
+"list": "UUua1cR5sVxV99jHslLaRTRA",
+"title": "Dawit Fassil Official  የወንጌል እውነት ቤተ ክርስቲያን",
+"avatar": "https://yt3.googleusercontent.com/kyrhPZJhrJiIfmkkVClK1AsPH3HVEQr5XY04cytzcics3x1LkeB39T_Ho7KfCNnhAlCP-BFT6QY=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/playlist?list=PL5wXjN8C0QiNQbBgMm6me45sSnsVVqHe8": {
+"type": "playlist",
+"list": "PL5wXjN8C0QiNQbBgMm6me45sSnsVVqHe8",
+"title": "The Gospel of Matthew",
+"author": "Equip Media",
+"thumb": "https://i.ytimg.com/vi/uDpztK8OzcI/hqdefault.jpg"
+},
+"https://youtube.com/playlist?list=PL5wXjN8C0QiM3ziSRDEtIdS8Nt04lyPqD": {
+"type": "playlist",
+"list": "PL5wXjN8C0QiM3ziSRDEtIdS8Nt04lyPqD",
+"title": "Ephesians",
+"author": "Equip Media",
+"thumb": "https://i.ytimg.com/vi/CNXn2oIA-KM/hqdefault.jpg"
+},
+"https://youtube.com/playlist?list=PLqmQE98QJl-cywiWzjS6LxEfr9iKxUUHF": {
+"type": "playlist",
+"list": "PLqmQE98QJl-cywiWzjS6LxEfr9iKxUUHF",
+"title": "ዕብራውያን ተከታታይ ትምህርት",
+"author": "Prophet Tilahun Tsegaye ECRC",
+"thumb": "https://i.ytimg.com/vi/ZmeDNQQlEIU/hqdefault.jpg"
+},
+"https://youtube.com/playlist?list=PLQ7HWqd0j1-mGeAWf3bgyyW5EZYZ_z64g": {
+"type": "playlist",
+"list": "PLQ7HWqd0j1-mGeAWf3bgyyW5EZYZ_z64g",
+"title": "የገላትያ ተከታታይ ትምህርት",
+"author": "MARSIL TV WORLDWIDE",
+"thumb": "https://i.ytimg.com/vi/Dmox775cTdU/hqdefault.jpg"
+},
+"https://youtube.com/playlist?list=PLQ7HWqd0j1-lrTG80Y32qCSjKjMrdDN8A": {
+"type": "playlist",
+"list": "PLQ7HWqd0j1-lrTG80Y32qCSjKjMrdDN8A",
+"title": "የዮሕንስ ወንጌል",
+"author": "MARSIL TV WORLDWIDE",
+"thumb": "https://i.ytimg.com/vi/4JnnErvkpBk/hqdefault.jpg"
+},
+"https://www.youtube.com/playlist?list=PLQ7HWqd0j1-mGimm84zzS3jI73Dlwi1lN": {
+"type": "playlist",
+"list": "PLQ7HWqd0j1-mGimm84zzS3jI73Dlwi1lN",
+"title": "የዮሐንስ ራዕይ ትምህርት",
+"author": "MARSIL TV WORLDWIDE",
+"thumb": "https://i.ytimg.com/vi/jUK0bR-k4L8/hqdefault.jpg"
+},
+"https://youtube.com/playlist?list=PLNB7sxIIPgHWPMUb6plPPUcpE4zzNsEki": {
+"type": "playlist",
+"list": "PLNB7sxIIPgHWPMUb6plPPUcpE4zzNsEki",
+"title": "ትንቢተ ዳንኤል",
+"author": "Ayat Mekane Yesus Church",
+"thumb": "https://i.ytimg.com/vi/vAwhyMVJkeA/hqdefault.jpg"
+},
+"https://youtube.com/@AyatMekaneYesusChurch/playlists": {
+"type": "channel",
+"path": "@AyatMekaneYesusChurch",
+"list": "UUor7nVZ2WgCv_RUE1vgtsoQ",
+"title": "Ayat Mekane Yesus Church",
+"avatar": "https://yt3.googleusercontent.com/O07Cs-iaK4nzMp9NM0noD8ob-SCoe43dne0lASRPaRGzxDIqQdRhFOPn566Xee4rEkge3pAQQg=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/playlist?list=PL5wXjN8C0QiMtQb7VhhTz34f7tOjZ04Tj": {
+"type": "playlist",
+"list": "PL5wXjN8C0QiMtQb7VhhTz34f7tOjZ04Tj",
+"title": "እነሆ እምነታችን : Behold Our Faith",
+"author": "Equip Media",
+"thumb": "https://i.ytimg.com/vi/SsvAsKvb5Q8/hqdefault.jpg"
+},
+"https://youtube.com/watch?v=2kjp9yAKpT4": {
+"type": "video",
+"id": "2kjp9yAKpT4",
+"title": "Welcome to the Dart and Flutter tutorial!",
+"author": "Flutter"
+},
+"https://youtube.com/watch?v=yDNPboqqnfM": {
+"type": "video",
+"id": "yDNPboqqnfM",
+"title": "Startup Secrets: Seize Your Story",
+"author": "Harvard Innovation Labs"
+},
+"https://youtube.com/watch?v=z8bllh74Lck": {
+"type": "video",
+"id": "z8bllh74Lck",
+"title": "oops, you're a programmer now | everything you should know",
+"author": "Syntax"
+},
+"https://youtube.com/watch?v=Yu5lt_q-4fE": {
+"type": "video",
+"id": "Yu5lt_q-4fE",
+"title": "The next step from Markdown",
+"author": "samuel åkesson"
+},
+"https://youtube.com/watch?v=JfaLQqfXqPA": {
+"type": "video",
+"id": "JfaLQqfXqPA",
+"title": "RFT, DPO, SFT: Fine-tuning with OpenAI — Ilan Bigio, OpenAI",
+"author": "AI Engineer"
+},
+"https://youtube.com/watch?v=bk0TmxoZlUY": {
+"type": "video",
+"id": "bk0TmxoZlUY",
+"title": "Evals 101 — Doug Guthrie, Braintrust",
+"author": "AI Engineer"
+},
+"https://youtube.com/@affinitywithdansky": {
+"type": "channel",
+"path": "@affinitywithdansky",
+"list": "UUbqKWUKmchbqi19D8TIJomw",
+"title": "Affinity with Dansky",
+"avatar": "https://yt3.googleusercontent.com/fp8qGDsXh5Zbd1DuwVsRy7um_MHHmnBygi4hscwR5UqkoPZdCNzhbR9kk3jS0xUA7MDDpYocow=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@JamesRitson": {
+"type": "channel",
+"path": "@JamesRitson",
+"list": "UUQZN-kIrZUQyoTnexM3jJAw",
+"title": "James Ritson",
+"avatar": "https://yt3.googleusercontent.com/xZMTnvgOUGf6E9GRNXvLWf-eBPkcvie_l453w1kwcTjzu_uHmooYlURNRFRQpAavZwZKiKtk5g=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/watch?v=MYLyJMpK-fA": {
+"type": "video",
+"id": "MYLyJMpK-fA",
+"title": "The ULTIMATE Guide to All 68 Tools in Affinity 3",
+"author": "Dansky"
+},
+"https://youtube.com/watch?v=lTeperbIZBc": {
+"type": "video",
+"id": "lTeperbIZBc",
+"title": "Complete Beginners Guide To Affinity 2026 🔥",
+"author": "Will Paterson"
+},
+"https://www.youtube.com/watch?v=3PTAhPeoMkU": {
+"type": "video",
+"id": "3PTAhPeoMkU",
+"title": "Keyshift - type Amharic anywhere on the web!",
+"author": "Learn Build Share"
+},
+"https://www.youtube.com/watch?v=g-1kUvJqagw": {
+"type": "video",
+"id": "g-1kUvJqagw",
+"title": "Merging Thumbnails",
+"author": "emnerson"
+},
+"https://youtube.com/@NDC": {
+"type": "channel",
+"path": "@NDC",
+"list": "UUTdw38Cw6jcm0atBPA39a0Q",
+"title": "NDC Conferences",
+"avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m9F60Dip2aA-2SkED8ssMmJ1oAiqU7JVevR8ZWKnqsNnU=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@StrangeLoopConf": {
+"type": "channel",
+"path": "@StrangeLoopConf",
+"list": "UU_QIfHvN9auy2CoOdSfMWDw",
+"title": "Strange Loop Conference",
+"avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mSLDc_P8A4YJP-k3Ulkbw2HhrGyyv3YDRZqn1EJHyxvg=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@GOTO-": {
+"type": "channel",
+"path": "@GOTO-",
+"list": "UUs_tLP3AiwYKwdUHpltJPuA",
+"title": "GOTO Conferences",
+"avatar": "https://yt3.googleusercontent.com/DGZrs_HUrQ_FhFZluFSetLFtf2oD8o02HMfcjF6Z2IsMcxZJuZywBx0MEwsb7m8Pk4gK-yLWnw=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@aiDotEngineer": {
+"type": "channel",
+"path": "@aiDotEngineer",
+"list": "UULKPca3kwwd-B59HNr-_lvA",
+"title": "AI Engineer",
+"avatar": "https://yt3.googleusercontent.com/ajVemEB89DAOemsbfuMY6ZOWXJAACx3cbty9z21jeqRKODaVkDBSRun1b1xfQJljEsziOWS_Mg=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/playlist?list=PLuI2ZfvGpzwCEXrl_K6bW5OqNpZq3HkMa": {
+"type": "playlist",
+"list": "PLuI2ZfvGpzwCEXrl_K6bW5OqNpZq3HkMa",
+"title": "AI Foundations",
+"author": "Cursor",
+"thumb": "https://i.ytimg.com/vi/IccjZDV93lw/hqdefault.jpg"
+},
+"https://youtube.com/watch?v=06PqMjBO52o": {
+"type": "video",
+"id": "06PqMjBO52o",
+"title": "Birk Jernström — Polar, Open Source, Tictail, Upbringings, Family, Faith, Hobbies",
+"author": "Dagmawi Babi"
+},
+"https://youtube.com/watch?v=p3sij8QzONQ": {
+"type": "video",
+"id": "p3sij8QzONQ",
+"title": "LLMs from Scratch – Practical Engineering from Base Model to PPO RLHF",
+"author": "freeCodeCamp.org"
+},
+"https://www.youtube.com/@HunterScript/videos": {
+"type": "channel",
+"path": "@HunterScript",
+"list": "UUVup6xYPtdhKIOxyiXPWgnA",
+"title": "HunterScript",
+"avatar": "https://yt3.googleusercontent.com/X8e9SYl_kKg25XPzLm_qZDZX4kLQV1GzCkAxE0s7NsO8JC55qU7EnkZloJqyxn-xLUFF9aLekkw=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/watch?v=ZoZxQwp1PiM": {
+"type": "video",
+"id": "ZoZxQwp1PiM",
+"title": "The Ultimate MCP Crash Course - Build From Scratch",
+"author": "Web Dev Simplified"
+},
+"https://youtube.com/watch?v=1FqiNnOsrgM": {
+"type": "video",
+"id": "1FqiNnOsrgM",
+"title": "MCP Explained | What, Why and How",
+"author": "Syntax"
+},
+"https://youtube.com/watch?v=CCaUnet8SB4": {
+"type": "video",
+"id": "CCaUnet8SB4",
+"title": "How to Build an MCP Server (Model Context Protocol Explained)",
+"author": "Syntax"
+},
+"https://youtube.com/watch?v=m46tZX6vceI": {
+"type": "video",
+"id": "m46tZX6vceI",
+"title": "MCPs explained (and how to build one)",
+"author": "Volo Builds"
+},
+"https://youtube.com/watch?v=kQmXtrmQ5Zg": {
+"type": "video",
+"id": "kQmXtrmQ5Zg",
+"title": "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic",
+"author": "AI Engineer"
+},
+"https://youtu.be/7g4cGHwEBQ8": {
+"type": "video",
+"id": "7g4cGHwEBQ8",
+"title": "Advanced flutter full course",
+"author": "Kal"
+},
+"https://youtube.com/watch?v=TSFJ2OH1PQA": {
+"type": "video",
+"id": "TSFJ2OH1PQA",
+"title": "Make it Yourself: 1000 Useful Things to Make (Free Book)",
+"author": "N-O-D-E"
+},
+"https://youtube.com/watch?v=mznYKPvhcfw": {
+"type": "video",
+"id": "mznYKPvhcfw",
+"title": "Dokploy - Introduction",
+"author": "Dokploy"
+},
+"https://youtube.com/watch?v=8DQailPy3q8": {
+"type": "video",
+"id": "8DQailPy3q8",
+"title": "Svelte 5 Basics - Complete Svelte 5 Course for Beginners",
+"author": "Syntax"
+},
+"https://youtube.com/playlist?list=PL30C13C91CFFEFEA6": {
+"type": "playlist",
+"list": "PL30C13C91CFFEFEA6",
+"title": "Justice with Michael Sandel",
+"author": "Harvard University",
+"thumb": "https://i.ytimg.com/vi/kBdfcR-8hEY/hqdefault.jpg"
+},
+"https://youtube.com/watch?v=76acHVJfziw": {
+"type": "video",
+"id": "76acHVJfziw",
+"title": "Introducing 0DE5",
+"author": "Kay Lack"
+},
+"https://www.youtube.com/playlist?list=PLj6YT8oL2zOmNzTNxHKLuGIYHcNIIvPMi": {
+"type": "playlist",
+"list": "PLj6YT8oL2zOmNzTNxHKLuGIYHcNIIvPMi",
+"title": "TON Blockchain course",
+"author": "PRAYFORCRYPTO",
+"thumb": "https://i.ytimg.com/vi/fyDcPL0qm1s/hqdefault.jpg"
+},
+"https://www.youtube.com/@vladhungrygen": {
+"type": "channel",
+"path": "@vladhungrygen",
+"list": "UUepd4FK0Zo0yaZ1-n2b83tw",
+"title": "Vlad Savchuk",
+"avatar": "https://yt3.googleusercontent.com/Ztr91kaKhJQ0HXTZKsHf_GbMYsJcxhBrYZKVVH2AH71vl7eNW7urJ6xvDsbCZSHu6sagHtGA=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/playlist?list=PLFt_AvWsXl0dPhqVsKt1Ni_46ARyiCGSq": {
+"type": "playlist",
+"list": "PLFt_AvWsXl0dPhqVsKt1Ni_46ARyiCGSq",
+"title": "Exploring How Computers Work",
+"author": "Sebastian Lague",
+"thumb": "https://i.ytimg.com/vi/QZwneRb-zqA/hqdefault.jpg"
+},
+"https://www.youtube.com/watch?v=ShoG-CSvX1U&list=PLVvvywugKb1da3HUMSZssX5JHkj9ZciPY": {
+"type": "video",
+"id": "ShoG-CSvX1U",
+"title": "Digital logic sim - Multiply binary numbers #digitallogic",
+"author": "Unsafe lab"
+},
+"https://youtu.be/nu_tvruoK18": {
+"type": "video",
+"id": "nu_tvruoK18",
+"title": "I MADE A COMPUTER in a digital software (Calculator computer)",
+"author": "Logical"
+},
+"https://www.youtube.com/watch?v=Kbbzwabgtok": {
+"type": "video",
+"id": "Kbbzwabgtok",
+"title": "CPU Design Digital Logic - Stream 1",
+"author": "ChiliTomatoNoodle"
+},
+"https://www.youtube.com/watch?v=LS4UQu2VkcA": {
+"type": "video",
+"id": "LS4UQu2VkcA",
+"title": "CPU Design Digital Logic - Stream 2",
+"author": "ChiliTomatoNoodle"
+},
+"https://www.youtube.com/watch?v=Kcl3t7XKE0g": {
+"type": "video",
+"id": "Kcl3t7XKE0g",
+"title": "I MADE A PROGRAMMABLE COMPUTER...In a digital software (FULL)",
+"author": "Logical"
+},
+"https://www.youtube.com/watch?v=BA12Z7gQ4P0": {
+"type": "video",
+"id": "BA12Z7gQ4P0",
+"title": "Using an EEPROM to replace combinational logic",
+"author": "Ben Eater"
+},
+"https://www.youtube.com/watch?v=a3wh7xV5PBU": {
+"type": "video",
+"id": "a3wh7xV5PBU",
+"title": "Decoder Explained | What is Decoder? Applications of Decoder | 5 to 32 Decoder using 3 to 8 Decoders",
+"author": "ALL ABOUT ELECTRONICS"
+},
+"https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm": {
+"type": "playlist",
+"list": "PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm",
+"title": "Digital Electronics",
+"author": "Neso Academy",
+"thumb": "https://i.ytimg.com/vi/M0mx8S05v60/hqdefault.jpg"
+},
+"https://youtube.com/playlist?list=PLyHSZvOEP5Ebu9XpEVQTrhMGBlqpG6Hur": {
+"type": "playlist",
+"list": "PLyHSZvOEP5Ebu9XpEVQTrhMGBlqpG6Hur",
+"title": "Electronics",
+"author": "Xad",
+"thumb": "https://i.ytimg.com/vi/75_bfnKGBrs/hqdefault.jpg"
+},
+"https://www.youtube.com/watch?v=WlUOr4z3Lbs": {
+"type": "video",
+"id": "WlUOr4z3Lbs",
+"err": "HTTP Error 404: Not Found"
+},
+"https://www.youtube.com/playlist?list=PL75A1967B78B0D5A4": {
+"type": "playlist",
+"list": "PL75A1967B78B0D5A4",
+"title": "An 8-Bit TTL CPU + GPU",
+"author": "Esperantanaso",
+"thumb": "https://i.ytimg.com/vi/CpVnZQ81qrE/hqdefault.jpg"
+},
+"https://www.youtube.com/watch?v=yl8vPW5hydQ": {
+"type": "video",
+"id": "yl8vPW5hydQ",
+"title": "How do CPUs read machine code? — 6502 part 2",
+"author": "Ben Eater"
+},
+"https://www.youtube.com/watch?v=i_LwzRVP7bg": {
+"type": "video",
+"id": "i_LwzRVP7bg",
+"title": "Machine Learning for Everybody – Full Course",
+"author": "freeCodeCamp.org"
+},
+"https://www.youtube.com/watch?v=7eh4d6sabA0": {
+"type": "video",
+"id": "7eh4d6sabA0",
+"title": "Python Machine Learning Tutorial (Data Science)",
+"author": "Programming with Mosh"
+},
+"https://www.youtube.com/watch?v=dPWYUELwIdM": {
+"type": "video",
+"id": "dPWYUELwIdM",
+"title": "How Deep Neural Networks Work - Full Course for Beginners",
+"author": "freeCodeCamp.org"
+},
+"https://www.youtube.com/watch?v=kCc8FmEb1nY": {
+"type": "video",
+"id": "kCc8FmEb1nY",
+"title": "Let's build GPT: from scratch, in code, spelled out.",
+"author": "Andrej Karpathy"
+},
+"https://youtu.be/zjkBMFhNj_g": {
+"type": "video",
+"id": "zjkBMFhNj_g",
+"title": "[1hr Talk] Intro to Large Language Models",
+"author": "Andrej Karpathy"
+},
+"https://youtube.com/@BibleProject": {
+"type": "channel",
+"path": "@BibleProject",
+"list": "UUJjTpZCiHTd9lqYWsWge1_g",
+"title": "BibleProject",
+"avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lIFcSUU-UASiecdxDnjGhA7SsLXv-wYu2LuLnJXsJxyJ8=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/@BibleProjectAmharic": {
+"type": "channel",
+"path": "@BibleProjectAmharic",
+"list": "UUVfwlh9XpX2Y_tQfjeln9QA",
+"title": "BibleProject - Amharic / አማርኛ",
+"avatar": "https://yt3.googleusercontent.com/NGlfugD8KNqrUUryHATVDppDUdW9NL9ffBAGu6gm2eEml1IAHRxKPiFVmOSmyPmhS1aY-NWAWJo=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://www.youtube.com/watch?v=icsfr3vOKV4": {
+"type": "video",
+"id": "icsfr3vOKV4",
+"title": "C++ በአማርኛ | በ1 ሰአት | Learn C++ in Amharic",
+"author": "Silicon Addis"
+},
+"https://www.youtube.com/watch?v=aIgFCktFQFU": {
+"type": "video",
+"id": "aIgFCktFQFU",
+"title": "How to Get MINECRAFT Font in VSCODE",
+"author": "ouckah"
+},
+"https://www.youtube.com/@NoBoilerplate": {
+"type": "channel",
+"path": "@NoBoilerplate",
+"list": "UUMHZ1P2iYimObhtHKfPz7gw",
+"title": "No Boilerplate",
+"avatar": "https://yt3.googleusercontent.com/PmKxwlKDcB9iLB_y5rVNJZ80pJjZR9HKjmQIer-H22XhO3uINjhmv9ouPedH1OBeDtrGtY9bNgw=s900-c-k-c0x00ffffff-no-rj"
+},
+"https://youtube.com/playlist?list=PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8": {
+"type": "playlist",
+"list": "PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8",
+"title": "The Rust Lang Book",
+"author": "Let's Get Rusty",
+"thumb": "https://i.ytimg.com/vi/OX9HJsJUDxA/hqdefault.jpg"
+},
+"https://youtube.com/@letsgetrusty": {
+"type": "channel",
+"path": "@letsgetrusty",
+"list": "UUSp-OaMpsO8K0KkOqyBl7_w",
+"title": "Let's Get Rusty",
+"avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nhsb1R9TQk_lpPs8bV8s2Pk5xoTCQEUn6i4C-Wtrt9Dw=s900-c-k-c0x00ffffff-no-rj"
+}
+}

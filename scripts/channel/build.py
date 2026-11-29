@@ -113,9 +113,18 @@ GREETING = re.compile(
 REF_LINE = re.compile(r'^\s*(?:[—–\-~]+|―)\s*(.+)$')
 REF_ANY = re.compile(r'^\s*((?:[1-3]\s*)?[A-Za-zሀ-᎟][A-Za-zሀ-᎟\.\s]{1,30}\s*\d{1,3}\s*[:፥፡]\s*\d{1,3}(?:\s*[-–,]\s*\d{1,3})*)\s*$')
 
+# Posts announcing the site's own pages (#MyProjects + #Portfolio) mention the page's hashtag
+# but aren't a verse or a showcase entry.
+SITE_ANNOUNCEMENT = {'myprojects', 'portfolio'}
+
+
+def announces_site(m):
+    return SITE_ANNOUNCEMENT <= {t.lower() for t in tags(m)}
+
+
 verses = []
 for m in messages:
-    if 'scripture' not in [t.lower() for t in tags(m)]:
+    if 'scripture' not in [t.lower() for t in tags(m)] or announces_site(m):
         continue
     raw = plain(m)
     raw = re.sub(r'#\w+', '', raw)
@@ -197,7 +206,7 @@ def showcase_title(text):
 showcase = []
 for m in messages:
     tl = [t.lower() for t in tags(m)]
-    if not SHOWCASE_TAGS & set(tl):
+    if not SHOWCASE_TAGS & set(tl) or announces_site(m):
         continue
     segs = segments(m)
     text = seg_text(segs)
@@ -337,7 +346,7 @@ channel_log = []
 for m in messages:
     tg = tags(m)
     tl = {t.lower() for t in tg}
-    if not tl & CATEGORY_TAGS:
+    if not tl & CATEGORY_TAGS or announces_site(m):
         continue
     titles = []
     for t in tg:
