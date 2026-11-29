@@ -1,10 +1,9 @@
 import { error } from '@sveltejs/kit';
 import { posts, listPosts } from '$lib/channel/showcase';
-import type { EntryGenerator, PageServerLoad } from './$types';
+import type { PageServerLoad } from './$types';
 
-export const prerender = true;
-
-export const entries: EntryGenerator = () => posts.map((p) => ({ id: String(p.id) }));
+// Prerendering every post generates two Vercel routing rules per page and exceeds its route limit.
+export const prerender = false;
 
 export const load: PageServerLoad = ({ params }) => {
 	const i = posts.findIndex((p) => String(p.id) === params.id);
