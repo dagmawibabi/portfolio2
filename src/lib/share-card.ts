@@ -183,7 +183,7 @@ const white = (alpha: number) => `rgba(255, 255, 255, ${alpha})`;
 // ---------------------------------------------------------------------------------------------
 // Text layout
 
-interface TextStyle {
+export interface TextStyle {
 	family: string;
 	size: number;
 	minSize?: number;
@@ -205,7 +205,7 @@ interface Block {
 	width: number;
 }
 
-const setFont = (ctx: CanvasRenderingContext2D, style: TextStyle, size: number) => {
+export const setFont = (ctx: CanvasRenderingContext2D, style: TextStyle, size: number) => {
 	ctx.font = `${style.italic ? 'italic ' : ''}${style.weight ?? 400} ${size}px ${style.family}`;
 	// letterSpacing isn't in every browser yet; without it the text is just untracked
 	const tracked = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
@@ -234,7 +234,7 @@ const ellipsize = (ctx: CanvasRenderingContext2D, line: string, maxWidth: number
 };
 
 // Shrinks the text toward minSize until it fits in maxLines, then truncates what's left
-const layout = (
+export const layout = (
 	ctx: CanvasRenderingContext2D,
 	text: string,
 	style: TextStyle,
@@ -260,7 +260,7 @@ const layout = (
 	return { lines, style, size, lh, height: lines.length * lh, width };
 };
 
-const drawBlock = (
+export const drawBlock = (
 	ctx: CanvasRenderingContext2D,
 	block: Block,
 	x: number,
@@ -275,16 +275,16 @@ const drawBlock = (
 };
 
 // A vertical stack of blocks; `gap` is the space above an item (ignored for the first)
-interface StackItem {
+export interface StackItem {
 	height: number;
 	gap: number;
 	draw: (y: number) => void;
 }
 
-const stackHeight = (items: StackItem[]) =>
+export const stackHeight = (items: StackItem[]) =>
 	items.reduce((total, item, i) => total + item.height + (i ? item.gap : 0), 0);
 
-const drawStack = (items: StackItem[], top: number) => {
+export const drawStack = (items: StackItem[], top: number) => {
 	let y = top;
 	items.forEach((item, i) => {
 		if (i) y += item.gap;
@@ -295,7 +295,7 @@ const drawStack = (items: StackItem[], top: number) => {
 };
 
 // Builds the stack at decreasing scales until it fits in maxHeight
-const fitStack = (build: (k: number) => StackItem[], maxHeight: number) => {
+export const fitStack = (build: (k: number) => StackItem[], maxHeight: number) => {
 	let k = 1;
 	let items = build(k);
 	while (stackHeight(items) > maxHeight && k > 0.55) {
@@ -377,7 +377,7 @@ const drawBlurred = (ctx: CanvasRenderingContext2D, img: HTMLImageElement, w: nu
 };
 
 // Logos aren't all square, so fit them inside the box instead of stretching
-const drawLogo = (
+export const drawLogo = (
 	ctx: CanvasRenderingContext2D,
 	img: HTMLImageElement,
 	x: number,
