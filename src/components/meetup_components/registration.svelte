@@ -1,288 +1,142 @@
 <script lang="ts">
-	import { ArrowRight, CalendarDays, MapPin, Users } from 'lucide-svelte';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
+	import { ArrowRight } from 'lucide-svelte';
 	import { Circle } from 'svelte-loading-spinners';
-	// import QR from '@svelte-put/qr/img/QR.svelte';
-	import { qr } from '@svelte-put/qr/img';
-	import { createQrSvgString, createQrSvgDataUrl } from '@svelte-put/qr';
-	import { Download } from '@jis3r/icons';
+	import TicketQr from './ticket_qr.svelte';
 
-	function scrollToPageTwo(e: any) {
-		e.preventDefault();
-		document.querySelector('#thank_you')?.scrollIntoView({ behavior: 'smooth' });
-	}
+	let { count }: { count: number } = $props();
 
-	let iconHovered1 = $state(false);
+	// 'Showcasing' and 'Events' are switched off for 2026; add them back here to reopen them
+	const TYPES = ['Attending', 'Guest', 'Creator', 'Hackathon'] as const;
 
 	let fullname = $state('');
 	let email = $state('');
 	let phone = $state('');
 	let occupation = $state('');
+	let attendanceType = $state('');
 	let link = $state('');
 	let teammates = $state('');
-	let attendanceType = $state('');
-	let isRegistering = $state(false);
-	let qrCode = $state('');
+	let submitting = $state(false);
+	let error = $state('');
+	let ticketId = $state('');
 
-	function validateForm() {
-		if (
-			!fullname.trim() ||
-			!email.trim() ||
-			!phone.trim() ||
-			!occupation.trim() ||
-			!attendanceType.trim()
-		) {
-			alert('Please fill all required fields.');
-			return false;
-		}
+	function validate() {
+		if (fullname.trim().length < 2) return 'Enter your full name.';
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return 'Enter a valid email.';
+		if (phone.replace(/\D/g, '').length < 8) return 'Enter a valid phone number.';
+		if (occupation.trim().length < 2) return 'Enter what you do.';
+		if (!attendanceType) return 'Choose how you are coming.';
+		if (attendanceType === 'Showcasing' && (!link.trim() || !teammates.trim()))
+			return 'Add your project link and teammates.';
+		return '';
+	}
 
-		if (attendanceType === 'Showcasing') {
-			if (!link.trim() || !teammates.trim()) {
-				alert('Please provide your project link and teammates.');
-				return false;
+	async function submit(e: SubmitEvent) {
+		e.preventDefault();
+		error = validate();
+		if (error) return;
+
+		submitting = true;
+		try {
+			const res = await fetch('/api/register', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({
+					rsvp: { fullname, email, phone, occupation, attendanceType, link, teammates }
+				})
+			});
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok) {
+				error = data.error ?? 'Something went wrong. Try again.';
+				return;
 			}
+			ticketId = data.ticket.id;
+		} catch {
+			error = 'Could not reach the server. Check your connection and try again.';
+		} finally {
+			submitting = false;
 		}
-
-		return true;
 	}
 
-	async function rsvp() {
-		// if (!validateForm()) return;
-
-		isRegistering = true;
-		let teammateArray: any[] = [];
-		if (attendanceType != 'Showcasing') {
-			link = '';
-			teammateArray = [];
-		} else {
-			teammateArray = teammates.split(',').map((name) => name.trim());
-		}
-
-		const rsvp = {
-			fullname: fullname,
-			email: email,
-			phone: phone,
-			occupation: occupation,
-			attendanceType: attendanceType,
-			link: link,
-			teammates: teammateArray,
-			isAccepted: false,
-			hasConfirmed: false
-		};
-
-		const response = await fetch('/api/register', {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify({ rsvp: rsvp })
-		});
-
-		const data = await response.json();
-		qrCode = 'https://dagmawi.dev/meetup/' + data._id;
-
-		isRegistering = false;
+	function scrollToThankYou(e: MouseEvent) {
+		e.preventDefault();
+		document.querySelector('#thank_you')?.scrollIntoView({ behavior: 'smooth' });
 	}
 
-	let qrImg: HTMLImageElement;
-
-	function downloadRenderedQr() {
-		const a = document.createElement('a');
-		a.href = qrImg.src;
-		a.download = 'dagmawibabimeetup.png';
-		a.click();
-	}
-
-	let { count } = $props();
+	const field =
+		'w-full border-b border-dashed border-white/50 bg-transparent px-2 py-3 outline-none transition-colors placeholder:text-neutral-500 hover:border-solid focus:border-solid focus:border-white md:w-3/4';
 </script>
 
-<div id="registration" class="relative h-screen snap-start">
-	<!-- <img src={dither} alt="header" class="h-full w-full object-cover" /> -->
-
-	<div
-		class="absolute inset-0 z-10 flex flex-col justify-center gap-y-5 px-4 text-left text-white md:px-14"
-	>
-		{#if qrCode != ''}
-			<div class="flex w-fit flex-col items-center">
-				<div class="font-lexend mb-3 text-5xl">You're In!</div>
-
-				<div class="overflow-clip rounded-lg">
-					<img
-						bind:this={qrImg}
-						use:qr={{
-							data: qrCode,
-							logo: 'https://www.dagmawi.dev/_app/immutable/assets/logo_black.CLhuNUke.png',
-							shape: 'circle',
-							anchorInnerFill: 'black',
-							anchorOuterFill: 'black',
-							moduleFill: 'black',
-							backgroundFill: 'white',
-							width: 300,
-							height: 300
-						}}
-						alt="qr"
-					/>
-				</div>
-
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<div
-					class="mt-2 flex w-fit cursor-pointer items-center justify-between gap-x-2 rounded-full border border-none py-2 pr-4 pl-5 font-semibold text-white uppercase transition-all hover:text-emerald-500"
-					onmouseenter={() => (iconHovered1 = true)}
-					onmouseleave={() => (iconHovered1 = false)}
-					onclick={downloadRenderedQr}
-				>
-					Download Ticket
-					<Download size={20} isHovered={iconHovered1} />
-				</div>
-
-				<a href="#thank_you" onclick={scrollToPageTwo}>
-					<div
-						class="mt-10 flex w-fit cursor-pointer items-center justify-between gap-x-1 rounded-full border border-none bg-white py-2 pr-4 pl-6 font-semibold text-black uppercase transition-all hover:gap-x-2 hover:bg-emerald-500 hover:pr-3"
+<div id="registration" class="relative min-h-screen snap-start">
+	<div class="flex min-h-screen flex-col justify-center gap-y-5 px-4 py-16 text-left text-white md:px-14">
+		{#if ticketId}
+			<div class="flex w-fit flex-col items-start gap-4">
+				<div class="font-lexend text-5xl">You're in!</div>
+				<p class="max-w-md text-sm text-neutral-300">
+					Save this QR code, it's your ticket. We've also sent a confirmation to {email}.
+				</p>
+				<div class="rounded-2xl bg-white p-4 text-black"><TicketQr id={ticketId} /></div>
+				<div class="flex flex-wrap items-center gap-4">
+					<a href="/meetup/{ticketId}" class="text-sm font-semibold uppercase hover:text-emerald-400">Open my ticket</a>
+					<a
+						href="#thank_you"
+						onclick={scrollToThankYou}
+						class="flex w-fit items-center gap-x-1 rounded-full bg-white py-2 pr-4 pl-6 font-semibold text-black uppercase transition-all hover:gap-x-2 hover:bg-emerald-500 hover:pr-3"
 					>
-						Continue
-						<ArrowRight size={20} />
-					</div>
-				</a>
+						Continue <ArrowRight size={20} />
+					</a>
+				</div>
 			</div>
 		{:else}
-			<div class="font-lexend text-2xl font-semibold">Register</div>
-			<input
-				bind:value={fullname}
-				placeholder="Fullname (eg. Dagmawi Babi)"
-				class="w-full border-b border-dashed px-2 py-3 outline-none hover:border-solid md:w-3/4"
-			/>
-			<input
-				type="email"
-				bind:value={email}
-				placeholder="Email (eg. Babi@gmail.com)"
-				class="w-full border-b border-dashed px-2 py-3 outline-none hover:border-solid md:w-3/4"
-			/>
-			<input
-				type="tel"
-				bind:value={phone}
-				placeholder="Phone Number (eg. 0912345678)"
-				class="w-full border-b border-dashed px-2 py-3 outline-none hover:border-solid md:w-3/4"
-			/>
-			<input
-				bind:value={occupation}
-				placeholder="Occupation (eg. Software Engineer, Google)"
-				class="w-full border-b border-dashed px-2 py-3 outline-none hover:border-solid md:w-3/4"
-			/>
+			<form class="flex flex-col gap-y-4" onsubmit={submit} novalidate>
+				<h2 class="font-lexend text-2xl font-semibold">Register</h2>
 
-			<div class="mt-4 flex w-full gap-x-1 md:w-3/4">
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<div
-					class="md:text-md w-full cursor-pointer border border-dashed py-2 text-center text-sm transition-all hover:border-solid hover:bg-neutral-700"
-					class:border-solid={attendanceType == 'Attending'}
-					class:bg-neutral-700={attendanceType == 'Attending'}
-					class:font-semibold={attendanceType == 'Attending'}
-					onclick={() => (attendanceType = 'Attending')}
-				>
-					Attending
-				</div>
+				<label class="sr-only" for="rsvp-name">Full name</label>
+				<input id="rsvp-name" bind:value={fullname} autocomplete="name" maxlength="80" required placeholder="Full name (eg. Dagmawi Babi)" class={field} />
+				<label class="sr-only" for="rsvp-email">Email</label>
+				<input id="rsvp-email" type="email" bind:value={email} autocomplete="email" maxlength="160" required placeholder="Email (eg. babi@gmail.com)" class={field} />
+				<label class="sr-only" for="rsvp-phone">Phone number</label>
+				<input id="rsvp-phone" type="tel" bind:value={phone} autocomplete="tel" maxlength="30" required placeholder="Phone number (eg. 0912345678)" class={field} />
+				<label class="sr-only" for="rsvp-occupation">Occupation</label>
+				<input id="rsvp-occupation" bind:value={occupation} autocomplete="organization-title" maxlength="80" required placeholder="Occupation (eg. Software Engineer, Google)" class={field} />
 
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<div
-					class="md:text-md w-full cursor-pointer border border-dashed py-2 text-center text-sm transition-all hover:border-solid hover:bg-neutral-700"
-					class:border-solid={attendanceType == 'Guest'}
-					class:bg-neutral-700={attendanceType == 'Guest'}
-					class:font-semibold={attendanceType == 'Guest'}
-					onclick={() => (attendanceType = 'Guest')}
-				>
-					Guest
-				</div>
+				<fieldset class="mt-3 w-full md:w-3/4">
+					<legend class="mb-2 text-sm text-neutral-400">I'm coming as</legend>
+					<div class="grid grid-cols-2 gap-1 sm:grid-cols-4">
+						{#each TYPES as type}
+							<label
+								class="cursor-pointer border border-dashed py-2 text-center text-sm transition-all hover:border-solid hover:bg-neutral-700 has-checked:border-solid has-checked:bg-white has-checked:font-semibold has-checked:text-black has-focus-visible:ring-2 has-focus-visible:ring-emerald-500"
+							>
+								<input type="radio" name="attendanceType" value={type} bind:group={attendanceType} class="sr-only" />
+								{type}
+							</label>
+						{/each}
+					</div>
+				</fieldset>
 
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<div
-					class="md:text-md w-full cursor-pointer border border-dashed py-2 text-center text-sm transition-all hover:border-solid hover:bg-neutral-700"
-					class:border-solid={attendanceType == 'Creator'}
-					class:bg-neutral-700={attendanceType == 'Creator'}
-					class:font-semibold={attendanceType == 'Creator'}
-					onclick={() => (attendanceType = 'Creator')}
-				>
-					Creator
-				</div>
+				{#if attendanceType === 'Showcasing'}
+					<input bind:value={link} type="url" placeholder="Project link (website, GitHub, App Store…)" class={field} />
+					<input bind:value={teammates} placeholder="Teammates coming (eg. John Doe, Jane Doe)" class={field} />
+				{/if}
 
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<!-- <div
-					class="md:text-md w-full cursor-pointer border border-dashed py-2 text-center text-sm transition-all hover:border-solid hover:bg-neutral-700"
-					class:border-solid={attendanceType == 'Showcasing'}
-					class:bg-neutral-700={attendanceType == 'Showcasing'}
-					class:font-semibold={attendanceType == 'Showcasing'}
-					onclick={() => (attendanceType = 'Showcasing')}
-				>
-					Showcasing
-				</div> -->
+				{#if error}
+					<p class="text-sm text-red-300" role="alert">{error}</p>
+				{/if}
 
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<div
-					class="md:text-md w-full cursor-pointer border border-dashed py-2 text-center text-sm transition-all hover:border-solid hover:bg-neutral-700"
-					class:border-solid={attendanceType == 'Hackathon'}
-					class:bg-neutral-700={attendanceType == 'Hackathon'}
-					class:font-semibold={attendanceType == 'Hackathon'}
-					onclick={() => (attendanceType = 'Hackathon')}
-				>
-					Hackathon
-				</div>
-
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<!-- <div
-					class="md:text-md w-full cursor-pointer border border-dashed py-2 text-center text-sm transition-all hover:border-solid hover:bg-neutral-700"
-					class:border-solid={attendanceType == 'Events'}
-					class:bg-neutral-700={attendanceType == 'Events'}
-					class:font-semibold={attendanceType == 'Events'}
-					onclick={() => (attendanceType = 'Events')}
-				>
-					Events
-				</div> -->
-			</div>
-
-			{#if attendanceType == 'Showcasing'}
-				<input
-					bind:value={link}
-					placeholder="Project Link (eg. Website, GitHub, Appstore Link)"
-					class="w-full border-b border-dashed px-2 py-3 outline-none hover:border-solid md:w-3/4"
-				/>
-				<input
-					bind:value={teammates}
-					placeholder="Attending Teammates (eg. John Doe, Jane Doe, Tom Bob...)"
-					class="w-full border-b border-dashed px-2 py-3 outline-none hover:border-solid md:w-3/4"
-				/>
-			{/if}
-
-			<!-- <a href="#thank_you" onclick={scrollToPageTwo}> -->
-			<!-- svelte-ignore a11y_click_events_have_key_events -->
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			{#if isRegistering}
-				<div
-					class="mt-5 flex w-fit cursor-pointer items-center justify-between gap-x-1 rounded-full border border-none bg-white p-2 font-semibold text-black uppercase transition-all hover:gap-x-2 hover:bg-emerald-500 hover:pr-3"
-				>
-					<Circle size={20} color="black" />
-				</div>
-			{:else}
-				<div class="mt-5 flex flex-col items-start gap-x-2 gap-y-4 md:flex-row md:items-center">
-					<div
-						class="flex w-fit cursor-pointer items-center justify-between gap-x-1 rounded-full border border-none bg-white py-2 pr-4 pl-6 font-semibold text-black uppercase transition-all hover:gap-x-2 hover:bg-emerald-500 hover:pr-3"
-						onclick={() => rsvp()}
+				<div class="mt-3 flex flex-col items-start gap-x-4 gap-y-4 md:flex-row md:items-center">
+					<button
+						type="submit"
+						disabled={submitting}
+						class="flex w-fit cursor-pointer items-center gap-x-1 rounded-full bg-white py-2 pr-4 pl-6 font-semibold text-black uppercase transition-all hover:gap-x-2 hover:bg-emerald-500 hover:pr-3 disabled:cursor-wait disabled:opacity-70"
 					>
-						Register
-						<ArrowRight size={20} />
-					</div>
-					<div class="font-lexend flex text-sm text-neutral-500">
-						( <div class="text-neutral-500">{count}</div>
-						/100 People have registered so far)
-					</div>
+						{#if submitting}
+							Registering <Circle size={18} color="black" />
+						{:else}
+							Register <ArrowRight size={20} />
+						{/if}
+					</button>
+					<p class="text-sm text-neutral-500">{count} people have registered so far</p>
 				</div>
-			{/if}
+			</form>
 		{/if}
-		<!-- </a> -->
 	</div>
 </div>

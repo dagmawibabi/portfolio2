@@ -34,6 +34,7 @@
 	let savedHref = $state('');
 
 	const signupError = $derived(form && 'error' in form && form.error ? String(form.error) : '');
+	const lookupSent = $derived(!!(form && 'lookupSent' in form && form.lookupSent));
 	const lookupError = $derived(
 		form && 'lookupError' in form && form.lookupError ? String(form.lookupError) : ''
 	);
@@ -157,12 +158,16 @@
 		/>
 		{#if lookupError}
 			<p class="text-sm text-red-300" role="alert">{lookupError}</p>
+		{:else if lookupSent}
+			<p class="text-sm text-emerald-300" role="status">
+				If {lookupEmail} has a pass, its link is on the way. Check your inbox (and spam).
+			</p>
 		{/if}
 		<button
 			class="mt-4 w-fit cursor-pointer py-2 font-semibold uppercase hover:text-emerald-500 disabled:opacity-70"
 			disabled={finding}
 		>
-			{finding ? 'Looking' : 'Find my pass'}
+			{finding ? 'Sending' : 'Email me my pass'}
 		</button>
 	</form>
 </PassFrame>

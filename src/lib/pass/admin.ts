@@ -3,9 +3,10 @@ import type { Cookies } from '@sveltejs/kit';
 
 export const ADMIN_COOKIE = 'meetup_pass_admin';
 
+// Sent site-wide so the older /meetup admin tools (accept, ticket lookup) share this login
 export function adminCookieOptions() {
 	return {
-		path: '/pass/admin',
+		path: '/',
 		httpOnly: true,
 		sameSite: 'lax' as const,
 		secure: process.env.NODE_ENV === 'production',

@@ -17,7 +17,7 @@ export async function sendPassEmail(opts: {
 	to: string;
 	name: string;
 	href: string;
-	kind: 'registered' | 'approved';
+	kind: 'registered' | 'approved' | 'lookup';
 }) {
 	const apiKey = process.env.RESEND_API_KEY;
 	if (!apiKey) return false;
@@ -28,7 +28,9 @@ export async function sendPassEmail(opts: {
 	const lead =
 		opts.kind === 'approved'
 			? "You are approved for Dagmawi Babi's Meetup. Your pass is ready."
-			: "You are signed up for Dagmawi Babi's Meetup. Open your pass to check your details, see if you are approved, and program your card.";
+			: opts.kind === 'lookup'
+				? 'Someone asked for the link to your Meetup pass. If it was you, here it is. If not, you can ignore this email.'
+				: "You are signed up for Dagmawi Babi's Meetup. Open your pass to check your details, see if you are approved, and program your card.";
 
 	try {
 		const resend = new Resend(apiKey);

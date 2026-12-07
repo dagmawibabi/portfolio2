@@ -53,7 +53,8 @@ export const actions = {
 	},
 
 	logout: async ({ cookies }) => {
-		cookies.delete(ADMIN_COOKIE, { path: '/pass/admin' });
+		cookies.delete(ADMIN_COOKIE, { path: '/' });
+		cookies.delete(ADMIN_COOKIE, { path: '/pass/admin' }); // logins from before the path changed
 		redirect(303, '/pass/admin');
 	},
 

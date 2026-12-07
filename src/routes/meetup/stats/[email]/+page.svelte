@@ -1,77 +1,54 @@
 <script lang="ts">
-	import { Cpu, MailCheck, User, Users } from '@jis3r/icons';
-	import { Link, Phone } from 'lucide-svelte';
+	import { enhance } from '$app/forms';
+	import { Check } from 'lucide-svelte';
+	import { page } from '$app/state';
+	import MeetupShell from '../../../../components/meetup_components/meetup_shell.svelte';
+	import TicketCard from '../../../../components/meetup_components/ticket_card.svelte';
+	import AdminLocked from '../../../../components/meetup_components/admin_locked.svelte';
+	import AdminDetails from '../../../../components/meetup_components/admin_details.svelte';
 
-	export let data;
-	interface RsvpInfo {
-		_id: string;
-		fullname: string;
-		email: string;
-		phone: string;
-		occupation: string;
-		attendanceType: string;
-		link: string;
-		teammates: string[];
-		createdAt: string;
-		updatedAt: string;
-		__v: number;
-		isAccepted: boolean;
-		hasConfirmed: boolean;
-	}
-
-	interface RsvpResponse {
-		rsvpCount: number;
-		rsvpInfo: RsvpInfo;
-	}
-
-	const response = data as RsvpResponse;
+	let { data, form } = $props();
+	let busy = $state(false);
 </script>
 
-<div
-	class="no-scrollbar font-lexend relative mx-auto flex h-screen w-full flex-col items-start justify-center px-2 pt-4 md:w-[96%] lg:w-1/2 xl:w-1/2 2xl:w-1/2"
-	class:bg-emerald-500={response.rsvpInfo.isAccepted && response.rsvpInfo.hasConfirmed}
->
-	<div class="w-fit bg-black px-3 text-white">
-		{response.rsvpInfo.attendanceType}
-	</div>
-	<div class="ml-6 border-l border-black py-2 pb-10 pl-3">
-		<div class="flex items-center gap-x-2 text-lg">
-			<User size={20} />
-			{response.rsvpInfo.fullname}
+<MeetupShell title="Review guest">
+	{#if data.locked}
+		<AdminLocked />
+	{:else if !data.record}
+		<div class="text-center">
+			<h1 class="text-2xl font-semibold">No registration found</h1>
+			<p class="mt-2 text-sm text-neutral-400">Nothing is saved under {page.params.email}.</p>
 		</div>
-		<div class="flex items-center gap-x-2 text-lg">
-			<MailCheck size={20} />
-			{response.rsvpInfo.email}
-		</div>
-		<div class="flex items-center gap-x-2 text-lg">
-			<Phone size={20} />
-			{response.rsvpInfo.phone}
-		</div>
-		<div class="flex items-center gap-x-2 text-lg">
-			<Cpu size={20} />
-			{response.rsvpInfo.occupation}
-		</div>
-		{#if response.rsvpInfo.attendanceType == 'Showcasing'}
-			<div class="flex items-center gap-x-2 text-lg">
-				<Link size={18} />
-				{response.rsvpInfo.link}
-			</div>
-			<div class="flex items-center gap-x-2 text-lg">
-				<Users size={20} />
-				{response.rsvpInfo.teammates.join(', ')}
-			</div>
-		{/if}
-	</div>
-
-	{#if response.rsvpInfo.isAccepted}
-		{#if response.rsvpInfo.hasConfirmed}
-			<div class="border border-black bg-emerald-400 px-3 py-2">Can't wait to see you :)</div>
-		{:else}
-			<a href="/meetup/confirm/{response.rsvpInfo._id}">
-				<div class=" cursor-pointer bg-emerald-400 px-3 py-2">Click, to Confirm!</div>
-			</a>
-		{/if}
 	{:else}
-		<div class=" bg-black px-3 py-2 text-sm text-white">Sorry, we've reached maximum capacity.</div>
+		{@const r = data.record}
+		<TicketCard {...r} showQr={false}>
+			<AdminDetails {...r} />
+			{#if r.status === 'pending'}
+				<form
+					method="POST"
+					action="?/accept"
+					class="mt-5"
+					use:enhance={() => {
+						busy = true;
+						return async ({ update }) => {
+							await update();
+							busy = false;
+						};
+					}}
+				>
+					<button
+						class="flex cursor-pointer items-center gap-2 rounded-full bg-black px-5 py-2 text-sm font-semibold text-white uppercase transition-colors hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60"
+						disabled={busy}
+					>
+						<Check size={16} />
+						{busy ? 'Accepting…' : 'Accept & email'}
+					</button>
+				</form>
+			{/if}
+			{#if form?.message}
+				<p class="mt-3 text-sm text-neutral-700" role="status">{form.message}</p>
+			{/if}
+			<a href="/meetup/{r.id}" class="mt-4 inline-block text-xs text-neutral-500 underline hover:text-black">Open their ticket</a>
+		</TicketCard>
 	{/if}
-</div>
+</MeetupShell>

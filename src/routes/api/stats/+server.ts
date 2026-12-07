@@ -1,12 +1,8 @@
-import Rsvp from '$lib/db/models/rsvp';
 import { json } from '@sveltejs/kit';
-import mongoose from 'mongoose';
-import { Resend } from 'resend';
+import { rsvpStats } from '$lib/server/meetup/rsvp';
 
-export async function GET({ url }) {
-	const isAccepted = await Rsvp.find({ isAccepted: true });
-	const hasConfirmed = await Rsvp.find({ hasConfirmed: true });
-	const rsvpCount = await Rsvp.countDocuments();
-
-	return json({ isAccepted: isAccepted.length, hasConfirmed: hasConfirmed.length, rsvpCount });
+// Totals only, no names or contacts
+export async function GET() {
+	const { registered, accepted, confirmed } = await rsvpStats();
+	return json({ rsvpCount: registered, isAccepted: accepted, hasConfirmed: confirmed });
 }

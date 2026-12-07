@@ -109,23 +109,26 @@ export const actions = {
 			return fail(400, { lookupError: 'Enter the email you signed up with.', lookupEmail: email });
 		}
 
-		let doc = null;
+		// The pass link is private (it can edit the pass), so it only ever goes to the inbox.
+		// The reply is the same whether or not the email has a pass, so this can't probe the list.
 		try {
 			await dbConnect();
-			doc = await Pass.findOne({ email });
+			const doc = await Pass.findOne({ email });
+			if (doc) {
+				await sendPassEmail({
+					to: doc.email,
+					name: doc.fullname,
+					href: `${url.origin}/pass/${doc._id}?key=${doc.accessKey}`,
+					kind: 'lookup'
+				});
+			}
 		} catch {
 			return fail(503, {
 				lookupError: 'The list is unavailable right now. Try again in a moment.',
 				lookupEmail: email
 			});
 		}
-		if (!doc) {
-			return fail(404, {
-				lookupError: 'No pass is saved under that email.',
-				lookupEmail: email
-			});
-		}
 
-		redirect(303, `${url.origin}/pass/${doc._id}?key=${doc.accessKey}`);
+		return { lookupSent: true, lookupEmail: email };
 	}
 };

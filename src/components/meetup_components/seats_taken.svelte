@@ -1,12 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, CalendarDays, MapPin, Users } from 'lucide-svelte';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { Circle } from 'svelte-loading-spinners';
-	// import QR from '@svelte-put/qr/img/QR.svelte';
-	import { qr } from '@svelte-put/qr/img';
-	import { createQrSvgString, createQrSvgDataUrl } from '@svelte-put/qr';
-	import { Download } from '@jis3r/icons';
+	import { ArrowRight } from 'lucide-svelte';
 
 	function scrollToPageTwo(e: any) {
 		e.preventDefault();

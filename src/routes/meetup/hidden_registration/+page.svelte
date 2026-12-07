@@ -9,44 +9,13 @@
 	import ThankYou from '../../../components/meetup_components/thank_you.svelte';
 	import SeatsTaken from '../../../components/meetup_components/seats_taken.svelte';
 
-	let title = '';
-	let description = '';
-	let photoUrl = '';
-	let error = '';
-
-	function handleSubmit() {
-		if (!title || !description || !photoUrl) {
-			error = 'All fields are required';
-		} else {
-			error = '';
-			// TODO: Submit data to server
-		}
-	}
-
-	export let data;
-	interface RsvpInfo {
-		_id: string;
-		fullname: string;
-		email: string;
-		phone: string;
-		occupation: string;
-		attendanceType: string;
-		link: string;
-		teammates: string[];
-		createdAt: string;
-		updatedAt: string;
-		__v: number;
-	}
-	interface RsvpResponse {
-		rsvpCount: number;
-		rsvpInfo: RsvpInfo;
-	}
-	const response = data as RsvpResponse;
+	let { data } = $props();
 </script>
 
-<!-- <div
-	class="no-scrollbar relative mx-auto w-[96%] pb-56 pt-4 md:w-[96%] lg:w-1/2 xl:w-1/2 2xl:w-1/2"
-> -->
+<svelte:head>
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
 <div class="no-scrollbar flex h-screen w-screen overflow-hidden">
 	<!-- PHOTO -->
 	<div class="hidden h-screen w-full md:flex md:w-1/2">
@@ -82,9 +51,3 @@
 	</div>
 </div>
 
-<!-- FORM -->
-<!-- <form on:submit|preventDefault={handleSubmit}>
-        <input type="text" bind:value={title} placeholder="Title" />
-        <textarea bind:value={description} placeholder="Description"></textarea>
-        <button type="submit">Submit</button>
-    </form> -->
