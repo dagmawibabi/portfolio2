@@ -1,5 +1,12 @@
 <script lang="ts">
-	import { ArrowRight } from 'lucide-svelte';
+	import { ArrowRight, Eye } from 'lucide-svelte';
+	import { onMount } from 'svelte';
+	import { trackView } from '$lib/views';
+
+	let visitors = $state<number | null>(null);
+	onMount(() => {
+		trackView('portfolio').then((n) => (visitors = n));
+	});
 
 	// import AiChat from '../components/portfolio_components/sections/ai_chat.svelte';
 	import About from '../components/portfolio_components/sections/about.svelte';
@@ -31,6 +38,15 @@
 				<ArrowRight size={20} />
 			</div>
 		</a>
+		{#if visitors !== null}
+			<div
+				class="flex w-fit items-center gap-x-2 rounded-full border border-neutral-300 py-2 pr-4 pl-4 text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-300"
+				title="Visits to this page"
+			>
+				<Eye size={16} />
+				{visitors.toLocaleString('en-US')} {visitors === 1 ? 'visit' : 'visits'}
+			</div>
+		{/if}
 		<!-- Hidden for now
 		<a href="/pass">
 			<div

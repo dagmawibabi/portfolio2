@@ -1,7 +1,8 @@
 <script lang="ts">
 	import 'highlight.js/styles/github-dark.css';
 	import { onMount } from 'svelte';
-	import { ChevronUp } from 'lucide-svelte';
+	import { ChevronUp, Eye } from 'lucide-svelte';
+	import { formatViews, trackView } from '$lib/views';
 	import { Toaster } from 'svelte-sonner';
 	import { Button } from '$lib/components/ui/button';
 	import BlogHeader from '../../../components/blog_components/blog_header.svelte';
@@ -55,6 +56,18 @@
 
 	function scrollToTop() {
 		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+
+	let views: number | null = null;
+	let viewsFor = '';
+	// count the visit (also when moving between posts without a full reload)
+	$: if (typeof window !== 'undefined' && data.meta.slug !== viewsFor) {
+		viewsFor = data.meta.slug;
+		views = null;
+		const slug = data.meta.slug;
+		trackView(`blog:${slug}`).then((n) => {
+			if (viewsFor === slug) views = n;
+		});
 	}
 
 	onMount(() => {
@@ -119,8 +132,12 @@
 	</div>
 
 	<!-- Metadata -->
-	<div class="flex text-sm italic md:hidden">
+	<div class="flex items-center gap-2 text-sm italic md:hidden">
 		{formatBlogDate(data.meta.date)}
+		{#if views !== null}
+			<span class="text-neutral-400">·</span>
+			<span class="flex items-center gap-1 text-neutral-500 not-italic"><Eye size={13} />{formatViews(views)}</span>
+		{/if}
 	</div>
 	<div class="flex items-center justify-between pb-2">
 		<div
@@ -128,8 +145,11 @@
 		>
 			<h1>{data.meta.title}</h1>
 		</div>
-		<div class="hidden text-sm italic md:flex dark:text-neutral-400">
-			{formatBlogDate(data.meta.date)}
+		<div class="hidden shrink-0 flex-col items-end gap-0.5 pl-4 text-sm md:flex dark:text-neutral-400">
+			<span class="italic">{formatBlogDate(data.meta.date)}</span>
+			{#if views !== null}
+				<span class="flex items-center gap-1 text-xs text-neutral-500"><Eye size={13} />{formatViews(views)}</span>
+			{/if}
 		</div>
 	</div>
 

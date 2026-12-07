@@ -6,7 +6,9 @@
 	import config from '../../lib/blog-config.json';
 	import { Toaster } from 'svelte-sonner';
 	import { blogDateToUtc, formatBlogDate } from '$lib/blog-date';
-	import { Check, Copy, Rss, Share2 } from 'lucide-svelte';
+	import { Check, Copy, Eye, Rss, Share2 } from 'lucide-svelte';
+	import { onMount } from 'svelte';
+	import { getViews } from '$lib/views';
 	import { Popover } from 'bits-ui';
 	import { toast } from 'svelte-sonner';
 	import { rssUrl } from '$lib/blog-links';
@@ -27,6 +29,12 @@
 	};
 
 	export let data: Data;
+
+	let views: Record<string, number> = {};
+	onMount(async () => {
+		const keys = Object.values(data.grouped).flat().map((b) => `blog:${b.slug}`);
+		views = await getViews(keys);
+	});
 
 	let shareOpen = false;
 	let sharePost: Blog | null = null;
@@ -180,8 +188,13 @@
 						class:bg-neutral-50={!isNew(blog.date)}
 					>
 						<div class="flex items-center justify-between pb-1 text-xs">
-							<div class="text-neutral-500 italic">
-								{formatBlogDate(blog.date)}
+							<div class="flex items-center gap-2 text-neutral-500">
+								<span class="italic">{formatBlogDate(blog.date)}</span>
+								{#if views[`blog:${blog.slug}`] !== undefined}
+									<span class="flex items-center gap-1" title="Views">
+										<Eye size={12} />{views[`blog:${blog.slug}`].toLocaleString('en-US')}
+									</span>
+								{/if}
 							</div>
 							<div class="flex items-center gap-1">
 								{#if isNew(blog.date)}

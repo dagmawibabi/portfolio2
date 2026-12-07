@@ -145,27 +145,37 @@ const paragraphs = (s: Scene, content: string, style: TextStyle, maxWidth: numbe
 	return items;
 };
 
-/** Shrink everything together first; if it still doesn't fit, give the answer fewer lines. */
-const fitBody = (build: (k: number, budget: number) => StackItem[], maxHeight: number) => {
+/**
+ * Fit the body into maxHeight. Text is never cut while shrinking can still make it fit:
+ * first everything shrinks together (down to MIN_K; answers use √k so they stay larger than the
+ * question), then — only for very long Q&As — the
+ * answer and then the questions lose lines, the last visible line ellipsized.
+ * `budget` is the answer's line budget, `qLines` the most lines a single question may take.
+ */
+const MIN_K = 0.4;
+const fitBody = (build: (k: number, budget: number, qLines: number) => StackItem[], maxHeight: number) => {
 	let k = 1;
-	let budget = 40;
-	let items = build(k, budget);
+	let budget = 200;
+	let qLines = 60;
+	let items = build(k, budget, qLines);
 	while (stackHeight(items) > maxHeight) {
-		if (k > 0.62) k *= 0.93;
-		else if (budget > 3) budget -= 1;
+		if (k > MIN_K) k = Math.max(MIN_K, k * 0.95);
+		else if (budget > 6) budget = Math.min(budget, 60) - 1;
+		else if (qLines > 4) qLines -= 1;
+		else if (budget > 2) budget -= 1;
 		else break;
-		items = build(k, budget);
+		items = build(k, budget, qLines);
 	}
 	return items;
 };
 
 /** The questions, numbered when there's more than one. */
-const questionItems = (s: Scene, k: number, style: (k: number) => TextStyle, x: number, width: number, gap: number, align: CanvasTextAlign = 'left') => {
+const questionItems = (s: Scene, k: number, qLines: number, style: (k: number) => TextStyle, x: number, width: number, gap: number, align: CanvasTextAlign = 'left') => {
 	const many = s.qa.questions.length > 1;
 	const numW = many && align === 'left' ? 64 * s.u * k : 0;
 	return s.qa.questions.map((q, i) => {
 		const st = style(k);
-		const block = layout(s.ctx, q, { ...st, minSize: st.size, maxLines: many ? 5 : (st.maxLines ?? 6) }, width - numW);
+		const block = layout(s.ctx, q, { ...st, minSize: st.size, maxLines: qLines }, width - numW);
 		return {
 			height: block.height,
 			gap: i ? gap * 0.7 : gap,
@@ -289,12 +299,12 @@ const drawSheet = (s: Scene) => {
 	const bottom = footY - 30 * u - 56 * u;
 	const many = s.qa.questions.length > 1;
 	const items = fitBody(
-		(k, budget) =>
+		(k, budget, qLines) =>
 			compact([
-				...questionItems(s, k, (k) => ({ family: SANS, size: (many ? 46 : s.land ? 60 : 72) * u * k, weight: 400, color: c.ink, lineHeight: 1.18, tracking: -1.2 * u, maxLines: 6 }), left, width, 0),
+				...questionItems(s, k, qLines, (k) => ({ family: SANS, size: (many ? 46 : s.land ? 60 : 72) * u * k, weight: 400, color: c.ink, lineHeight: 1.18, tracking: -1.2 * u }), left, width, 0),
 				{ height: 2 * u, gap: 48 * u * k, draw: (y) => hline(s, left, right, y, c.lineStrong, 1.5, [8, 8]) },
 				text(s, 'A', label(s, '', c.accent, 22 * k), 60 * u, left, 'left', 40 * u * k),
-				...paragraphs(s, s.qa.answer, { family: SANS, size: 38 * u * k, weight: 300, color: c.ink2, lineHeight: 1.5 }, width, left, 'left', 14 * u * k, budget)
+				...paragraphs(s, s.qa.answer, { family: SANS, size: 38 * u * Math.sqrt(k), weight: 300, color: c.ink2, lineHeight: 1.5 }, width, left, 'left', 14 * u * k, budget)
 			]),
 		bottom - top
 	);
@@ -328,9 +338,9 @@ const drawSignal = (s: Scene) => {
 	const inner = 44 * u;
 	const many = s.qa.questions.length > 1;
 
-	const build = (k: number, budget: number) => {
-		const qs = questionItems(s, k, (k) => ({ family: SANS, size: (many ? 50 : s.land ? 66 : 84) * u * k, weight: 500, color: ink, lineHeight: 1.1, tracking: -2 * u, maxLines: 6 }), left, width, 0);
-		const paras = paragraphs(s, s.qa.answer, { family: SANS, size: 36 * u * k, weight: 300, color: '#f2f2f0', lineHeight: 1.5 }, width - inner * 2, left + inner, 'left', 0, budget);
+	const build = (k: number, budget: number, qLines: number) => {
+		const qs = questionItems(s, k, qLines, (k) => ({ family: SANS, size: (many ? 50 : s.land ? 66 : 84) * u * k, weight: 500, color: ink, lineHeight: 1.1, tracking: -2 * u }), left, width, 0);
+		const paras = paragraphs(s, s.qa.answer, { family: SANS, size: 36 * u * Math.sqrt(k), weight: 300, color: '#f2f2f0', lineHeight: 1.5 }, width - inner * 2, left + inner, 'left', 0, budget);
 		const ansH = stackHeight(paras);
 		const tag = layout(ctx, 'Answer', label(s, '', ACCENT, 20 * k), 300 * u);
 		const slabH = inner + tag.height + 18 * u * k + ansH + inner;
@@ -385,14 +395,14 @@ const drawTerminal = (s: Scene) => {
 	const top = pad + 48 * u + 48 * u;
 	const bottom = footY - 44 * u;
 	const items = fitBody(
-		(k, budget) =>
+		(k, budget, qLines) =>
 			compact([
 				text(s, '$ ask --anonymous', { family: MONO, size: 24 * u * k, color: '#85858b', maxLines: 1 }, width, left, 'left', 0),
 				...s.qa.questions.map((q, i) =>
-					text(s, `> ${q}`, { family: MONO, size: (s.qa.questions.length > 1 ? 32 : 40) * u * k, weight: 500, color: '#f2f2f0', lineHeight: 1.4, maxLines: s.qa.questions.length > 1 ? 4 : 7 }, width, left, 'left', (i ? 18 : 26) * u * k)
+					text(s, `> ${q}`, { family: MONO, size: (s.qa.questions.length > 1 ? 32 : 40) * u * k, weight: 500, color: '#f2f2f0', lineHeight: 1.4, maxLines: qLines }, width, left, 'left', (i ? 18 : 26) * u * k)
 				),
 				text(s, '$ answer', { family: MONO, size: 24 * u * k, color: ACCENT, maxLines: 1 }, width, left, 'left', 48 * u * k),
-				...paragraphs(s, s.qa.answer, { family: MONO, size: 32 * u * k, color: '#c6c6c2', lineHeight: 1.55 }, width, left, 'left', 18 * u * k, budget),
+				...paragraphs(s, s.qa.answer, { family: MONO, size: 32 * u * Math.sqrt(k), color: '#c6c6c2', lineHeight: 1.55 }, width, left, 'left', 18 * u * k, budget),
 				{ height: 34 * u * k, gap: 10 * u * k, draw: (y) => { ctx.fillStyle = ACCENT; ctx.fillRect(left, y + 4 * u, 18 * u * k, 30 * u * k); } }
 			]),
 		bottom - top
@@ -424,11 +434,11 @@ const drawQuote = (s: Scene) => {
 	const bottom = footY - 40 * u;
 	const many = s.qa.questions.length > 1;
 	const items = fitBody(
-		(k, budget) =>
+		(k, budget, qLines) =>
 			compact([
 				text(s, headerLeft(s) + (headerRight(s) ? `  ·  ${headerRight(s)}` : ''), label(s, '', c.mute, 21 * k), width, cx, 'center', 0),
 				...s.qa.questions.map((q, i) =>
-					text(s, many ? `${pad2(i + 1)}  ${q}` : `“${q}”`, { family: SANS, size: (many ? 34 : 44) * u * k, weight: 400, color: c.ink2, lineHeight: 1.35, maxLines: many ? 3 : 5 }, width, cx, 'center', (i ? 16 : 40) * u * k)
+					text(s, many ? `${pad2(i + 1)}  ${q}` : `“${q}”`, { family: SANS, size: (many ? 34 : 44) * u * k, weight: 400, color: c.ink2, lineHeight: 1.35, maxLines: qLines }, width, cx, 'center', (i ? 16 : 40) * u * k)
 				),
 				{ height: 4 * u, gap: 48 * u * k, draw: (y) => { ctx.fillStyle = c.accent; ctx.fillRect(cx - 40 * u, y, 80 * u, 4 * u); } },
 				...paragraphs(s, s.qa.answer, { family: SANS, size: (s.land ? 54 : 64) * u * k, weight: 400, color: c.ink, lineHeight: 1.25, tracking: -1.2 * u }, width, cx, 'center', 48 * u * k, budget)
