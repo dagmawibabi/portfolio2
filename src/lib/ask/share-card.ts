@@ -65,9 +65,9 @@ export const loadQAAssets = async (): Promise<QAAssets> => {
 
 // ---------------------------------------------------------------------------------------------
 
-const SANS = '"ShareSans", "Lexend", system-ui, sans-serif';
-const MONO = '"Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
-const ACCENT = '#ff4d12';
+export const SANS = '"ShareSans", "Lexend", system-ui, sans-serif';
+export const MONO = '"Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
+export const ACCENT = '#ff4d12';
 
 interface Palette {
 	bg: string;
@@ -107,21 +107,25 @@ const DARK: Palette = {
 	logo: 'white'
 };
 
-interface Scene {
+/** What every /ask card draws with; the Q&A and room cards add their own content on top. */
+export interface BaseScene {
 	ctx: CanvasRenderingContext2D;
 	W: number;
 	H: number;
 	u: number;
 	pad: number;
 	land: boolean;
-	qa: ShareQA;
-	opts: QAOptions;
 	assets: QAAssets;
 	c: Palette;
 }
 
+interface Scene extends BaseScene {
+	qa: ShareQA;
+	opts: QAOptions;
+}
+
 const pad2 = (n: number) => String(n).padStart(2, '0');
-const shortDate = (iso: string | null) =>
+export const shortDate = (iso: string | null) =>
 	iso ? new Intl.DateTimeFormat('en', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(iso)) : '';
 
 const text = (s: Scene, content: string, style: TextStyle, maxWidth: number, x: number, align: CanvasTextAlign, gap: number): StackItem | null => {
@@ -190,7 +194,7 @@ const questionItems = (s: Scene, k: number, qLines: number, style: (k: number) =
 	});
 };
 
-const hline = (s: Scene, x1: number, x2: number, y: number, color: string, width = 1.5, dash: number[] = []) => {
+export const hline = (s: BaseScene, x1: number, x2: number, y: number, color: string, width = 1.5, dash: number[] = []) => {
 	const { ctx, u } = s;
 	ctx.save();
 	ctx.strokeStyle = color;
@@ -203,7 +207,7 @@ const hline = (s: Scene, x1: number, x2: number, y: number, color: string, width
 	ctx.restore();
 };
 
-const drawGrid = (s: Scene, color: string, cols = 12) => {
+export const drawGrid = (s: BaseScene, color: string, cols = 12) => {
 	const { ctx, W, H } = s;
 	ctx.save();
 	ctx.strokeStyle = color;
@@ -224,11 +228,11 @@ const drawGrid = (s: Scene, color: string, cols = 12) => {
 	ctx.restore();
 };
 
-const label = (s: Scene, content: string, color: string, size = 22) =>
+export const label = (s: BaseScene, content: string, color: string, size = 22) =>
 	({ family: MONO, size: size * s.u, weight: 500, color, tracking: 2.4 * s.u, upper: true, maxLines: 1 }) satisfies TextStyle;
 
 /** Corner ticks, like the cards on /ask. */
-const ticks = (s: Scene, x: number, y: number, w: number, h: number, color: string, len = 34) => {
+export const ticks = (s: BaseScene, x: number, y: number, w: number, h: number, color: string, len = 34) => {
 	const { ctx, u } = s;
 	const l = len * u;
 	ctx.save();
@@ -249,8 +253,8 @@ const headerLeft = (s: Scene) => (s.opts.showSession && s.qa.session ? s.qa.sess
 const headerRight = (s: Scene) => (s.opts.showNumber && s.qa.number ? `Q.${pad2(s.qa.number)}` : '');
 const footerMeta = (s: Scene) => [s.opts.showDate && shortDate(s.qa.date), s.opts.showLink && askHost].filter(Boolean).join('   ·   ');
 
-/** Logo + name on the left, date/link on the right. Returns its height. */
-const drawFooter = (s: Scene, y: number, ink: string, mute: string, logo: 'black' | 'white', left: number, right: number) => {
+/** Logo + name on the left, `meta` on the right. Returns its height. */
+export const drawFooter = (s: BaseScene, meta: string, y: number, ink: string, mute: string, logo: 'black' | 'white', left: number, right: number) => {
 	const { ctx, u } = s;
 	const size = 56 * u;
 	ctx.save();
@@ -259,7 +263,6 @@ const drawFooter = (s: Scene, y: number, ink: string, mute: string, logo: 'black
 	ctx.restore();
 	const name = layout(ctx, config.name, { family: SANS, size: 28 * u, weight: 500, color: ink, maxLines: 1 }, 600 * u);
 	drawBlock(ctx, name, left + size + 18 * u, y + (size - name.lh) / 2);
-	const meta = footerMeta(s);
 	if (meta) {
 		const m = layout(ctx, meta, label(s, meta, mute, 20), right - left - size - name.width - 60 * u);
 		drawBlock(ctx, m, right, y + (size - m.lh) / 2, 'right');
@@ -292,7 +295,7 @@ const drawSheet = (s: Scene) => {
 	const footH = 56 * u;
 	const footY = H - pad - footH;
 	hline(s, left, right, footY - 30 * u, c.lineStrong, 1.5);
-	drawFooter(s, footY, c.ink, c.mute, c.logo, left, right);
+	drawFooter(s, footerMeta(s), footY, c.ink, c.mute, c.logo, left, right);
 
 	// body
 	const top = headY + 52 * u + 56 * u;
@@ -331,7 +334,7 @@ const drawSignal = (s: Scene) => {
 
 	const footH = 56 * u;
 	const footY = H - pad - footH;
-	drawFooter(s, footY, ink, 'rgba(11,11,12,0.7)', 'black', left, right);
+	drawFooter(s, footerMeta(s), footY, ink, 'rgba(11,11,12,0.7)', 'black', left, right);
 
 	const top = pad + 48 * u + 50 * u;
 	const bottom = footY - 50 * u;
@@ -390,7 +393,7 @@ const drawTerminal = (s: Scene) => {
 
 	const footH = 56 * u;
 	const footY = H - pad - footH;
-	drawFooter(s, footY, '#f2f2f0', '#85858b', 'white', left, right);
+	drawFooter(s, footerMeta(s), footY, '#f2f2f0', '#85858b', 'white', left, right);
 
 	const top = pad + 48 * u + 48 * u;
 	const bottom = footY - 44 * u;
@@ -455,27 +458,21 @@ const TEMPLATES: Record<QATemplate, (s: Scene) => void> = {
 	quote: drawQuote
 };
 
-/** `scale` < 1 draws the same layout into a smaller bitmap (style thumbnails). */
-export const drawQACard = (canvas: HTMLCanvasElement, qa: ShareQA, opts: QAOptions, assets: QAAssets, scale = 1) => {
-	const { width: W, height: H } = SHARE_RATIOS[opts.ratio];
+/** Size the canvas and work out the shared measurements. `scale` < 1 draws the same layout into a smaller bitmap. */
+export const setupCard = (canvas: HTMLCanvasElement, ratio: ShareRatio, theme: ShareTheme, assets: QAAssets, scale = 1): BaseScene | null => {
+	const { width: W, height: H } = SHARE_RATIOS[ratio];
 	canvas.width = Math.round(W * scale);
 	canvas.height = Math.round(H * scale);
 	const ctx = canvas.getContext('2d');
-	if (!ctx) return;
+	if (!ctx) return null;
 	ctx.setTransform(scale, 0, 0, scale, 0, 0);
 	ctx.imageSmoothingQuality = 'high';
 	const land = W > H;
 	const u = land ? H / 760 : W / 1080;
-	TEMPLATES[opts.template]({
-		ctx,
-		W,
-		H,
-		u,
-		pad: (land ? 64 : 84) * u,
-		land,
-		qa,
-		opts,
-		assets,
-		c: opts.theme === 'dark' ? DARK : LIGHT
-	});
+	return { ctx, W, H, u, pad: (land ? 64 : 84) * u, land, assets, c: theme === 'dark' ? DARK : LIGHT };
+};
+
+export const drawQACard = (canvas: HTMLCanvasElement, qa: ShareQA, opts: QAOptions, assets: QAAssets, scale = 1) => {
+	const base = setupCard(canvas, opts.ratio, opts.theme, assets, scale);
+	if (base) TEMPLATES[opts.template]({ ...base, qa, opts });
 };

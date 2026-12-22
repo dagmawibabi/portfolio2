@@ -6,16 +6,16 @@ export type { PastAnswer, PastSession } from '$lib/ask/past';
 
 export const load: PageServerLoad = async ({ setHeaders }) => {
 	setHeaders({ 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' });
-	let live: Awaited<ReturnType<typeof landing>> = { room: null, stats: { asked: 0, answered: 0 }, rooms: [] };
+	let found: Awaited<ReturnType<typeof landing>> = { live: [], rooms: [] };
 	let offline = false;
 	try {
-		live = await landing();
+		found = await landing();
 	} catch (e) {
 		console.error('[ask] database unavailable:', (e as Error).message);
 		offline = true;
 	}
 	return {
-		...live,
+		...found,
 		past: pastSessions,
 		offline
 	};

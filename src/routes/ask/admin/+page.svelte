@@ -23,7 +23,9 @@
 	import { Toaster, toast } from 'svelte-sonner';
 	import SiteNav from '../../../components/channel_components/site_nav.svelte';
 	import ShareDialog from '../ShareDialog.svelte';
+	import RoomShareDialog from '../RoomShareDialog.svelte';
 	import type { ShareQA } from '$lib/ask/share-card';
+	import type { ShareRoom } from '$lib/ask/room-card';
 	import { MAX_ANSWER } from '$lib/ask/shared';
 
 	let { data, form } = $props();
@@ -90,6 +92,10 @@
 	let shareQA = $state<ShareQA | null>(null);
 
 	const room = $derived(rooms.find((r) => r.slug === sel) ?? null);
+	let roomShareOpen = $state(false);
+	const shareRoom = $derived<ShareRoom | null>(
+		room && { slug: room.slug, name: room.name, date: room.createdAt, open: room.open, public: room.public, past: false }
+	);
 	const match = (q: Q, f: Filter) =>
 		f === 'all' ? true : f === 'hidden' ? q.hidden : f === 'answered' ? !!q.answer && !q.hidden : !q.answer && !q.hidden;
 	const shown = $derived.by(() => {
@@ -294,7 +300,7 @@
 	}
 
 	function onkey(e: KeyboardEvent) {
-		if (!data.admin || shareOpen) return;
+		if (!data.admin || shareOpen || roomShareOpen) return;
 		const typing = (e.target as HTMLElement)?.closest('input, textarea, [contenteditable]');
 		if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && current) {
 			e.preventDefault();
@@ -384,7 +390,7 @@
 					<form class="new" onsubmit={createRoom}>
 						<!-- svelte-ignore a11y_autofocus -->
 						<input placeholder="Room name, e.g. Sunday AMA" bind:value={newName} maxlength="80" autofocus />
-						<label class="check"><input type="checkbox" bind:checked={newCurrent} /> Show it on /ask now</label>
+						<label class="check"><input type="checkbox" bind:checked={newCurrent} /> Feature it first on /ask</label>
 						<div class="row">
 							<button class="primary sm" disabled={!newName.trim()}>Create room</button>
 							{#if rooms.length}<button type="button" class="ghost sm" onclick={() => (creating = false)}>Cancel</button>{/if}
@@ -397,7 +403,7 @@
 							<button class="room" class:on={r.slug === sel} onclick={() => selectRoom(r.slug)}>
 								<span class="rn">{r.name}</span>
 								<span class="rm">
-									{#if r.current}<i class="b cur">On /ask</i>{/if}
+									{#if r.current}<i class="b cur">Featured</i>{/if}
 									<i class="b" class:live={r.open}>{r.open ? 'Open' : 'Closed'}</i>
 									<i class="b" class:pub={r.public}>{r.public ? 'Public' : 'Private'}</i>
 								</span>
@@ -433,7 +439,7 @@
 						{/if}
 
 						<div class="switches">
-							{#each [['current', 'On /ask', 'Featured on the /ask landing page'], ['open', 'Open', 'Taking new questions'], ['public', 'Public', 'Everyone can read the answers']] as [key, lbl, hint] (key)}
+							{#each [['current', 'Featured', 'First on /ask, and shown there even when closed'], ['open', 'Open', 'Taking new questions and listed on /ask'], ['public', 'Public', 'Everyone can read the answers']] as [key, lbl, hint] (key)}
 								{@const on = room[key as 'current' | 'open' | 'public']}
 								<button class="switch" class:on role="switch" aria-checked={on} title={hint} onclick={() => patchRoom({ [key]: !on })}>
 									<span class="track"><span class="knob"></span></span>
@@ -446,6 +452,7 @@
 							<button class="ghost sm" onclick={copyLink}>
 								{#if copied}<Check size={12} /> Copied{:else}<Link2 size={12} /> Copy link{/if}
 							</button>
+							<button class="ghost sm" onclick={() => (roomShareOpen = true)}><Share2 size={12} /> Share card</button>
 							<a class="ghost sm" href="/ask/{room.slug}" target="_blank" rel="noopener">View <ArrowUpRight size={12} /></a>
 							{#if confirmDelete}
 								<span class="confirm">Delete {room.total} questions too?</span>
@@ -598,6 +605,7 @@
 {/if}
 
 <ShareDialog bind:open={shareOpen} qa={shareQA} />
+<RoomShareDialog bind:open={roomShareOpen} room={shareRoom} />
 <Toaster position="bottom-right" />
 
 <style>

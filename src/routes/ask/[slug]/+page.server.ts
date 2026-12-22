@@ -24,7 +24,7 @@ export interface RoomView {
 	public: boolean;
 	past: boolean;
 	prompt: string | null;
-	date: string | null;
+	date: string | null; // when a live room opened, or a past session was held
 	source: string | null;
 }
 
@@ -52,14 +52,14 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 			date: s.date,
 			source: postUrl(s.id)
 		};
-		return { room, items, stats: { asked: items.length, answered: items.length } };
+		return { room, items, stats: { asked: items.length, answered: items.length }, others: [] };
 	}
 
 	if (!isSlug(params.slug)) error(404, 'No such room');
 	const page = await roomPage(params.slug);
 	if (!page) error(404, 'No such room');
-	const { qa, stats } = page;
-	const room: RoomView = { ...page.room, past: false, prompt: null, date: null, source: null };
+	const { qa, stats, others } = page;
+	const room: RoomView = { ...page.room, past: false, prompt: null, date: page.room.createdAt, source: null };
 	const items: RoomItem[] = qa.map((q) => ({ id: q.id, questions: [q.text], answer: q.answer, date: q.createdAt, source: null, number: null }));
-	return { room, items, stats };
+	return { room, items, stats, others };
 };

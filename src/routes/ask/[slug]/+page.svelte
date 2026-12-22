@@ -1,16 +1,17 @@
 <script lang="ts">
-	import { ArrowLeft, ArrowUpRight, Check, Link2, Lock, Search, Send, Share2, Twitter, X } from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Link2, Lock, Search, Send, Share2, Twitter, X } from 'lucide-svelte';
 	import { Toaster } from 'svelte-sonner';
-	import { invalidateAll } from '$app/navigation';
+	import { afterNavigate, invalidateAll } from '$app/navigation';
 	import SiteNav from '../../../components/channel_components/site_nav.svelte';
 	import { reveal, countUp } from '../../../components/channel_components/motion';
 	import Composer from '../Composer.svelte';
 	import MyQuestions from '../MyQuestions.svelte';
 	import QACard from '../QACard.svelte';
 	import ShareDialog from '../ShareDialog.svelte';
+	import RoomShareDialog from '../RoomShareDialog.svelte';
 	import { live } from '$lib/ask/live';
-	import config from '$lib/blog-config.json';
 	import type { ShareQA } from '$lib/ask/share-card';
+	import { roomMessage, roomUrl as urlOf, type ShareRoom } from '$lib/ask/room-card';
 	import type { MyQuestion } from '$lib/ask/shared';
 	import type { RoomItem } from './+page.server';
 
@@ -29,7 +30,8 @@
 
 	// public rooms open on everyone's questions, private ones on yours
 	const view = $derived(tab ?? (room.public ? 'all' : 'yours'));
-	const roomUrl = $derived(`${config.shareUrl}/ask/${room.slug}`);
+	const roomUrl = $derived(urlOf(room.slug));
+	const ogImage = $derived(`${roomUrl}/og.png`);
 
 	const items = $derived.by(() => {
 		const t = query.trim().toLowerCase();
@@ -61,14 +63,24 @@
 		copied = true;
 		setTimeout(() => (copied = false), 1600);
 	}
-	async function shareRoom() {
-		try {
-			if (navigator.share) await navigator.share({ title: room.name, text: `Ask me anything, anonymously: ${room.name}`, url: roomUrl });
-			else await copyRoom();
-		} catch {
-			/* dismissed */
-		}
-	}
+	let roomShareOpen = $state(false);
+	const shareRoom = $derived<ShareRoom>({
+		slug: room.slug,
+		name: room.name,
+		date: room.date,
+		open: room.open,
+		public: room.public,
+		past: room.past
+	});
+	const message = $derived(roomMessage(shareRoom));
+
+	// hopping from one open room to another keeps this component, so start its view over
+	afterNavigate(({ from, to }) => {
+		if (from?.params?.slug === to?.params?.slug) return;
+		tab = null;
+		query = '';
+		filter = 'all';
+	});
 
 	function onsent() {
 		sent++;
@@ -84,12 +96,15 @@
 <svelte:head>
 	<title>{room.name} · Ask Dagmawi Babi anonymously</title>
 	<meta name="description" content={room.past ? `${data.stats.answered} answered questions from an AMA on Telegram.` : 'Ask Dagmawi Babi anything, anonymously.'} />
+	<link rel="canonical" href={roomUrl} />
 	<meta property="og:title" content={room.name} />
-	<meta property="og:image" content="https://dagmawibabi.com/ask/og.png" />
+	<meta property="og:description" content={room.open ? 'Ask me anything, anonymously.' : 'Asked anonymously, answered by Dagmawi Babi.'} />
+	<meta property="og:url" content={roomUrl} />
+	<meta property="og:image" content={ogImage} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:image" content="https://dagmawibabi.com/ask/og.png" />
+	<meta name="twitter:image" content={ogImage} />
 </svelte:head>
 
 <div class="shell">
@@ -115,9 +130,19 @@
 			<div><dt>Asked</dt><dd use:countUp={{ to: data.stats.asked }}>{data.stats.asked}</dd></div>
 			<div><dt>Answered</dt><dd use:countUp={{ to: data.stats.answered }}>{data.stats.answered}</dd></div>
 			<div><dt>Answers</dt><dd class="small">{room.public ? 'Public' : 'Private'}</dd></div>
-			{#if room.date}<div><dt>Held</dt><dd class="small">{longDate(room.date)}</dd></div>{/if}
+			{#if room.date}<div><dt>{room.past ? 'Held' : 'Opened'}</dt><dd class="small">{longDate(room.date)}</dd></div>{/if}
 		</dl>
 	</header>
+
+	{#if data.others.length}
+		<nav class="others" aria-label="Other open rooms">
+			<span class="led" aria-hidden="true"></span>
+			<span class="lbl">Also open</span>
+			{#each data.others as o (o.slug)}
+				<a href="/ask/{o.slug}" data-sveltekit-preload-data="hover"><span>{o.name}</span> <ArrowRight size={13} /></a>
+			{/each}
+		</nav>
+	{/if}
 
 	<div class="layout">
 		<!-- SIDE PANEL -->
@@ -131,9 +156,9 @@
 					</button>
 				</div>
 				<div class="row">
-					<button class="btn" onclick={shareRoom}><Share2 size={13} /> Share</button>
-					<a class="btn icon" href="https://t.me/share/url?url={encodeURIComponent(roomUrl)}&text={encodeURIComponent(room.name)}" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram"><Send size={14} /></a>
-					<a class="btn icon" href="https://x.com/intent/post?text={encodeURIComponent(room.name)}&url={encodeURIComponent(roomUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><Twitter size={14} /></a>
+					<button class="btn" onclick={() => (roomShareOpen = true)}><Share2 size={13} /> Share card</button>
+					<a class="btn icon" href="https://t.me/share/url?url={encodeURIComponent(roomUrl)}&text={encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram"><Send size={14} /></a>
+					<a class="btn icon" href="https://x.com/intent/post?text={encodeURIComponent(message)}&url={encodeURIComponent(roomUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><Twitter size={14} /></a>
 				</div>
 				{#if room.source}
 					<a class="src" href={room.source} target="_blank" rel="noreferrer noopener">Original Telegram post <span class="arr"><ArrowUpRight size={12} /></span></a>
@@ -169,7 +194,7 @@
 			{#if !room.past}
 				<div class="compose" use:reveal>
 					{#if room.open}
-						<Composer room={{ slug: room.slug, name: room.name, open: room.open }} {onsent} />
+						{#key room.slug}<Composer room={{ slug: room.slug, name: room.name, open: room.open }} {onsent} />{/key}
 					{:else}
 						<div class="closed"><Lock size={15} /> This room isn’t taking new questions. {room.public ? 'You can still read everything below.' : ''}</div>
 					{/if}
@@ -260,6 +285,7 @@
 </div>
 
 <ShareDialog bind:open={shareOpen} qa={shareQA} />
+<RoomShareDialog bind:open={roomShareOpen} room={shareRoom} />
 <Toaster />
 
 <style>
@@ -390,6 +416,48 @@
 		font: 500 11px var(--mono);
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
+	}
+
+	/* other open rooms */
+	.others {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 10px;
+		padding: 14px 0;
+		border-top: 1px solid var(--line-strong);
+	}
+	.others .led {
+		background: var(--ok);
+	}
+	.others .lbl {
+		margin-right: 6px;
+		font: 500 10.5px var(--mono);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--mute);
+	}
+	.others a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		max-width: 100%;
+		padding: 7px 12px;
+		border: 1px solid var(--line-strong);
+		background: var(--card);
+		color: var(--ink);
+		font-size: 14px;
+		text-decoration: none;
+		transition: border-color 0.2s;
+	}
+	.others a > span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.others a:hover {
+		border-color: var(--accent);
 	}
 
 	/* layout */

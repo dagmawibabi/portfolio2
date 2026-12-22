@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-svelte';
+	import { ArrowRight, ArrowUpRight, Search, Share2, X } from 'lucide-svelte';
 	import SiteNav from '../../components/channel_components/site_nav.svelte';
 	import { reveal, countUp } from '../../components/channel_components/motion';
 	import MyRooms from './MyRooms.svelte';
@@ -8,9 +8,11 @@
 	import Pledge from './Pledge.svelte';
 	import SectionHead from './SectionHead.svelte';
 	import ShareDialog from './ShareDialog.svelte';
+	import RoomShareDialog from './RoomShareDialog.svelte';
 	import { Toaster } from 'svelte-sonner';
 	import { fmtDate, postUrl } from '$lib/channel';
 	import type { ShareQA } from '$lib/ask/share-card';
+	import type { ShareRoom } from '$lib/ask/room-card';
 	import type { PublicQA } from '$lib/ask/shared';
 	import type { PastAnswer, PastSession } from './+page.server';
 
@@ -26,6 +28,8 @@
 	const totalPast = $derived(data.past.reduce((n, s) => n + s.answers.length, 0));
 	const totalRooms = $derived(data.rooms.reduce((n, r) => n + r.qa.filter((q) => q.answer).length, 0));
 	const sessionCount = $derived(data.past.length + data.rooms.length);
+
+	const openCount = $derived(data.live.filter((r) => r.open).length);
 
 	const q = $derived(query.trim().toLowerCase());
 	const sessions = $derived(
@@ -73,6 +77,13 @@
 		shareOpen = true;
 	}
 
+	let roomShareOpen = $state(false);
+	let roomToShare = $state<ShareRoom | null>(null);
+	function shareCard(r: (typeof data.live)[number]) {
+		roomToShare = { slug: r.slug, name: r.name, date: r.createdAt, open: r.open, public: r.public, past: false };
+		roomShareOpen = true;
+	}
+
 	const firstLine = (s: string) => s.split('\n')[0];
 	const pad = (n: number) => String(n).padStart(2, '0');
 </script>
@@ -110,31 +121,42 @@
 			<div><dt>Trackers</dt><dd>0</dd></div>
 			<div>
 				<dt>Status</dt>
-				<dd class="status" class:live={data.room?.open}>
-					<span class="led"></span>{data.room?.open ? 'Open' : 'Closed'}
+				<dd class="status" class:live={openCount > 0}>
+					<span class="led"></span>{openCount > 1 ? `${openCount} rooms open` : openCount ? 'Open' : 'Closed'}
 				</dd>
 			</div>
 		</dl>
 	</header>
 
-	<!-- 01 ROOM: just the way in; asking happens on the room's own page -->
+	<!-- 01 ROOMS: just the way in to each open one; asking happens on the room's own page -->
 	<section class="sec" use:reveal>
-		{#if data.room}
-			<SectionHead index="01" label={data.room.open ? 'Live room' : 'Latest room'} title="Step into the room" id="now-h" />
-			<a class="entry" class:live={data.room.open} href="/ask/{data.room.slug}" data-sveltekit-preload-code="eager" data-sveltekit-preload-data="hover">
-				<span class="tick tl" aria-hidden="true"></span><span class="tick br" aria-hidden="true"></span>
-				<span class="state"><span class="led"></span>{data.room.open ? 'Taking questions now' : 'Closed for new questions'}</span>
-				<span class="rname">{data.room.name}</span>
-				<span class="nums">
-					<span><b>{pad(data.stats.asked)}</b> asked</span>
-					<span><b>{pad(data.stats.answered)}</b> answered</span>
-					<span>{data.room.public ? 'Answers public' : 'Answers private'}</span>
-				</span>
-				<span class="cta">
-					{data.room.open ? 'Ask a question' : data.room.public ? 'Read the answers' : 'Open the room'}
-					<span class="arr"><ArrowRight size={18} /></span>
-				</span>
-			</a>
+		{#if data.live.length}
+			<SectionHead
+				index="01"
+				label={openCount > 1 ? 'Live rooms' : openCount ? 'Live room' : 'Latest room'}
+				title={data.live.length > 1 ? 'Pick a room' : 'Step into the room'}
+				id="now-h"
+			/>
+			<div class="entries" class:many={data.live.length > 1}>
+				{#each data.live as r (r.slug)}
+					<article class="entry" class:live={r.open}>
+						<span class="tick tl" aria-hidden="true"></span><span class="tick br" aria-hidden="true"></span>
+						<span class="state"><span class="led"></span>{r.open ? 'Taking questions' : 'Closed for new questions'}</span>
+						<button class="chip share" onclick={() => shareCard(r)} aria-label="Share {r.name}"><Share2 size={12} /> Share</button>
+						<a class="rname hit" href="/ask/{r.slug}" data-sveltekit-preload-code="eager" data-sveltekit-preload-data="hover">{r.name}</a>
+						<span class="nums">
+							<span><b>{pad(r.stats.asked)}</b> asked</span>
+							<span><b>{pad(r.stats.answered)}</b> answered</span>
+							<span>{r.public ? 'Answers public' : 'Answers private'}</span>
+							<span>{fmtDate(r.createdAt)}</span>
+						</span>
+						<span class="cta" aria-hidden="true">
+							{r.open ? 'Ask a question' : r.public ? 'Read the answers' : 'Open the room'}
+							<span class="arr"><ArrowRight size={18} /></span>
+						</span>
+					</article>
+				{/each}
+			</div>
 		{:else}
 			<SectionHead index="01" label="Room" title="No room is open right now" id="now-h" />
 			<div class="empty-room">
@@ -238,6 +260,7 @@
 </div>
 
 <ShareDialog bind:open={shareOpen} qa={shareQA} />
+<RoomShareDialog bind:open={roomShareOpen} room={roomToShare} />
 <Toaster />
 
 <style>
@@ -413,7 +436,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		grid-template-areas:
-			'state cta'
+			'state share'
 			'name cta'
 			'nums cta';
 		gap: 10px 32px;
@@ -421,10 +444,57 @@
 		padding: clamp(22px, 3vw, 36px);
 		border: 1px solid var(--line-strong);
 		background: var(--card);
-		color: inherit;
-		text-decoration: none;
 		overflow: hidden;
 		transition: border-color 0.25s var(--ease);
+	}
+	/* several rooms: two to a row, an odd one out takes the full width */
+	.entries {
+		display: grid;
+		gap: 12px;
+	}
+	.entries.many {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.many .entry:not(:last-child:nth-child(odd)) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto 1fr auto auto;
+		grid-template-areas:
+			'state share'
+			'name name'
+			'nums nums'
+			'cta cta';
+	}
+	.many .entry:not(:last-child:nth-child(odd)) .cta {
+		justify-content: space-between;
+		margin-top: 8px;
+	}
+	.many .rname {
+		align-self: start;
+		font-size: clamp(28px, 3.2vw, 42px);
+	}
+	/* the link covers the whole card; the share button sits above it */
+	.hit {
+		color: inherit;
+		text-decoration: none;
+	}
+	.hit::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	.hit:focus-visible {
+		outline: none;
+	}
+	.hit:focus-visible::before {
+		outline: 1.5px solid var(--accent);
+		outline-offset: -4px;
+	}
+	.share {
+		grid-area: share;
+		justify-self: end;
+		position: relative;
+		z-index: 2;
 	}
 	.entry::after {
 		content: '';
@@ -489,6 +559,7 @@
 		grid-area: name;
 		font: 400 clamp(30px, 4.4vw, 56px) / 1.05 var(--sans);
 		letter-spacing: -0.035em;
+		overflow-wrap: anywhere;
 	}
 	.nums {
 		grid-area: nums;
@@ -503,6 +574,9 @@
 	.nums b {
 		font-weight: 500;
 		color: var(--ink);
+	}
+	.many .entry:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 	.cta {
 		grid-area: cta;
@@ -526,9 +600,16 @@
 		transform: translateX(5px);
 	}
 	@media (max-width: 720px) {
+		.entries.many {
+			grid-template-columns: minmax(0, 1fr);
+		}
 		.entry {
-			grid-template-columns: 1fr;
-			grid-template-areas: 'state' 'name' 'nums' 'cta';
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas:
+				'state share'
+				'name name'
+				'nums nums'
+				'cta cta';
 		}
 		.cta {
 			justify-content: space-between;

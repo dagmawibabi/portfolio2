@@ -18,7 +18,7 @@ export interface RoomDoc {
 	name: string;
 	open: boolean; // accepting questions
 	public: boolean; // questions + answers visible to everyone
-	current: boolean; // the room /ask shows
+	current: boolean; // featured: first on /ask, and shown there even when closed
 	createdAt: Date;
 }
 
