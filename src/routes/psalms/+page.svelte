@@ -2,7 +2,10 @@
 	import '@fontsource/archivo/400.css';
 	import '@fontsource/archivo/500.css';
 	import '@fontsource/archivo/600.css';
+	import '@fontsource/archivo/400-italic.css';
+	import '@fontsource/archivo/600-italic.css';
 	import '@fontsource/noto-sans-ethiopic/400.css';
+	import '@fontsource/noto-sans-ethiopic/600.css';
 	import { onMount } from 'svelte';
 	import { mode, toggleMode } from 'mode-watcher';
 	import {
@@ -13,6 +16,7 @@
 		emptyProgress,
 		formatDate,
 		isProgressKey,
+		mergeProgress,
 		parseProgress,
 		readProgress,
 		saveProgress,
@@ -24,12 +28,13 @@
 
 	const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 	const title = 'Psalm Reflections';
-	const description = 'One psalm a day. Read it, mark it done, and keep your place.';
+	const description = 'One psalm a day. Read it, write a reflection, and mark it done.';
 
 	let progress = $state(emptyProgress());
 	let today = $state('');
 	let open = $state<number | null>(null);
 	let message = $state('');
+	let saved = $state(true);
 	let languages = $state.raw(LANGUAGES);
 	let ready = $state(false);
 	let fileInput: HTMLInputElement;
@@ -59,7 +64,8 @@
 	});
 
 	function save() {
-		message = saveProgress($state.snapshot(progress))
+		saved = saveProgress($state.snapshot(progress));
+		message = saved
 			? ''
 			: "Your browser isn't letting this page save. Export your progress to keep it.";
 	}
@@ -67,6 +73,12 @@
 	function toggle(psalm: number) {
 		if (progress.done[psalm]) delete progress.done[psalm];
 		else progress.done[psalm] = todayIso();
+		save();
+	}
+
+	function reflect(psalm: number, html: string) {
+		if (html) progress.reflections[psalm] = html;
+		else delete progress.reflections[psalm];
 		save();
 	}
 
@@ -90,10 +102,12 @@
 			message = "That file isn't a Psalms export.";
 			return;
 		}
-		// Add to what's already marked here, so importing never loses anything
-		progress = { ...imported, done: { ...imported.done, ...$state.snapshot(progress.done) } };
+		progress = mergeProgress($state.snapshot(progress), imported);
 		save();
-		if (!message) message = `Imported. ${count} of ${TOTAL} done.`;
+		const notes = Object.keys(progress.reflections).length;
+		if (!message) {
+			message = `Imported. ${count} of ${TOTAL} done, ${notes} ${notes === 1 ? 'reflection' : 'reflections'}.`;
+		}
 	}
 </script>
 
@@ -133,12 +147,15 @@
 								class="day"
 								class:done={progress.done[psalm]}
 								class:today={iso === today}
+								class:reflected={progress.reflections[psalm]}
 								style:grid-column-start={column}
 								aria-current={iso === today ? 'date' : undefined}
 								aria-label="Psalm {psalm}, {formatDate(iso, {
 									month: 'long',
 									day: 'numeric'
-								})}{progress.done[psalm] ? ', done' : ''}"
+								})}{progress.done[psalm] ? ', done' : ''}{progress.reflections[psalm]
+									? ', has a reflection'
+									: ''}"
 								onclick={() => (open = psalm)}
 							>
 								<span class="date">{day}</span>
@@ -197,6 +214,9 @@
 		version={progress.version}
 		{languages}
 		{ready}
+		reflection={(open && progress.reflections[open]) || ''}
+		{saved}
+		onreflect={reflect}
 		ontoggle={() => open && toggle(open)}
 		onversion={(id) => {
 			progress.version = id;
@@ -280,7 +300,19 @@
 	.weekday {
 		padding: 0 0 10px 6px;
 	}
+	/* A small dot marks the days with a reflection */
+	.day.reflected::after {
+		position: absolute;
+		top: 12px;
+		right: 8px;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
+		content: '';
+	}
 	.day {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: 12px;

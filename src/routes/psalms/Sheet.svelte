@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { ChevronLeft, ChevronRight, Check, X } from 'lucide-svelte';
+	import { BookOpen, ChevronLeft, ChevronRight, Check, PenLine, X } from 'lucide-svelte';
 	import {
 		TOTAL,
 		findVersion,
@@ -18,19 +18,51 @@
 		languages: Language[];
 		/** False while the YouVersion list is still on its way */
 		ready: boolean;
+		reflection: string;
+		saved: boolean;
+		onreflect: (psalm: number, html: string) => void;
 		ontoggle: () => void;
 		onversion: (id: string) => void;
 		ongo: (psalm: number) => void;
 		onclose: () => void;
 	};
-	let { psalm, date, done, version, languages, ready, ontoggle, onversion, ongo, onclose }: Props =
-		$props();
+	let {
+		psalm,
+		date,
+		done,
+		version,
+		languages,
+		ready,
+		reflection,
+		saved,
+		onreflect,
+		ontoggle,
+		onversion,
+		ongo,
+		onclose
+	}: Props = $props();
 
 	let dialog: HTMLDialogElement;
 	let scroller: HTMLDivElement;
 	let passage = $state.raw<Passage | null>(null);
 	let failed = $state(false);
 	let attempt = $state(0);
+	let writing = $state(false);
+	let pressedBackdrop = false;
+
+	// The editor is a big download, so it only loads once someone reflects
+	const editor = () => import('./Reflection.svelte');
+	let loading = $state.raw<ReturnType<typeof editor> | null>(null);
+
+	$effect(() => {
+		if (writing && !loading) loading = editor();
+	});
+
+	// Where there's room for both, open a psalm with its reflection beside it
+	$effect(() => {
+		if (!psalm) writing = false;
+		else if (untrack(() => reflection) && matchMedia('(min-width: 900px)').matches) writing = true;
+	});
 
 	const current = $derived(findVersion(languages, version));
 	const currentId = $derived(current.id);
@@ -62,7 +94,8 @@
 	});
 
 	function onkeydown(e: KeyboardEvent) {
-		if (!psalm || (e.target as HTMLElement).tagName === 'SELECT') return;
+		// Arrow keys belong to the version list and the editor while they're in use
+		if (!psalm || (e.target as HTMLElement).closest('select, .reflection')) return;
 		if (e.key === 'ArrowLeft' && psalm > 1) ongo(psalm - 1);
 		if (e.key === 'ArrowRight' && psalm < TOTAL) ongo(psalm + 1);
 	}
@@ -74,7 +107,12 @@
 	aria-labelledby="psalm-title"
 	{onclose}
 	{onkeydown}
-	onclick={(e) => e.target === dialog && dialog.close()}
+	class:writing
+	onpointerdown={(e) => (pressedBackdrop = e.target === dialog)}
+	onclick={(e) => {
+		// Selecting text and letting go outside the sheet isn't a click on the backdrop
+		if (e.target === dialog && pressedBackdrop) dialog.close();
+	}}
 >
 	<div class="sheet">
 		<header>
@@ -86,47 +124,68 @@
 			>
 		</header>
 
-		<select
-			aria-label="Bible version"
-			value={current.id}
-			onchange={(e) => onversion(e.currentTarget.value)}
-		>
-			{#each languages as language (language.name)}
-				<optgroup label={language.name}>
-					{#each language.versions as v (v.id)}
-						<option value={v.id}>{v.name}</option>
+		<div class="body">
+			<div class="reading">
+				<select
+					aria-label="Bible version"
+					value={current.id}
+					onchange={(e) => onversion(e.currentTarget.value)}
+				>
+					{#each languages as language (language.name)}
+						<optgroup label={language.name}>
+							{#each language.versions as v (v.id)}
+								<option value={v.id}>{v.name}</option>
+							{/each}
+						</optgroup>
 					{/each}
-				</optgroup>
-			{/each}
-		</select>
+				</select>
 
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<div class="text" bind:this={scroller} tabindex="0" role="region" aria-label="Psalm text">
-			{#if failed}
-				<p>This psalm couldn't be loaded. Check your connection.</p>
-				<button class="retry" onclick={() => attempt++}>Try again</button>
-			{:else if !passage}
-				<p class="dim" role="status">Loading…</p>
-			{:else}
-				<div lang={current.lang}>
-					{#each passage.blocks as block, i (i)}
-						{#if block.type === 'verse'}
-							<div class="verse">
-								<span class="number">{block.number}</span>
-								{#each block.lines as line, j (j)}
-									<p class:indent={line.indent} class:aside={line.aside}>{line.text}</p>
-								{/each}
-							</div>
-						{:else if block.type === 'heading'}
-							<h3>{block.text}</h3>
-						{:else if block.type === 'subtitle'}
-							<p class="aside">{block.text}</p>
-						{:else}
-							<div class="break"></div>
-						{/if}
-					{/each}
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<div class="text" bind:this={scroller} tabindex="0" role="region" aria-label="Psalm text">
+					{#if failed}
+						<p>This psalm couldn't be loaded. Check your connection.</p>
+						<button class="retry" onclick={() => attempt++}>Try again</button>
+					{:else if !passage}
+						<p class="dim" role="status">Loading…</p>
+					{:else}
+						<div lang={current.lang}>
+							{#each passage.blocks as block, i (i)}
+								{#if block.type === 'verse'}
+									<div class="verse">
+										<span class="number">{block.number}</span>
+										{#each block.lines as line, j (j)}
+											<p class:indent={line.indent} class:aside={line.aside}>{line.text}</p>
+										{/each}
+									</div>
+								{:else if block.type === 'heading'}
+									<h3>{block.text}</h3>
+								{:else if block.type === 'subtitle'}
+									<p class="aside">{block.text}</p>
+								{:else}
+									<div class="break"></div>
+								{/if}
+							{/each}
+						</div>
+						{#if passage.notice}<p class="notice">{passage.notice}</p>{/if}
+					{/if}
 				</div>
-				{#if passage.notice}<p class="notice">{passage.notice}</p>{/if}
+			</div>
+
+			{#if writing && psalm && loading}
+				<div class="writing-pane">
+					{#await loading}
+						<p class="pane-note dim" role="status">Loading…</p>
+					{:then { default: Reflection }}
+						{#key psalm}
+							<Reflection {psalm} html={reflection} {saved} onchange={onreflect} />
+						{/key}
+					{:catch}
+						<div class="pane-note">
+							<p>The editor couldn't be loaded. Check your connection.</p>
+							<button class="retry" onclick={() => (loading = editor())}>Try again</button>
+						</div>
+					{/await}
+				</div>
 			{/if}
 		</div>
 
@@ -139,6 +198,11 @@
 			>
 			<button class="mark" class:done aria-pressed={done} onclick={ontoggle}>
 				{#if done}<Check size={18} /> Done{:else}Mark as done{/if}
+			</button>
+			<button class="reflect" aria-pressed={writing} onclick={() => (writing = !writing)}>
+				<!-- On a phone the editor replaces the psalm, so the button leads back to it -->
+				<span class="pen"><PenLine size={18} /> Reflect</span>
+				<span class="book"><BookOpen size={18} /> Read</span>
 			</button>
 			<button
 				class="icon"
@@ -166,6 +230,7 @@
 		translate: 100% 0;
 		transition:
 			translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+			width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
 			overlay 0.28s allow-discrete,
 			display 0.28s allow-discrete;
 	}
@@ -223,6 +288,42 @@
 	.aside,
 	.notice {
 		color: var(--dim);
+	}
+
+	.body {
+		display: flex;
+		flex: 1;
+		min-height: 0;
+	}
+	.reading {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.writing-pane {
+		display: flex;
+		flex: 1;
+		min-width: 0;
+	}
+	.pane-note {
+		padding: 24px 28px;
+	}
+	@media (min-width: 900px) {
+		dialog.writing {
+			width: min(1040px, 100vw);
+		}
+		.writing .reading {
+			flex: 0 0 440px;
+		}
+		.writing-pane {
+			border-left: 1px solid var(--line);
+		}
+	}
+	@media (max-width: 899px) {
+		.writing .reading {
+			display: none;
+		}
 	}
 
 	select {
@@ -318,7 +419,8 @@
 		opacity: 0.25;
 		cursor: default;
 	}
-	.mark {
+	.mark,
+	.reflect {
 		flex: 1;
 		display: flex;
 		align-items: center;
@@ -329,6 +431,28 @@
 		font-size: 16px;
 		font-weight: 500;
 	}
+	.reflect span {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.reflect .book {
+		display: none;
+	}
+	@media (max-width: 899px) {
+		.reflect[aria-pressed='true'] .pen {
+			display: none;
+		}
+		.reflect[aria-pressed='true'] .book {
+			display: flex;
+		}
+	}
+	@media (min-width: 900px) {
+		.reflect[aria-pressed='true'] {
+			background: var(--hover);
+		}
+	}
+	.reflect:hover,
 	.mark:hover {
 		background: var(--hover);
 	}

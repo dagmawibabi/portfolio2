@@ -242,14 +242,23 @@ export function buildMonths(start: string): Month[] {
 }
 
 // ---------- progress ----------
-/** `done` maps a psalm number to the day it was marked. */
-export type Progress = { start: string; version: string; done: Record<number, string> };
+export type Progress = {
+	start: string;
+	version: string;
+	/** Psalm number to the day it was marked */
+	done: Record<number, string>;
+	/** Psalm number to the reader's own notes, as the editor's HTML */
+	reflections: Record<number, string>;
+};
 
 export const emptyProgress = (): Progress => ({
 	start: DEFAULT_START,
 	version: DEFAULT_VERSION,
-	done: {}
+	done: {},
+	reflections: {}
 });
+
+const isPsalm = (n: number) => Number.isInteger(n) && n >= 1 && n <= TOTAL;
 
 /** Reads saved or imported data, ignoring anything malformed. Null if it isn't ours at all. */
 export function parseProgress(json: string | null): Progress | null {
@@ -262,12 +271,30 @@ export function parseProgress(json: string | null): Progress | null {
 			progress.version = raw.version;
 		for (const [key, date] of Object.entries(raw.done)) {
 			const n = Number(key);
-			if (Number.isInteger(n) && n >= 1 && n <= TOTAL && isDate(date)) progress.done[n] = date;
+			if (isPsalm(n) && isDate(date)) progress.done[n] = date;
+		}
+		// Missing from exports made before reflections existed
+		for (const [key, html] of Object.entries(raw.reflections ?? {})) {
+			const n = Number(key);
+			if (isPsalm(n) && typeof html === 'string' && html) progress.reflections[n] = html;
 		}
 		return progress;
 	} catch {
 		return null;
 	}
+}
+
+/** Adds an import to what's here without losing anything from either side. */
+export function mergeProgress(mine: Progress, imported: Progress): Progress {
+	const reflections = { ...imported.reflections, ...mine.reflections };
+	for (const key of Object.keys(imported.reflections)) {
+		const n = Number(key);
+		const a = mine.reflections[n] ?? '';
+		const b = imported.reflections[n];
+		// Two different reflections on one psalm are kept one after the other
+		reflections[n] = a.includes(b) ? a : b.includes(a) ? b : `${a}<hr>${b}`;
+	}
+	return { ...imported, done: { ...imported.done, ...mine.done }, reflections };
 }
 
 export function readProgress(): Progress | null {
