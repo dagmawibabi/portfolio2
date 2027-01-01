@@ -5,11 +5,17 @@
 	import Autoplay from 'embla-carousel-autoplay';
 
 	// Images
+	import CreatorOfTheYear2026 from '$lib/assets/awards/CreatorOfTheYear2026.jpg';
 	import GDSCImpactAward from '$lib/assets/awards/GDSCImpactAward.jpg';
 	import unspsc from '$lib/assets/awards/UNSPSC.jpg';
 	import FlutterOfTheYear from '$lib/assets/awards/FlutterOfTheYear.jpg';
 
 	let awards = [
+		{
+			name: 'Creator of the Year 2026',
+			image: CreatorOfTheYear2026,
+			link: 'https://t.me/Dagmawi_Babi/45753'
+		},
 		{
 			name: 'Flutter App of the Year',
 			image: FlutterOfTheYear,

@@ -21,7 +21,7 @@
 "words": 1264
 },
 "https://Robis.super.site/advent-of-code-day-1": {
-"err": "HTTP Error 404: Not Found"
+"err": "HTTP Error 429: Too Many Requests"
 },
 "https://PastorVlad.org": {
 "final": "https://PastorVlad.org",
@@ -33,10 +33,10 @@
 "words": 182
 },
 "https://Robis.super.site/advent-of-code-day-2": {
-"err": "HTTP Error 404: Not Found"
+"err": "HTTP Error 429: Too Many Requests"
 },
 "https://Robis.super.site/advent-of-code-day-3": {
-"err": "HTTP Error 404: Not Found"
+"err": "HTTP Error 429: Too Many Requests"
 },
 "https://Smol.ai": {
 "final": "https://Smol.ai",
@@ -871,5 +871,32 @@
 "site": null,
 "author": null,
 "words": 4711
+},
+"https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/": {
+"final": "https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/",
+"title": "Writing a paper is no longer a signal",
+"desc": "What nobody seems to be discussing is how academic publishing is being disrupted. I am an editor of a well-established journal. Here are the numbers of manuscripts I receive weekly. Writing a science paper used to require massive effort. Highly productive professors might produce 5 solid manuscripts a year. Sure, some publish 30 or 50 … Continue reading Writing a paper is no longer a signal",
+"image": "https://lemire.me/blog/wp-content/uploads/2026/11/manuscripts-feature-1024x683.jpg",
+"site": "Daniel Lemire's blog",
+"author": "https://lemire.me/blog/author/lemire/",
+"words": 290
+},
+"https://quin.fyi/posts/what-code-looks-like.html": {
+"final": "https://quin.fyi/posts/what-code-looks-like.html",
+"title": "What code looks like when you're blind – quin.fyi",
+"desc": "I write code in Notepad2, listen to it at about 910 words a minute, and picture it in a variety of braille that I'm pretty sure I made up.",
+"image": null,
+"site": null,
+"author": null,
+"words": 1381
+},
+"https://vals.ai/research/hand-built-language-model": {
+"final": "https://www.vals.ai/research/hand-built-language-model",
+"title": "A Language Model Built by Hand | Vals AI",
+"desc": "How 200 agents hand-built a 1,024-layer transformer with no training, the rules, the scores on enwik8 and standard benchmarks, what the weights look like, and how it does on new problems.",
+"image": "https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/hero.gif",
+"site": null,
+"author": null,
+"words": 2980
 }
 }

@@ -345,9 +345,19 @@ def post_record(m):
     return {'id': m['id'], 'date': m['date'], 'segments': segments(m), 'reactions': reactions(m), 'media': media(m)}
 
 
+# Posts announcing the site's own pages mention #Songs but aren't about a song.
+SITE_ANNOUNCEMENT = {'myprojects', 'portfolio'}
+# Posts whose songs the text patterns can't read: id -> [(title, artist)].
+MANUAL_SONGS = {
+    44895: [('Fikir Eske Mekabir', 'Sofia Shibabaw')],
+    44966: [('Immortal, Invisible, God Only Wise', 'Martijn de Groot'), ('There Is a Redeemer', 'Keith Green')],
+}
+
 candidates = []  # (message, tags) for posts in scope
 for m in messages:
     tl = tags(m)
+    if SITE_ANNOUNCEMENT <= set(tl):
+        continue
     tagged = bool(set(tl) & SONG_TAGS) or ('lyrics' in tl)
     if tagged or is_music_audio(m, tl):
         candidates.append((m, tl))
@@ -392,7 +402,9 @@ for m, tl in candidates:
     text = plain(m)
     found = []
     ident = audio_identity(m) if m.get('media_type') == 'audio_file' else None
-    if ident and not (set(tl) & NON_MUSIC):
+    if m['id'] in MANUAL_SONGS:
+        found = list(MANUAL_SONGS[m['id']])
+    elif ident and not (set(tl) & NON_MUSIC):
         found.append(ident)
     if not found:
         ls = line_songs(text)

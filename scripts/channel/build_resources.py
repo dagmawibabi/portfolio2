@@ -46,6 +46,8 @@ SKIP_IDS = {
     21630, 42725,                           # links only to the owner's own older posts
     2247, 2651, 15317, 15321, 17816, 22828, 26789, 33316, 33378, 35352,  # ads, referrals, events, self-promo
     21788, 23975, 23946,                    # private files-channel uploads / NotebookLM experiments
+    44847,                                  # announces this site's own /resources page
+    45481, 45491, 45496, 45502, 45504, 45507, 45514, 45515,  # fine-tuning 101 steps; 45479 opens the series
     15830, 32648, 33383,                    # duplicates of the post before/after them
 }
 # Links that are mentioned in passing rather than shared (the owner's org, a customer list).
@@ -53,6 +55,7 @@ DROP_URLS = {'benaiah.org', 'dub.sh'}
 
 # Titles written by hand where the post's own first line isn't the product's name.
 TITLES = {
+    45479: 'Fine-tuning 101', 45038: 'GotQuestions topic map',
     44679: 'Spelunkr TV', 44607: 'Tech TikTok pages', 44238: 'Bible cross-references', 43998: 'Pele',
     42656: '56k.rip', 42598: 'Handwriting to font', 42432: 'Cloudflare quick tunnels', 40721: 'R2 vs S3 vs Vercel Blob',
     40718: 'Cloudflare R2', 40466: 'mni-ml', 40458: 'HiburMono', 40268: 'Boneyard', 39523: 'Better Stack',
@@ -101,6 +104,7 @@ TITLES = {
 }
 # Topic fixes where keyword scoring guessed wrong.
 TOPIC_FIX = {
+    45479: ['AI', 'Learning'], 45038: ['Faith', 'Learning'],
     44607: ['Learning', 'Dev'], 39136: ['Fun'], 29818: ['Fun'], 21010: ['Product'], 20980: ['Fun'],
     15276: ['Learning'], 15920: ['Faith', 'Ethiopia'], 12986: ['Dev', 'Ethiopia'], 26998: ['Learning', 'Fun'],
     32226: ['AI', 'Dev'], 32118: ['AI', 'Dev'], 22631: ['AI', 'Learning'], 17308: ['Learning', 'Dev'],

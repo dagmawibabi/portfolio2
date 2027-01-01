@@ -49,7 +49,7 @@
 			title: 'Triangle',
 			image: Triangle,
 			description:
-				'Triangle is a Telegram client with an AI workspace built in. It connects to your own Telegram account through TDLib so you can browse and manage chats, folders, channels and media, and gives an assistant permission-aware tools to search your chats, summarize activity and act on your behalf. Every send, edit or moderation the assistant wants to make is shown to you for approval first.',
+				'Triangle is a Telegram client with an AI workspace built in. It connects to your own Telegram account through TDLib so you can browse and manage chats, folders, channels and media, and gives an assistant permission-aware tools to search your chats, summarize activity and act on your behalf. A local MCP server lets your other coding and personal agents use everything Triangle can do, and each action is checked for intent, then approved automatically or shown to you first.',
 			link: 'https://triangle.dagmawi.dev',
 			code: 'https://github.com/dagmawibabi/triangle',
 			tools: ['Flutter', 'Telegram']
@@ -118,7 +118,7 @@
 			title: 'OmniAI',
 			image: OmniAI,
 			description:
-				'omni_ai is one easy Flutter API for every AI provider. Chat, stream, call tools, build agents, and generate images, speech, video and embeddings with the same few calls, whichever provider you use: Vercel AI Gateway, Gemini, OpenRouter, ElevenLabs, LM Studio, Addis AI, Cloudflare Workers AI, on-device models or any OpenAI-compatible API. It can also list models with prices and voices with previews.',
+				'omni_ai is one easy Flutter API for every AI provider. Chat, stream, call tools, build agents, and generate images, speech, video and embeddings with the same few calls, whichever provider you use: Vercel AI Gateway, Gemini, OpenRouter, xAI, DeepSeek, Mistral, Ollama, Azure OpenAI, Bedrock, ElevenLabs, LM Studio, Addis AI, on-device models or any OpenAI-compatible API. It also handles realtime voice, image edits, reranking, retries, cost tracking and a proxy mode that keeps your keys on your server.',
 			link: 'https://pub.dev/packages/omni_ai',
 			code: 'https://github.com/dagmawibabi/omni_ai',
 			tools: ['Flutter']
@@ -139,7 +139,7 @@
 			title: 'ScholarXIV',
 			image: ScholarXIVPoster,
 			description:
-				'ScholarXIV Web is an open-source, aesthetic, minimal and AI powered app that allows users to search, read, bookmark, share, download and view summaries of academic papers from the arXiv repository. But with more advanced features like commenting and liking papers. You can configure your Gemini API key and converse with AI to expand and dive deeper into the papers you are exploring. This project is the web version of the ScholarXIV mobile app.',
+				'ScholarXIV is a complete research platform for people and AI agents. Search and read papers, review literature, run experiments, write papers and publish them on the ScholarXIV Journal. It has Linux sandboxes, a model fine-tuning workflow, real quantum hardware, a Lean proof checker, and dedicated tools for cybersecurity, maths and AI research, plus free interactive courses. The same agent works across the website, mobile app, Telegram bot, MCP and API.',
 			link: 'https://www.scholarxiv.com',
 			code: 'https://github.com/DagmawiBabi/scholarXIVWeb',
 			tools: ['SvelteKit', 'TailwindCSS', 'MongoDB']

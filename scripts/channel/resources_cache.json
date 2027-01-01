@@ -81,6 +81,11 @@
 "site": "Benaiah",
 "title": "Benaiah"
 },
+"https://benaiah.org/got-questions-map": {
+"description": "A map of how the articles on GotQuestions.org connect. Select an article to open its connections.",
+"site": "Benaiah",
+"title": "Got Questions map · Benaiah"
+},
 "https://bible.com": {
 "error": "URLError"
 },
@@ -431,6 +436,7 @@
 "site": "gemini-cli",
 "title": "Gemini CLI"
 },
+"https://gotquestions.com": {},
 "https://gotquestions.org": {
 "error": "URLError"
 },
@@ -757,6 +763,11 @@
 },
 "https://scale.com/leaderboard/humanitys_last_exam": {
 "error": "HTTPError"
+},
+"https://scholarxiv.com/": {
+"description": "Building Autonomouos Research",
+"site": "ScholarXIV",
+"title": "ScholarXIV"
 },
 "https://sdk.vercel.ai": {
 "description": "A unified TypeScript SDK for building AI apps with modern streaming, fallbacks, and multi-model support—powered by Vercel.",

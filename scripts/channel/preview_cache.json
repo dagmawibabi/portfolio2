@@ -11,6 +11,11 @@
 "site": "BirrJS",
 "title": "BirrJS"
 },
+"http://codoai.vercel.app/": {
+"description": "Codo lives right inside VS Code. It talks through what each line does as you write, points straight to the line you",
+"final": "https://codoai.vercel.app/",
+"title": "Codo — Your voice-first Python tutor"
+},
 "http://ethiogamingstore.com": {
 "error": "HTTPError"
 },
@@ -242,6 +247,13 @@
 "site": "Verify.ET",
 "title": "Check Ethiopian bank receipts online"
 },
+"https://Zami.et": {
+"description": "Zami turns what Ethiopia and Kenya say online into research, brand tracking and creator scouting, done for you by our engineers.",
+"final": "https://Zami.et",
+"image": "https://zami.et/og.png",
+"site": "Zami",
+"title": "Research, brand tracking and creator scouting · Zami"
+},
 "https://aastu-map-project.web.app": {
 "description": "Navigate the Addis Ababa Science and Technology University campus with ease using AASTU Map. Find buildings, classrooms, and important locations instantly.",
 "final": "https://aastu-map-project.web.app",
@@ -302,6 +314,12 @@
 "site": "Apleo",
 "title": "Explore Opportunities | Apleo"
 },
+"https://app.arcdemo.io/share/scholarxiv-mx4ufuegd594da?t=7c180c27-e8ea-4863-a7a2-42d84aac0618": {
+"final": "https://app.arcdemo.io/share/scholarxiv-mx4ufuegd594da?t=7c180c27-e8ea-4863-a7a2-42d84aac0618",
+"image": "https://customer-xmsuof6dm882ey73.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6IjQyZmNlODk1MTEwN2ZjYmIwMzZmYmIxMDA3ZmZlOTQ0In0.eyJzdWIiOiJhODllZmM0ZWM2ZGJjNmM2ZDM0NTU5MmFmYjAyNDQxMSIsImtpZCI6IjQyZmNlODk1MTEwN2ZjYmIwMzZmYmIxMDA3ZmZlOTQ0IiwiZXhwIjoxNzk4NzY3NjAwfQ.m3ZVqF8zP0ddJi6su23OLOuExi_xhYARIxLEJwaBXxCHjkb-1e_DOsuyVWfeHmWuLSBt6N44DDxpnd0aw5f0B0JQpWKtwHwRtTirXfA5KmvKydBTqbMeuDnFZ0H6Jkp2dXwNon",
+"site": "app.arcdemo.io",
+"title": "ScholarXIV"
+},
 "https://ascii-tsl.vercel.app": {
 "error": "HTTPError"
 },
@@ -323,6 +341,13 @@
 "description": "Paste a Telegram username and topic, then generate on-brand posts powered by Groq and Llama 3.1.",
 "final": "https://becreatorss.vercel.app/",
 "title": "beInspired – Creator-style Telegram posts"
+},
+"https://benaiah.org/": {
+"description": "Welcome to Benaiah! Benaiah means God has Created or Built and that is the center of our mission here. God is a creator and a builder actively involved in people",
+"final": "https://www.benaiah.org/",
+"image": "https://www.benaiah.org/og-default.jpg",
+"site": "Benaiah",
+"title": "Benaiah"
 },
 "https://bereans.kirakos.tech": {
 "description": "bereans",
@@ -378,6 +403,13 @@
 "site": "itch.io",
 "title": "Drivider by Brooksolomon"
 },
+"https://build.livery.site": {
+"description": "Paste a site you admire and get it back as a Next.js and Tailwind project you can run, read and ask Claude Code about, to see exactly how it was built.",
+"final": "https://build.livery.site",
+"image": "https://www.livery.site/og?title=Livery+Build%3A+Turn+Any+Website+Into+a+Next.js+Project&kicker=Livery+Build",
+"site": "Livery Build",
+"title": "Livery Build: Turn Any Website Into a Next.js Project"
+},
 "https://buildr.mikaelen.site": {
 "final": "https://buildr.mikaelen.site",
 "title": "Buildr"
@@ -429,6 +461,11 @@
 "description": "A scientific manuscript exploring the physics, perception, and poetry of color.",
 "final": "https://color-brown-psi.vercel.app",
 "title": "Color Is a Construct — A Field Guide to Light"
+},
+"https://dagmawi.dev/communityshowcase": {
+"description": "474 projects, art, apps, bots, music and writing made by the community around Dagmawi Babi",
+"final": "https://www.dagmawi.dev/communityshowcase",
+"title": "Community Showcase — Dagmawi Babi"
 },
 "https://dashboard.telot.site": {
 "error": "URLError"
@@ -502,6 +539,12 @@
 "image": "https://substackcdn.com/image/fetch/$s_!PTqO!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F100c5951-2677-4f20-b34d-3db47503da34_500x500.png",
 "title": "Addis Ink | Eleny Kahsay | Substack"
 },
+"https://equbmanager.et": {
+"description": "Everything you need to organize members, track contributions, manage payout rounds, and maintain transparent financial records — all in one mobile application.",
+"final": "https://www.equbmanager.et/",
+"site": "Equb Manager",
+"title": "Equb Manager — Manage Your Equb. Track Every Contribution. Build Trust."
+},
 "https://estifanos-gashawtena.me/my-portfolio": {
 "error": "URLError"
 },
@@ -539,11 +582,24 @@
 "final": "https://fayda-auth.vercel.app",
 "title": "Fayda Auth Platform"
 },
+"https://fidelapp.et/": {
+"description": "Learn Ethiopian languages with short daily lessons, native audio recordings and spaced review. Start with Amharic, Afaan Oromoo or Tigrinya for free.",
+"final": "https://www.fidelapp.et/",
+"image": "https://fidelapp.et/og-image.png",
+"site": "Fidel",
+"title": "Fidel | Learn Amharic, Oromo & Tigrinya, word by word"
+},
 "https://fidels.vercel.app": {
 "error": "HTTPError"
 },
 "https://fizza.mesnoy.com": {
 "error": "URLError"
+},
+"https://floofs-world.miheretab.space/": {
+"description": "Tiny hand-drawn animals that live on your screen. They nap on your clock, hang off your battery and ride your windows. Free for Android, Mac, Windows and Linux.",
+"final": "https://floofs-world.miheretab.space/",
+"image": "https://floofs-world.miheretab.space/assets/img/og.png",
+"title": "Floofs — cute desktop pets for your phone, Mac and PC"
 },
 "https://flow-chi-drab.vercel.app": {
 "final": "https://flow-chi-drab.vercel.app",
@@ -939,6 +995,13 @@
 "site": "GitHub",
 "title": "GitHub - better-auth/better-icons: Skill and MCP server for searching and retrieving icons"
 },
+"https://github.com/biniyamNegasa/seleda": {
+"description": "Contribute to biniyamNegasa/seleda development by creating an account on GitHub.",
+"final": "https://github.com/biniyamNegasa/seleda",
+"image": "https://opengraph.githubassets.com/fdc57b6fb764c99d6bc650a473b25fbfe0ad8ac98288e4c7003da84c84843b30/biniyamNegasa/seleda",
+"site": "GitHub",
+"title": "GitHub - biniyamNegasa/seleda"
+},
 "https://github.com/dagimg-dot/EthCal": {
 "description": "A Gnome Extension for Ethiopian Calendar. Contribute to dagimg-dot/EthCal development by creating an account on GitHub.",
 "final": "https://github.com/dagimg-dot/EthCal",
@@ -1156,6 +1219,13 @@
 "site": "GitHub",
 "title": "GitHub - lazy-hq/aisdk: The AI Toolkit for Rust, inspired by the Vercel AI SDK."
 },
+"https://github.com/mast-browser/mast": {
+"description": "A browser for deep work that lets you block distractions for good - mast-browser/mast",
+"final": "https://github.com/mast-browser/mast",
+"image": "https://opengraph.githubassets.com/8fa8c6b2dd06c1ebdedb88a3e9c8aad3cbe2c2d013fe226298e97b6cf6166760/mast-browser/mast",
+"site": "GitHub",
+"title": "GitHub - mast-browser/mast: A browser for deep work that lets you block distractions for good"
+},
 "https://github.com/miki-tebe/focus-telegram": {
 "description": "Contribute to miki-tebe/focus-telegram development by creating an account on GitHub.",
 "final": "https://github.com/miki-tebe/focus-telegram",
@@ -1247,6 +1317,13 @@
 "site": "GitHub",
 "title": "GitHub - whiteowly/Maphia: A mobile game based on 'mafia'"
 },
+"https://github.com/xdagiz/xcalidraw": {
+"description": "Local-first Excalidraw drawings manager. Contribute to xdagiz/xcalidraw development by creating an account on GitHub.",
+"final": "https://github.com/xdagiz/xcalidraw",
+"image": "https://opengraph.githubassets.com/38056020f900780f0ea268231bb69da4df5c03031fe0d2c22abb02aea84c6740/xdagiz/xcalidraw",
+"site": "GitHub",
+"title": "GitHub - xdagiz/xcalidraw: Local-first Excalidraw drawings manager."
+},
 "https://github.com/xdagiz/xytz": {
 "description": "A Beautiful YouTube Downloader/Player TUI. Contribute to xdagiz/xytz development by creating an account on GitHub.",
 "final": "https://github.com/xdagiz/xytz",
@@ -1290,8 +1367,20 @@
 "https://great-run-final.vercel.app": {
 "error": "HTTPError"
 },
+"https://hahucore.vercel.app/": {
+"description": "Zero-dependency TypeScript and JavaScript toolkit for Amharic and Ge'ez text: search normalization, transliteration, Fidel sorting, Ge'ez numerals, and tokenization.",
+"final": "https://hahucore.vercel.app/",
+"title": "HAHU — Amharic & Ge'ez Text Engine"
+},
 "https://henacodes.netlify.app/": {
 "final": "https://henacodes.netlify.app/"
+},
+"https://hidl.fetehadin.com/": {
+"description": "A private journal: time-locked letters to your future self, countdowns to the days that matter, and a calendar of photos and short videos. Encrypted letters. Installs on your phone.",
+"final": "https://hidl.fetehadin.com/",
+"image": "https://hidl.fetehadin.com/opengraph-image?e51d8db7a5cb1b3a",
+"site": "Hidl",
+"title": "Hidl · letters to future you, countdowns, and a year in pictures"
 },
 "https://hopr.hasab.ai/": {
 "final": "https://hopr.hasab.ai/",
@@ -1417,6 +1506,12 @@
 "image": "https://Reuben.gallerycdn.vsassets.io/extensions/reuben/root-bear/0.2.1/1624009163089/Microsoft.VisualStudio.Services.Icons.Default",
 "title": "Void blue - Visual Studio Marketplace"
 },
+"https://marketplace.visualstudio.com/items?itemName=codo-ai.codo-voice-tutor": {
+"description": "Extension for Visual Studio Code - Windows-only voice tutor for Python inside VS Code: talk through real code line by line with 120 hands-on lessons in English and Amharic.",
+"final": "https://marketplace.visualstudio.com/items?itemName=codo-ai.codo-voice-tutor",
+"image": "https://codo-ai.gallerycdn.vsassets.io/extensions/codo-ai/codo-voice-tutor/0.0.34/1797963035392/Microsoft.VisualStudio.Services.Icons.Default",
+"title": "Codo Voice: Interactive Python Tutor - Visual Studio Marketplace"
+},
 "https://matrix-effect-with-geez.vercel.app/": {
 "error": "HTTPError"
 },
@@ -1486,6 +1581,13 @@
 "https://mulatonic.kirakos.dev": {
 "error": "URLError"
 },
+"https://npmjs.com/package/@hahu/core": {
+"description": "Zero dependency TypeScript/JavaScript text processing and search utility library for Amharic and Ge'ez. Latest version: 0.2.0, last published: 20 days ago. Start using @hahu/core in your project by running `npm i @hahu/core`. There are no other projects in the npm registry using @hahu/core.",
+"final": "https://www.npmjs.com/package/@hahu/core",
+"image": "https://static-production.npmjs.com/a12c728e90758ccd16976b394b964317.png",
+"site": "npm",
+"title": "@hahu/core"
+},
 "https://npmjs.com/package/gissy": {
 "error": "HTTPError"
 },
@@ -1504,6 +1606,13 @@
 },
 "https://open.substack.com/pub/yohanneswrites/p/whats-new-with-ledgerly": {
 "error": "HTTPError"
+},
+"https://openbible.kalu.dev/": {
+"description": "A calm desktop app for offline Bible reading and personal study. Read, listen, and keep your thoughts beside Scripture. Free, private, and account-free.",
+"final": "https://openbible.kalu.dev/",
+"image": "https://openbible.kalu.dev/_astro/home.CtgY8JEC.jpg",
+"site": "Open Bible",
+"title": "Open Bible — A little time in the Word"
 },
 "https://othermev2.vercel.app": {
 "final": "https://othermev2.vercel.app",
@@ -1628,6 +1737,13 @@
 "final": "https://scoundrel-solo.vercel.app",
 "title": "Scoundrel - Solo Dungeon Crawl"
 },
+"https://seleda.biniyamnegasa.com/": {
+"description": "A local-first infinite spatial desk where lightweight matte paper notes glide through the air when flicked and magnetically snap together into organic clusters.",
+"final": "https://seleda.biniyamnegasa.com/",
+"image": "https://seleda.biniyamnegasa.com/opengraph-image?v=c54ae46b5f6f6582",
+"site": "Seleda",
+"title": "Seleda (ሰሌዳ) — Paper-in-Air Spatial Thinking Board"
+},
 "https://shader-art.vercel.app/": {
 "error": "HTTPError"
 },
@@ -1701,6 +1817,12 @@
 "site": "Stark",
 "title": "Stark | Build. Share. Inspire."
 },
+"https://telegra.ph/Dorm-Inspector-Bot---Setup-12-12": {
+"description": "Here are the plain, simple steps to set up the bot for a new dorm:\n1. Add the bot to your dorm's Telegram group (or specific forum topic).\n2. Start setup in that group: Send /setup in the dorm group (or topic).\n3. Name the dorm: When the bot asks \"What name should I use for this dorm?\", reply directly in the group with your dorm name (2–60 characters).\n4. Configure the setup card the bot posts in ",
+"final": "https://telegra.ph/Dorm-Inspector-Bot---Setup-12-12",
+"site": "Telegraph",
+"title": "Dorm Inspector Bot - Setup"
+},
 "https://telegra.ph/Jehovah-Jireh-03-31": {
 "description": "The unique thing about God is that He knows exactly what we need. Even if at times we don’t agree with his provision, we must trust that God, also known as Jehovah Jireh, meaning “the Lord will provide,” ultimately knows what is best for us and that He has our best interests in mind. \nWhen a child asks a parent if they can eat a whole bag of candy right before bed, most of the time that parent is ",
 "final": "https://telegra.ph/Jehovah-Jireh-03-31",
@@ -1765,6 +1887,11 @@
 },
 "https://trantor.frectonz.tech/": {
 "error": "URLError"
+},
+"https://travel-ledger-beige.vercel.app": {
+"description": "Travel currency converter and expense tracker that works offline.",
+"final": "https://travel-ledger-beige.vercel.app",
+"title": "Travel Ledger"
 },
 "https://twins-brown.vercel.app": {
 "description": "Everything you wanted to know about us. Now you have no excuse to ask again.",
@@ -1999,6 +2126,9 @@
 "image": "https://app.notion.com/images/meta/default.png",
 "site": "Notion",
 "title": "Notion | Where teams and agents work together"
+},
+"https://www.producthunt.com/products/arcdemo?utm_source=other&utm_medium=social": {
+"error": "HTTPError"
 },
 "https://www.unitymural.art/nohuyop": {
 "final": "https://www.unitymural.art/nohuyop"

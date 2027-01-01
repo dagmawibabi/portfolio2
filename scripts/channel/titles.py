@@ -84,6 +84,8 @@ TITLES = {
     'Primetime': ('Primetime', 'movie', 2026), 'TheSocialReckoning': ('The Social Reckoning', 'movie', 2026),
     'Backrooms': ('Backrooms', 'movie', 2026), 'WhoIsHirutsFather': ("Who Is Hirut's Father?", 'movie', 1964),
     'Alazar': ('Alazar', 'short', 2023),
+    'Wildwood': ('Wildwood', 'movie', 2026), 'Clayface': ('Clayface', 'movie', 2026),
+    'Doomsday': ('Avengers: Doomsday', 'movie', 2026), 'RayGunn': ('Ray Gunn', 'movie', 2026),
     # documentaries
     'TheAbyss': ('The Abyss', 'documentary', 2023), 'YouCanSeeEverything': ('You Can See Everything', 'documentary', 2026),
 }

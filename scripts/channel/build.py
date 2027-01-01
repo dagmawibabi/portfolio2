@@ -190,6 +190,18 @@ LINK_HOST_CAT = [
 ]
 
 
+# Calls for submissions, not a showcased project.
+SHOWCASE_SKIP = {45201}
+# Names written by hand where the post's own lines don't give the project's name.
+SHOWCASE_TITLES = {
+    45558: 'Zami', 45438: 'The last Community Showcase of 2026', 45422: 'Open Bible', 45419: 'Floofs (Android app)',
+    45409: 'Floofs', 45398: 'Dorm Inspector Bot', 45397: 'Seleda (ሰሌዳ)', 45392: 'Hidl', 45388: 'xcalidraw',
+    45385: 'Mast', 45381: 'HAHU', 45372: 'Fidel', 45366: 'Equb Manager', 45318: 'AI Drip Bot', 45200: 'Codo',
+    45196: 'FarmJS', 45022: 'Livery', 44990: 'ArcDemo',
+}
+SHOWCASE_CATEGORIES = {45196: ['Apps & Sites']}
+
+
 def showcase_title(text):
     lines = [l.strip() for l in text.split('\n')]
     for i, l in enumerate(lines):
@@ -206,7 +218,7 @@ def showcase_title(text):
 showcase = []
 for m in messages:
     tl = [t.lower() for t in tags(m)]
-    if not SHOWCASE_TAGS & set(tl) or announces_site(m):
+    if not SHOWCASE_TAGS & set(tl) or announces_site(m) or m['id'] in SHOWCASE_SKIP:
         continue
     segs = segments(m)
     text = seg_text(segs)
@@ -241,12 +253,12 @@ for m in messages:
     showcase.append({
         'id': m['id'],
         'date': m['date'],
-        'title': showcase_title(text),
+        'title': SHOWCASE_TITLES.get(m['id']) or showcase_title(text),
         'segments': segs,
         'creators': creators,
         'links': links,
         'tags': own,
-        'categories': cats or ['Other'],
+        'categories': SHOWCASE_CATEGORIES.get(m['id']) or cats or ['Other'],
         'media': media(m),
         'reactions': reactions(m),
         'forwarded': m.get('forwarded_from'),
