@@ -9,6 +9,7 @@
 		type Language,
 		type Passage
 	} from '$lib/psalms';
+	import { isVerse } from './card';
 	import ShareCards from './ShareCards.svelte';
 
 	type Props = {
@@ -50,6 +51,8 @@
 	let attempt = $state(0);
 	let writing = $state(false);
 	let sharing = $state(false);
+	/** The verse picked for the share card; without one the card uses the psalm's key verse */
+	let chosen = $state<number | null>(null);
 	let pressedBackdrop = false;
 
 	// The editor is a big download, so it only loads once someone reflects
@@ -75,6 +78,35 @@
 		if (psalm && !dialog.open) dialog.showModal();
 		else if (!psalm && dialog.open) dialog.close();
 	});
+
+	$effect(() => {
+		void psalm;
+		chosen = null;
+	});
+
+	// Each block's verse, as a verse interrupted by a heading carries on without a number
+	const verseOf = $derived.by(() => {
+		let verse = 0;
+		return (passage?.blocks ?? []).map((b) => {
+			if (b.type === 'verse' && b.number !== '') verse = parseInt(String(b.number));
+			return verse;
+		});
+	});
+	const isChosen = (i: number) => {
+		const block = passage?.blocks[i];
+		if (!chosen || block?.type !== 'verse') return false;
+		return block.number === '' ? verseOf[i] === chosen : isVerse(block.number, chosen);
+	};
+	const lastChosen = $derived(passage?.blocks.findLastIndex((_, i) => isChosen(i)) ?? -1);
+
+	/** Under a verse at the bottom of the sheet, the button would open out of sight */
+	const reveal = (node: HTMLElement) => node.scrollIntoView({ block: 'nearest' });
+
+	function choose(i: number) {
+		// Dragging over the text to select it isn't a click on the verse
+		if (getSelection()?.isCollapsed === false) return;
+		chosen = isChosen(i) ? null : verseOf[i] || null;
+	}
 
 	$effect(() => {
 		void attempt;
@@ -159,12 +191,25 @@
 						<div lang={current.lang}>
 							{#each passage.blocks as block, i (i)}
 								{#if block.type === 'verse'}
-									<div class="verse">
-										<span class="number">{block.number}</span>
+									<!-- The number is the button for keyboards; the whole verse is the one to tap -->
+									<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+									<div class="verse" class:chosen={isChosen(i)} onclick={() => choose(i)}>
+										{#if block.number !== ''}
+											<button
+												class="number"
+												aria-label="Verse {block.number}"
+												aria-pressed={isChosen(i)}>{block.number}</button
+											>
+										{/if}
 										{#each block.lines as line, j (j)}
 											<p class:indent={line.indent} class:aside={line.aside}>{line.text}</p>
 										{/each}
 									</div>
+									{#if i === lastChosen}
+										<button class="use" use:reveal onclick={() => (sharing = true)}>
+											<Share size={16} /> Share this verse
+										</button>
+									{/if}
 								{:else if block.type === 'heading'}
 									<h3>{block.text}</h3>
 								{:else if block.type === 'subtitle'}
@@ -224,7 +269,13 @@
 
 <!-- Outside the sheet, so its keys and clicks stay its own -->
 {#if sharing && psalm && passage}
-	<ShareCards {psalm} {passage} version={current} onclose={() => (sharing = false)} />
+	<ShareCards
+		{psalm}
+		{passage}
+		version={current}
+		verse={chosen}
+		onclose={() => (sharing = false)}
+	/>
 {/if}
 
 <style>
@@ -404,12 +455,34 @@
 	}
 	.verse {
 		position: relative;
-		padding-left: 32px;
-		margin-bottom: 6px;
+		padding: 3px 12px 3px 44px;
+		margin: 0 -12px;
+		cursor: pointer;
+	}
+	.verse:hover,
+	.verse.chosen {
+		background: var(--hover);
+	}
+	.verse.chosen {
+		box-shadow: inset 3px 0 var(--fg);
+	}
+	.use {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 44px;
+		margin: 8px 0 12px 32px;
+		padding: 0 16px;
+		border: 1.5px solid var(--fg);
+		font-size: 15px;
+		font-weight: 500;
+	}
+	.use:hover {
+		background: var(--hover);
 	}
 	.number {
 		position: absolute;
-		left: 0;
+		left: 12px;
 		color: var(--dim);
 		font-size: 13px;
 		line-height: 29px;

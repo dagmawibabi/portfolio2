@@ -48,19 +48,24 @@ const KEY_VERSES = [
 const TITLE =
 	/^(?:—\s*)?(?:\[SET\][^”]*”|(?:an? (?:psalm|song|instruction)|to the overseer|to him that excelleth|with stringed|by (?:david|solomon|sons)|['“](?:concerning|do not destroy|destroy not))[^.]*\.['”]?)\s*/i;
 
-/** The psalm's key verse in the version being read, tidied to stand alone. Null if it's missing. */
-export function keyVerse(
+/** Whether a verse block is this verse. Some versions join verses, as in "3-4". */
+export function isVerse(block: number | string, verse: number) {
+	const [first, last = first] = String(block).split(/\D+/).map(Number);
+	return !!first && first <= verse && verse <= last;
+}
+
+/**
+ * One verse in the version being read, tidied to stand alone: the one the reader chose, or the
+ * psalm's key verse. Null if it's missing.
+ */
+export function cardVerse(
 	passage: Passage,
 	psalm: number,
-	wanted = KEY_VERSES[psalm - 1]
+	chosen: number | null = null,
+	wanted = chosen ?? KEY_VERSES[psalm - 1]
 ): { text: string; reference: string } | null {
 	const { blocks } = passage;
-	// Some versions join verses, as in "3-4"
-	const at = blocks.findIndex((b) => {
-		if (b.type !== 'verse') return false;
-		const [first, last = first] = String(b.number).split(/\D+/).map(Number);
-		return !!first && first <= wanted && wanted <= last;
-	});
+	const at = blocks.findIndex((b) => b.type === 'verse' && isVerse(b.number, wanted));
 	const start = blocks[at];
 	if (start?.type !== 'verse') return null;
 
@@ -85,12 +90,12 @@ export function keyVerse(
 	}
 	text = text.replace(/\s*[[(]?(?:\bSelah|\bSelaah|ሴላ)[.።\])]*\s*$/i, '').trim();
 	// The blessing that ends Psalm 2:12 is the part to share
-	if (psalm === 2) text = text.match(/[.!።]\s+([^.!።]+[.!።]?)$/)?.[1] ?? text;
+	if (psalm === 2 && !chosen) text = text.match(/[.!።]\s+([^.!።]+[.!።]?)$/)?.[1] ?? text;
 	// A quotation that opened or closes in another verse
 	if (text.includes('“') !== text.includes('”')) text = text.replace(/[“”]/g, '');
 	text = text.replace(/[\s,;:፥፤፣—–-]+$/, '');
 	// Where the title counts as a verse of its own, the psalm starts at the next one
-	if (!text) return keyVerse(passage, psalm, wanted + 1);
+	if (!text) return cardVerse(passage, psalm, chosen, wanted + 1);
 	return { text, reference: `Psalm ${psalm}:${start.number}` };
 }
 
@@ -228,10 +233,11 @@ export async function makeCard(
 	psalm: number,
 	passage: Passage,
 	version: Version,
+	chosen: number | null,
 	theme: Theme
 ): Promise<Blob> {
 	const colors = COLORS[theme];
-	const verse = keyVerse(passage, psalm);
+	const verse = cardVerse(passage, psalm, chosen);
 	// Canvas text doesn't wait for web fonts
 	await Promise.all([
 		document.fonts.load(`400 66px ${FONT}`, `Psalm ${verse?.text} ${version.name}`),

@@ -5,8 +5,15 @@
 	import type { Passage, Version } from '$lib/psalms';
 	import { makeCard, type Theme } from './card';
 
-	type Props = { psalm: number; passage: Passage; version: Version; onclose: () => void };
-	let { psalm, passage, version, onclose }: Props = $props();
+	type Props = {
+		psalm: number;
+		passage: Passage;
+		version: Version;
+		/** The verse the reader picked, or null for the psalm's key verse */
+		verse: number | null;
+		onclose: () => void;
+	};
+	let { psalm, passage, version, verse, onclose }: Props = $props();
 
 	type Card = { theme: Theme; file: File; url: string };
 	const THEMES: Theme[] = ['light', 'dark'];
@@ -34,7 +41,7 @@
 			try {
 				const files = await Promise.all(
 					THEMES.map(async (theme) => {
-						const blob = await makeCard(psalm, passage, version, theme);
+						const blob = await makeCard(psalm, passage, version, verse, theme);
 						const name = `psalm-${String(psalm).padStart(3, '0')}-${theme}.png`;
 						return new File([blob], name, { type: 'image/png' });
 					})
@@ -87,7 +94,7 @@
 >
 	<div class="panel">
 		<header>
-			<h2 id="share-title">Share Psalm {psalm}</h2>
+			<h2 id="share-title">Share Psalm {psalm}{verse ? `:${verse}` : ''}</h2>
 			<button class="close" aria-label="Close" onclick={() => dialog.close()}
 				><X size={22} /></button
 			>
