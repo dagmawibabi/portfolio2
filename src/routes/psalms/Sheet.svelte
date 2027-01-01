@@ -1,26 +1,41 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { ChevronLeft, ChevronRight, Check, X } from 'lucide-svelte';
-	import { LANGUAGES, TOTAL, formatDate, getVersion, loadPsalm, type Block } from '$lib/psalms';
+	import {
+		TOTAL,
+		findVersion,
+		formatDate,
+		loadPsalm,
+		type Language,
+		type Passage
+	} from '$lib/psalms';
 
 	type Props = {
 		psalm: number | null;
 		date: string;
 		done: boolean;
 		version: string;
+		languages: Language[];
+		/** False while the YouVersion list is still on its way */
+		ready: boolean;
 		ontoggle: () => void;
 		onversion: (id: string) => void;
 		ongo: (psalm: number) => void;
 		onclose: () => void;
 	};
-	let { psalm, date, done, version, ontoggle, onversion, ongo, onclose }: Props = $props();
+	let { psalm, date, done, version, languages, ready, ontoggle, onversion, ongo, onclose }: Props =
+		$props();
 
 	let dialog: HTMLDialogElement;
 	let scroller: HTMLDivElement;
-	let blocks = $state.raw<Block[] | null>(null);
+	let passage = $state.raw<Passage | null>(null);
 	let failed = $state(false);
 	let attempt = $state(0);
 
-	const current = $derived(getVersion(version));
+	const current = $derived(findVersion(languages, version));
+	const currentId = $derived(current.id);
+	// Don't show the default version while the reader's own choice may still turn up
+	const waiting = $derived(!ready && currentId !== version);
 
 	$effect(() => {
 		if (psalm && !dialog.open) dialog.showModal();
@@ -30,12 +45,17 @@
 	$effect(() => {
 		void attempt;
 		if (!psalm) return;
-		let stale = false;
-		blocks = null;
+		void currentId; // reload for a new version, not when the list merely refreshes
+		passage = null;
 		failed = false;
 		scroller.scrollTop = 0;
-		loadPsalm(current.id, psalm).then(
-			(b) => !stale && (blocks = b),
+		if (waiting) return;
+		let stale = false;
+		loadPsalm(
+			untrack(() => current),
+			psalm
+		).then(
+			(p) => !stale && (passage = p),
 			() => !stale && (failed = true)
 		);
 		return () => (stale = true);
@@ -71,7 +91,7 @@
 			value={current.id}
 			onchange={(e) => onversion(e.currentTarget.value)}
 		>
-			{#each LANGUAGES as language (language.name)}
+			{#each languages as language (language.name)}
 				<optgroup label={language.name}>
 					{#each language.versions as v (v.id)}
 						<option value={v.id}>{v.name}</option>
@@ -85,11 +105,11 @@
 			{#if failed}
 				<p>This psalm couldn't be loaded. Check your connection.</p>
 				<button class="retry" onclick={() => attempt++}>Try again</button>
-			{:else if !blocks}
+			{:else if !passage}
 				<p class="dim" role="status">Loading…</p>
 			{:else}
 				<div lang={current.lang}>
-					{#each blocks as block, i (i)}
+					{#each passage.blocks as block, i (i)}
 						{#if block.type === 'verse'}
 							<div class="verse">
 								<span class="number">{block.number}</span>
@@ -106,7 +126,7 @@
 						{/if}
 					{/each}
 				</div>
-				{#if current.notice}<p class="notice">{current.notice}</p>{/if}
+				{#if passage.notice}<p class="notice">{passage.notice}</p>{/if}
 			{/if}
 		</div>
 

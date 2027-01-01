@@ -1,5 +1,6 @@
 // The /psalms reading calendar: one psalm a day, progress kept in the reader's own browser,
-// and the text fetched from the free HelloAO Bible API (no key, nothing about the reader sent).
+// and the text fetched from the free HelloAO Bible API, or YouVersion for the versions it lacks.
+import { isYouVersion, listVersions, loadYouVersionPsalm } from './youversion';
 
 export const TOTAL = 150;
 /** Day of Psalm 1 in the channel's series; readers can pick their own. */
@@ -10,11 +11,12 @@ const API = 'https://bible.helloao.org/api';
 
 // ---------- versions ----------
 export type Version = { id: string; name: string; lang: string; notice?: string };
+export type Language = { code: string; name: string; versions: Version[] };
 
-// Only versions whose licence allows showing them here. NIV, NLT, NKJV and the like
-// need their publishers' permission (or a YouVersion key).
-export const LANGUAGES: { name: string; versions: Version[] }[] = [
+// HelloAO versions whose licence allows showing them here. withYouVersion() adds the rest.
+export const LANGUAGES: Language[] = [
 	{
+		code: 'am',
 		name: 'አማርኛ (Amharic)',
 		versions: [
 			{
@@ -28,6 +30,7 @@ export const LANGUAGES: { name: string; versions: Version[] }[] = [
 		]
 	},
 	{
+		code: 'en',
 		name: 'English',
 		versions: [
 			{ id: 'BSB', name: 'Berean Standard Bible', lang: 'en' },
@@ -57,6 +60,7 @@ export const LANGUAGES: { name: string; versions: Version[] }[] = [
 		]
 	},
 	{
+		code: 'om',
 		name: 'Afaan Oromoo',
 		versions: [
 			{
@@ -74,6 +78,7 @@ export const LANGUAGES: { name: string; versions: Version[] }[] = [
 		]
 	},
 	{
+		code: 'so',
 		name: 'Soomaali',
 		versions: [
 			{
@@ -86,15 +91,30 @@ export const LANGUAGES: { name: string; versions: Version[] }[] = [
 	}
 ];
 
-const VERSIONS = new Map(LANGUAGES.flatMap((l) => l.versions).map((v) => [v.id, v]));
-export const getVersion = (id: string) => VERSIONS.get(id) ?? VERSIONS.get(DEFAULT_VERSION)!;
+const VERSIONS = new Set(LANGUAGES.flatMap((l) => l.versions).map((v) => v.id));
+
+export function findVersion(languages: Language[], id: string): Version {
+	const all = languages.flatMap((l) => l.versions);
+	return all.find((v) => v.id === id) ?? all.find((v) => v.id === DEFAULT_VERSION)!;
+}
+
+/** Adds YouVersion's versions. A language it can't list just keeps the ones above. */
+export function withYouVersion(): Promise<Language[]> {
+	return Promise.all(
+		LANGUAGES.map(async (language) => {
+			const extra = await listVersions(language.code).catch(() => []);
+			const versions = [...language.versions, ...extra];
+			return { ...language, versions: versions.sort((a, b) => a.name.localeCompare(b.name)) };
+		})
+	);
+}
 
 // ---------- text ----------
 export type Line = { text: string; indent: boolean; aside: boolean };
 export type Block =
 	| { type: 'heading' | 'subtitle'; text: string }
 	| { type: 'break' }
-	| { type: 'verse'; number: number; lines: Line[] };
+	| { type: 'verse'; number: number | string; lines: Line[] };
 
 type Piece =
 	| string
@@ -162,16 +182,19 @@ function toBlocks(content: Content[]): Block[] {
 }
 
 const cache = new Map<string, Block[]>();
+export type Passage = { blocks: Block[]; notice?: string };
 
-export async function loadPsalm(version: string, psalm: number): Promise<Block[]> {
-	const key = `${version}/PSA/${psalm}`;
+export async function loadPsalm(version: Version, psalm: number): Promise<Passage> {
+	if (isYouVersion(version.id)) return loadYouVersionPsalm(version.id, psalm);
+	const { notice } = version;
+	const key = `${version.id}/PSA/${psalm}`;
 	const hit = cache.get(key);
-	if (hit) return hit;
+	if (hit) return { blocks: hit, notice };
 	const res = await fetch(`${API}/${key}.json`, { signal: AbortSignal.timeout(20000) });
 	if (!res.ok) throw new Error(`Bible API answered ${res.status}`);
 	const blocks = toBlocks((await res.json()).chapter.content);
 	cache.set(key, blocks);
-	return blocks;
+	return { blocks, notice };
 }
 
 // ---------- dates (UTC throughout, so clock changes can't shift a day) ----------
@@ -235,7 +258,8 @@ export function parseProgress(json: string | null): Progress | null {
 		if (!raw || typeof raw.done !== 'object' || !raw.done || Array.isArray(raw.done)) return null;
 		const progress = emptyProgress();
 		if (isDate(raw.start)) progress.start = raw.start;
-		if (VERSIONS.has(raw.version)) progress.version = raw.version;
+		if (VERSIONS.has(raw.version) || isYouVersion(String(raw.version)))
+			progress.version = raw.version;
 		for (const [key, date] of Object.entries(raw.done)) {
 			const n = Number(key);
 			if (Number.isInteger(n) && n >= 1 && n <= TOTAL && isDate(date)) progress.done[n] = date;

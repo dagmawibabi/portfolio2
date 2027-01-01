@@ -6,6 +6,7 @@
 	import { onMount } from 'svelte';
 	import { mode, toggleMode } from 'mode-watcher';
 	import {
+		LANGUAGES,
 		TOTAL,
 		buildMonths,
 		dateOf,
@@ -15,7 +16,8 @@
 		parseProgress,
 		readProgress,
 		saveProgress,
-		todayIso
+		todayIso,
+		withYouVersion
 	} from '$lib/psalms';
 	import Logo from './Logo.svelte';
 	import Sheet from './Sheet.svelte';
@@ -28,6 +30,8 @@
 	let today = $state('');
 	let open = $state<number | null>(null);
 	let message = $state('');
+	let languages = $state.raw(LANGUAGES);
+	let ready = $state(false);
 	let fileInput: HTMLInputElement;
 
 	const months = $derived(buildMonths(progress.start));
@@ -36,6 +40,10 @@
 	onMount(() => {
 		progress = readProgress() ?? progress;
 		today = todayIso();
+		withYouVersion().then((list) => {
+			languages = list;
+			ready = true;
+		});
 		// A page left open overnight should still point at the right day
 		const refresh = () => (today = todayIso());
 		// Keep two open tabs from overwriting each other
@@ -187,6 +195,8 @@
 		date={dateOf(progress.start, open ?? 1)}
 		done={!!open && !!progress.done[open]}
 		version={progress.version}
+		{languages}
+		{ready}
 		ontoggle={() => open && toggle(open)}
 		onversion={(id) => {
 			progress.version = id;
