@@ -19,6 +19,7 @@ type Bible = {
 	id: number;
 	title: string;
 	localized_title: string | null;
+	localized_abbreviation: string | null;
 	copyright: string | null;
 	promotional_content: string | null;
 	books: string[];
@@ -42,7 +43,12 @@ export async function listVersions(lang: string): Promise<Version[]> {
 	const list = await get<{ data: Bible[] }>(`bibles?language_ranges[]=${lang}&page_size=99`);
 	return (list?.data ?? [])
 		.filter((b) => b.books.includes('PSA') && !SKIP.has(b.id))
-		.map((b) => ({ id: PREFIX + b.id, name: b.localized_title || b.title, lang }));
+		.map((b) => ({
+			id: PREFIX + b.id,
+			name: b.localized_title || b.title,
+			short: b.localized_abbreviation ?? undefined,
+			lang
+		}));
 }
 
 export async function loadYouVersionPsalm(version: string, psalm: number) {

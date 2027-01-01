@@ -10,7 +10,7 @@ const STORAGE_KEY = 'psalms';
 const API = 'https://bible.helloao.org/api';
 
 // ---------- versions ----------
-export type Version = { id: string; name: string; lang: string; notice?: string };
+export type Version = { id: string; name: string; lang: string; short?: string; notice?: string };
 export type Language = { code: string; name: string; versions: Version[] };
 
 // HelloAO versions whose licence allows showing them here. withYouVersion() adds the rest.
@@ -33,30 +33,33 @@ export const LANGUAGES: Language[] = [
 		code: 'en',
 		name: 'English',
 		versions: [
-			{ id: 'BSB', name: 'Berean Standard Bible', lang: 'en' },
-			{ id: 'eng_kjv', name: 'King James Version', lang: 'en' },
-			{ id: 'ENGWEBP', name: 'World English Bible', lang: 'en' },
+			{ id: 'BSB', name: 'Berean Standard Bible', lang: 'en', short: 'BSB' },
+			{ id: 'eng_kjv', name: 'King James Version', lang: 'en', short: 'KJV' },
+			{ id: 'ENGWEBP', name: 'World English Bible', lang: 'en', short: 'WEB' },
 			{
 				id: 'eng_leb',
 				name: 'Lexham English Bible',
 				lang: 'en',
+				short: 'LEB',
 				notice: 'Lexham English Bible. Copyright Logos Bible Software.'
 			},
 			{
 				id: 'eng_lsv',
 				name: 'Literal Standard Version',
 				lang: 'en',
+				short: 'LSV',
 				notice: 'Literal Standard Version, from eBible.org.'
 			},
 			{
 				id: 'eng_fbv',
 				name: 'Free Bible Version',
 				lang: 'en',
+				short: 'FBV',
 				notice: 'Free Bible Version, from eBible.org.'
 			},
-			{ id: 'eng_asv', name: 'American Standard Version', lang: 'en' },
-			{ id: 'eng_bbe', name: 'Bible in Basic English', lang: 'en' },
-			{ id: 'eng_ylt', name: "Young's Literal Translation", lang: 'en' }
+			{ id: 'eng_asv', name: 'American Standard Version', lang: 'en', short: 'ASV' },
+			{ id: 'eng_bbe', name: 'Bible in Basic English', lang: 'en', short: 'BBE' },
+			{ id: 'eng_ylt', name: "Young's Literal Translation", lang: 'en', short: 'YLT' }
 		]
 	},
 	{

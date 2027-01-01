@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { BookOpen, ChevronLeft, ChevronRight, Check, PenLine, X } from 'lucide-svelte';
+	import { BookOpen, ChevronLeft, ChevronRight, Check, PenLine, Share, X } from 'lucide-svelte';
 	import {
 		TOTAL,
 		findVersion,
@@ -9,6 +9,7 @@
 		type Language,
 		type Passage
 	} from '$lib/psalms';
+	import ShareCards from './ShareCards.svelte';
 
 	type Props = {
 		psalm: number | null;
@@ -48,6 +49,7 @@
 	let failed = $state(false);
 	let attempt = $state(0);
 	let writing = $state(false);
+	let sharing = $state(false);
 	let pressedBackdrop = false;
 
 	// The editor is a big download, so it only loads once someone reflects
@@ -120,8 +122,14 @@
 				<h2 id="psalm-title">Psalm {psalm}</h2>
 				<p class="dim">{formatDate(date, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
 			</div>
-			<button class="icon" aria-label="Close" onclick={() => dialog.close()}><X size={22} /></button
-			>
+			<div class="corner">
+				<button class="share" disabled={!passage} onclick={() => (sharing = true)}>
+					<Share size={18} /> Share
+				</button>
+				<button class="icon" aria-label="Close" onclick={() => dialog.close()}>
+					<X size={22} />
+				</button>
+			</div>
 		</header>
 
 		<div class="body">
@@ -214,6 +222,11 @@
 	</div>
 </dialog>
 
+<!-- Outside the sheet, so its keys and clicks stay its own -->
+{#if sharing && psalm && passage}
+	<ShareCards {psalm} {passage} version={current} onclose={() => (sharing = false)} />
+{/if}
+
 <style>
 	dialog {
 		position: fixed;
@@ -283,6 +296,26 @@
 	header p {
 		margin-top: 6px;
 		font-size: 15px;
+	}
+	.corner {
+		display: flex;
+		gap: 4px;
+	}
+	.share {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 48px;
+		padding: 0 14px;
+		font-size: 16px;
+		font-weight: 500;
+	}
+	.share:hover:not(:disabled) {
+		background: var(--hover);
+	}
+	.share:disabled {
+		opacity: 0.25;
+		cursor: default;
 	}
 	.dim,
 	.aside,
