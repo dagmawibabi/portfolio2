@@ -1,0 +1,326 @@
+<script lang="ts">
+	import { ChevronLeft, ChevronRight, Check, X } from 'lucide-svelte';
+	import { LANGUAGES, TOTAL, formatDate, getVersion, loadPsalm, type Block } from '$lib/psalms';
+
+	type Props = {
+		psalm: number | null;
+		date: string;
+		done: boolean;
+		version: string;
+		ontoggle: () => void;
+		onversion: (id: string) => void;
+		ongo: (psalm: number) => void;
+		onclose: () => void;
+	};
+	let { psalm, date, done, version, ontoggle, onversion, ongo, onclose }: Props = $props();
+
+	let dialog: HTMLDialogElement;
+	let scroller: HTMLDivElement;
+	let blocks = $state.raw<Block[] | null>(null);
+	let failed = $state(false);
+	let attempt = $state(0);
+
+	const current = $derived(getVersion(version));
+
+	$effect(() => {
+		if (psalm && !dialog.open) dialog.showModal();
+		else if (!psalm && dialog.open) dialog.close();
+	});
+
+	$effect(() => {
+		void attempt;
+		if (!psalm) return;
+		let stale = false;
+		blocks = null;
+		failed = false;
+		scroller.scrollTop = 0;
+		loadPsalm(current.id, psalm).then(
+			(b) => !stale && (blocks = b),
+			() => !stale && (failed = true)
+		);
+		return () => (stale = true);
+	});
+
+	function onkeydown(e: KeyboardEvent) {
+		if (!psalm || (e.target as HTMLElement).tagName === 'SELECT') return;
+		if (e.key === 'ArrowLeft' && psalm > 1) ongo(psalm - 1);
+		if (e.key === 'ArrowRight' && psalm < TOTAL) ongo(psalm + 1);
+	}
+</script>
+
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<dialog
+	bind:this={dialog}
+	aria-labelledby="psalm-title"
+	{onclose}
+	{onkeydown}
+	onclick={(e) => e.target === dialog && dialog.close()}
+>
+	<div class="sheet">
+		<header>
+			<div>
+				<h2 id="psalm-title">Psalm {psalm}</h2>
+				<p class="dim">{formatDate(date, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+			</div>
+			<button class="icon" aria-label="Close" onclick={() => dialog.close()}><X size={22} /></button
+			>
+		</header>
+
+		<select
+			aria-label="Bible version"
+			value={current.id}
+			onchange={(e) => onversion(e.currentTarget.value)}
+		>
+			{#each LANGUAGES as language (language.name)}
+				<optgroup label={language.name}>
+					{#each language.versions as v (v.id)}
+						<option value={v.id}>{v.name}</option>
+					{/each}
+				</optgroup>
+			{/each}
+		</select>
+
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div class="text" bind:this={scroller} tabindex="0" role="region" aria-label="Psalm text">
+			{#if failed}
+				<p>This psalm couldn't be loaded. Check your connection.</p>
+				<button class="retry" onclick={() => attempt++}>Try again</button>
+			{:else if !blocks}
+				<p class="dim" role="status">Loading…</p>
+			{:else}
+				<div lang={current.lang}>
+					{#each blocks as block, i (i)}
+						{#if block.type === 'verse'}
+							<div class="verse">
+								<span class="number">{block.number}</span>
+								{#each block.lines as line, j (j)}
+									<p class:indent={line.indent} class:aside={line.aside}>{line.text}</p>
+								{/each}
+							</div>
+						{:else if block.type === 'heading'}
+							<h3>{block.text}</h3>
+						{:else if block.type === 'subtitle'}
+							<p class="aside">{block.text}</p>
+						{:else}
+							<div class="break"></div>
+						{/if}
+					{/each}
+				</div>
+				{#if current.notice}<p class="notice">{current.notice}</p>{/if}
+			{/if}
+		</div>
+
+		<footer>
+			<button
+				class="icon"
+				aria-label="Previous psalm"
+				disabled={psalm === 1}
+				onclick={() => psalm && ongo(psalm - 1)}><ChevronLeft size={22} /></button
+			>
+			<button class="mark" class:done aria-pressed={done} onclick={ontoggle}>
+				{#if done}<Check size={18} /> Done{:else}Mark as done{/if}
+			</button>
+			<button
+				class="icon"
+				aria-label="Next psalm"
+				disabled={psalm === TOTAL}
+				onclick={() => psalm && ongo(psalm + 1)}><ChevronRight size={22} /></button
+			>
+		</footer>
+	</div>
+</dialog>
+
+<style>
+	dialog {
+		position: fixed;
+		inset: 0 0 0 auto;
+		width: min(480px, 100vw);
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: var(--bg);
+		color: var(--fg);
+		translate: 100% 0;
+		transition:
+			translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+			overlay 0.28s allow-discrete,
+			display 0.28s allow-discrete;
+	}
+	dialog[open] {
+		translate: 0 0;
+	}
+	dialog::backdrop {
+		background: rgb(0 0 0 / 0);
+		transition:
+			background 0.28s,
+			overlay 0.28s allow-discrete,
+			display 0.28s allow-discrete;
+	}
+	dialog[open]::backdrop {
+		background: rgb(0 0 0 / 0.45);
+	}
+	@starting-style {
+		dialog[open] {
+			translate: 100% 0;
+		}
+		dialog[open]::backdrop {
+			background: rgb(0 0 0 / 0);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		dialog,
+		dialog::backdrop {
+			transition: none;
+		}
+	}
+
+	.sheet {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		border-left: 1px solid var(--line);
+	}
+	header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		padding: 28px 20px 18px 28px;
+	}
+	h2 {
+		font-size: 34px;
+		font-weight: 600;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+	header p {
+		margin-top: 6px;
+		font-size: 15px;
+	}
+	.dim,
+	.aside,
+	.notice {
+		color: var(--dim);
+	}
+
+	select {
+		margin: 0 28px;
+		padding: 10px 0;
+		border: 0;
+		border-block: 1px solid var(--line);
+		border-radius: 0;
+		background: var(--bg);
+		color: var(--fg);
+		font: inherit;
+		font-size: 15px;
+		cursor: pointer;
+	}
+
+	.text {
+		flex: 1;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 24px 28px 40px;
+		font-size: 18px;
+		line-height: 1.6;
+	}
+	[lang='am'],
+	[lang='om-Ethi'] {
+		line-height: 1.85;
+	}
+	h3 {
+		margin: 20px 0 10px;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+	h3:first-child {
+		margin-top: 0;
+	}
+	.aside {
+		margin-bottom: 8px;
+		font-size: 15px;
+	}
+	.break {
+		height: 14px;
+	}
+	.break:first-child {
+		display: none;
+	}
+	.verse {
+		position: relative;
+		padding-left: 32px;
+		margin-bottom: 6px;
+	}
+	.number {
+		position: absolute;
+		left: 0;
+		color: var(--dim);
+		font-size: 13px;
+		line-height: 29px;
+		font-variant-numeric: tabular-nums;
+	}
+	.indent {
+		padding-left: 20px;
+	}
+	.notice {
+		margin-top: 28px;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+	.retry {
+		margin-top: 10px;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	footer {
+		display: flex;
+		gap: 8px;
+		padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+		border-top: 1px solid var(--line);
+	}
+	button {
+		cursor: pointer;
+	}
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		flex: none;
+	}
+	.icon:hover:not(:disabled) {
+		background: var(--hover);
+	}
+	.icon:disabled {
+		opacity: 0.25;
+		cursor: default;
+	}
+	.mark {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		height: 48px;
+		border: 1.5px solid var(--fg);
+		font-size: 16px;
+		font-weight: 500;
+	}
+	.mark:hover {
+		background: var(--hover);
+	}
+	.mark.done {
+		background: var(--fg);
+		color: var(--bg);
+	}
+	:is(button, select, .text):focus-visible {
+		outline: 2px solid var(--fg);
+		outline-offset: -4px;
+	}
+	.mark.done:focus-visible {
+		outline-color: var(--bg);
+	}
+</style>

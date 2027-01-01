@@ -14,9 +14,15 @@ importers:
       '@cartamd/plugin-math':
         specifier: ^4.3.1
         version: 4.3.1(carta-md@4.11.1(supports-color@7.2.0)(svelte@5.39.12))(supports-color@7.2.0)(svelte@5.39.12)
+      '@fontsource/archivo':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@fontsource/lora':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/noto-sans-ethiopic':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/oswald':
         specifier: ^5.3.0
         version: 5.3.0
@@ -640,11 +646,17 @@ packages:
   '@floating-ui/utils@0.2.10':
     resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
 
+  '@fontsource/archivo@6.0.2':
+    resolution: {integrity: sha512-fDKZlFEvlVEXyK31LRihCWXz1kXb3+FMwfrC3tuDEJuGdDh0vIFR4lw72Qz6olzxwB0wLdLj+f2GLWdvwxbRtQ==}
+
   '@fontsource/lexend@5.3.0':
     resolution: {integrity: sha512-4igbsooynC6xwfagkAW6eo9JMrw8ALFGkWn1YChYmYchufMJSPgWihD+cy5ruX5YX/gDk/gllcl1Oj7q6KUZmw==}
 
   '@fontsource/lora@5.3.0':
     resolution: {integrity: sha512-OK1g1z01rHVPqO5aw/FOIoDqc46KKYZdgL3NOLkxLWDk6QhDHhdr/h2BV1cke6gTvR1tzpDfdKyUkGsC+sQLeQ==}
+
+  '@fontsource/noto-sans-ethiopic@6.0.1':
+    resolution: {integrity: sha512-HvQ93qbEPeyLZlzdcZQVeSqWlmp/Okpw/MhhxXl1KImXdUrya1faI3Hu26lgsGJ8V8GoYCTldzTwbmiqCcjb1g==}
 
   '@fontsource/oswald@5.3.0':
     resolution: {integrity: sha512-16r2aHActe0pH+9FLdk/74/YxXM7HpGak05kAzx3RvSToiJwGvyhv6GvckPz+YuZmvL1nxWbEop2jAXRcXYPRg==}
@@ -3679,9 +3691,13 @@ snapshots:
 
   '@floating-ui/utils@0.2.10': {}
 
+  '@fontsource/archivo@6.0.2': {}
+
   '@fontsource/lexend@5.3.0': {}
 
   '@fontsource/lora@5.3.0': {}
+
+  '@fontsource/noto-sans-ethiopic@6.0.1': {}
 
   '@fontsource/oswald@5.3.0': {}
 

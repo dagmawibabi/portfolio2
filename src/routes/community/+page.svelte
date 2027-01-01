@@ -24,6 +24,7 @@
 		Vote,
 		Sparkles,
 		Users,
+		CalendarCheck,
 		Camera,
 		Church,
 		Newspaper
@@ -142,6 +143,7 @@
 			glow: 'group-hover:bg-violet-500/[0.06]',
 			pages: [
 				{ name: 'Scripture', path: '/scripture', blurb: 'The good-night verses, one for every night.', icon: Moon, unit: 'verses' },
+				{ name: 'Psalms', path: '/psalms', blurb: 'One psalm a day: read it, then mark it done.', icon: CalendarCheck },
 				{ name: 'Sermons', path: '/sermons', blurb: 'Sermons, testimonies and teachings in English and Amharic — playable right on the page.', icon: Church, unit: 'sermons' }
 			]
 		},
