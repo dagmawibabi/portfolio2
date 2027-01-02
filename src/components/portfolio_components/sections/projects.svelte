@@ -33,9 +33,19 @@
 	import OmniAI from '$lib/assets/projects/OmniAI.png';
 	import BuildRemove from '$lib/assets/projects/BuildRemove.png';
 	import ManimPro from '$lib/assets/projects/ManimPro.jpg';
+	import TinyDictation from '$lib/assets/projects/TinyDictation.png';
 	import VibeCodedProjects from '../vibe_coded_projects.svelte';
 
 	let vibeCodedApps = [
+		{
+			title: 'TinyDictation',
+			image: TinyDictation,
+			description:
+				'TinyDictation is offline dictation for Windows, Mac, Linux and Android. Hold a key, speak, and the words appear wherever your cursor is as you say them. It runs on TinyASR, the open-source speech model from Telegram, and supports 94 languages and variants, Amharic included. Nothing you say leaves your device.',
+			link: 'https://tinydictation.dagmawi.dev',
+			code: 'https://github.com/dagmawibabi/tinydictation',
+			tools: ['Rust']
+		},
 		{
 			title: 'ManimPro',
 			image: ManimPro,
